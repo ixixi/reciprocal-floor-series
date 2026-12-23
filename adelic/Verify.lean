@@ -133,3 +133,14 @@ open FloorAdelic
 #print axioms template_exponent
 #check spectrum_iff
 #print axioms spectrum_iff
+
+#check finiteSpectrum_eq
+#check cantorSet_critical_le
+#check orbitMin_null
+#check finiteSpectrum_null
+#check finiteSpectrum_dim
+#print axioms finiteSpectrum_eq
+#print axioms cantorSet_critical_le
+#print axioms orbitMin_null
+#print axioms finiteSpectrum_null
+#print axioms finiteSpectrum_dim

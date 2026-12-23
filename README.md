@@ -25,6 +25,8 @@ $$
 2/t\text{ occurs}\quad\Longleftrightarrow\quad t\in C\quad\text{and}\quad t\le T^k(t)\quad(k\ge 0).
 $$
 
+The spectrum has Hausdorff dimension $\log 2/\log 3$ and its Hausdorff measure in this dimension is zero. [NullSpectrum](adelic/FloorAdelic/NullSpectrum.lean) proves `finiteSpectrum_null` by separating a Cantor subset from a small scaled copy. [Coding](adelic/FloorAdelic/Coding.lean) proves `finiteSpectrum_dim` using a Hölder map that reads free ternary digits as binary digits.
+
 Coefficients in $\{0,1\}$ suffice. The construction alternates runs of ones with reversed prefixes of the digit sequence of $t$. Filling any selection of the zeros preserves the exponent if infinitely many blocks remain intact.
 
 If $k$ is the largest number of consecutive omissions recurring arbitrarily late, the exponent lies between $2\cdot 3^k$ and $3^{k+1}-1$. The first bands are $\{2\},[6,8],[18,26]$. Both endpoints occur. For example, splitting the all-ones series into even and odd indices gives two algebraically independent numbers of exponent eight whose sum has exponent two.
@@ -121,7 +123,7 @@ lake env lean Cases.lean
 lake env lean Verify.lean
 ```
 
-The 45 declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 85,169 declarations including dependencies.
+The 50 declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 85,631 declarations including dependencies.
 
 With `leanexport` and `con-ron` on the executable path, replay the combined check in Bash from `adelic/`.
 
