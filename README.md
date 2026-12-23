@@ -1,6 +1,6 @@
 # Reciprocal floor series
 
-For every **nonintegral rational** $A>1$, this Lean 4 library proves the exact irrationality exponent of a signed series. For a sequence of rational numbers $(a_j)_{j\ge 1}$ taking only finitely many values, write $j_1<j_2<\cdots$ for the indices of its nonzero terms. Assume there are infinitely many such indices. Then
+For every **nonintegral rational** $A>1$, this Lean 4 library proves the exact irrationality exponent of a signed series and algebraic independence of families of such series. For a sequence of rational numbers $(a_j)_{j\ge 1}$ taking only finitely many values, write $j_1<j_2<\cdots$ for the indices of its nonzero terms. Assume there are infinitely many such indices. Then
 
 $$
 x=\sum_{j\ge 1}\frac{a_j}{\lfloor A^{3^j}\rfloor}
@@ -17,15 +17,27 @@ For **integer** $A>1$, the last denominator clears the entire partial sum. We pr
 
 ## Algebraic independence
 
-Let $c_n$ be a sequence in a finite subset of $\mathbb Q^r$. Suppose each nonzero rational linear form is nonzero on infinitely many $c_n$. If the gaps between consecutive nonzero rows tend to infinity, then
+Let $A>1$ be a nonintegral rational and let $c_n$ be a sequence in a finite subset of $\mathbb Q^r$. Suppose every nonzero rational linear form is nonzero on infinitely many $c_n$. Then
 
 $$
 \left(\sum_{n\ge 0}\frac{c_{n,i}}{\lfloor A^{3^{n+1}}\rfloor}\right)_{i=1}^r
 $$
 
-is algebraically independent over $\overline{\mathbb Q}$ for every real $A>1$. The proof of `Family.independent_sparse` bounds denominators of polynomial evaluations at partial sums. A relation at the limit would persist at every sufficiently long prefix. Successive prefixes then force the relation to vanish along each recurrent direction. These directions span $\mathbb Q^r$.
+is algebraically independent over $\overline{\mathbb Q}$. [FloorAdelic.algebraic_independence](adelic/FloorAdelic/Prefix.lean) allows consecutive nonzero rows and zero rows in any positions. In particular, the series with every coefficient equal to one is transcendental and has irrationality exponent two.
 
-The extension to general coefficient rows for nonintegral rational bases is open in Lean. The remaining estimate `Family.PrefixEstimate` tests a polynomial at a prefix extended by a fixed number of terms and concludes exact vanishing at the earlier prefix. The implication from this estimate to algebraic independence is `Family.independent_of_prefix`.
+### The uniform prefix test
+
+Write $X_n=A^{3^{n+1}}$ and let $U_n$ be the vector sum over indices $i<n$. For each finite alphabet, rational polynomial $P$ and real constant $C$, [prefix_estimate_rat](adelic/FloorAdelic/Prefix.lean) gives a fixed length $L$ such that for all sufficiently large $n$ and **all** allowed words of length $n+L$,
+
+$$
+|P(U_{n+L})|\le C/X_{n+L}\quad\Longrightarrow\quad P(U_n)=0.
+$$
+
+* [Projection](adelic/FloorAdelic/Projection.lean), [Peel](adelic/FloorAdelic/Peel.lean) and [Residues](adelic/FloorAdelic/Residues.lean) remove the earlier floor variables from a short polynomial relation. Grouping powers of $X$ by their residues then gives a nonzero integer row.
+* [Descent](adelic/FloorAdelic/Descent.lean), [Span](adelic/FloorAdelic/Span.lean) and [Forward](adelic/FloorAdelic/Forward.lean) compare the relations at two cuts in a word. [Basis](adelic/FloorAdelic/Basis.lean) obtains a rational basis that remains independent over the later power and floors.
+* [WindowTest](adelic/FloorAdelic/WindowTest.lean) applies the adelic estimate to the translated polynomial. [Partial](adelic/FloorAdelic/Partial.lean) and [Failure](adelic/FloorAdelic/Failure.lean) check the uniform bounds for actual prefixes. The existing theorem `Family.independent_of_prefix` passes to the limit.
+
+For arbitrary **real** bases $A>1$, the separate theorem `Family.independent_sparse` assumes that the gaps between consecutive nonzero rows tend to infinity.
 
 ## Proof of the upper bound
 
@@ -44,7 +56,7 @@ The moving coordinates themselves are also algebraically independent as sequence
 
 ## Lean statements
 
-The series definitions are in `ReciprocalFloorSeries`. The proof of equality is in `FloorAdelic`. The index `n` represents $j=n+1$. The exponent is the supremum of the nonnegative real exponents permitted by mathlib's `LiouvilleWith`, with values in the extended nonnegative reals. Allowing a constant in the error bound preserves the supremum.
+The series definitions are in `ReciprocalFloorSeries`. The two main proofs are in `FloorAdelic`. The index `n` represents $j=n+1$. The exponent is the supremum of the nonnegative real exponents permitted by mathlib's `LiouvilleWith`, with values in the extended nonnegative reals. Allowing a constant in the error bound preserves the supremum.
 
 | File | Main declarations |
 |---|---|
@@ -56,10 +68,12 @@ The series definitions are in `ReciprocalFloorSeries`. The proof of equality is 
 | [Family](ReciprocalFloorSeries/Family.lean) | `Family.PrefixEstimate`, `Family.independent_of_translates` |
 | [Stability](ReciprocalFloorSeries/Stability.lean) | `Family.independent_of_stable`, `Family.independent_of_prefix` |
 | [Sparse](ReciprocalFloorSeries/Sparse.lean) | `Family.stable_of_sparse`, `Family.independent_sparse` |
+| [Separation](adelic/FloorAdelic/Separation.lean) | `FloorAdelic.separation_rat`, `FloorAdelic.exponent_eq` |
+| [Prefix](adelic/FloorAdelic/Prefix.lean) | `FloorAdelic.prefix_estimate_rat`, `FloorAdelic.algebraic_independence` |
 
 ## Reproduction
 
-For the exact exponent, use the combined build below. The smaller build is available to downstream users of the elementary results.
+For the exact exponent and algebraic independence without sparsity, use the combined build below. The smaller build is available to downstream users of the elementary results.
 
 ### Elementary library
 
@@ -75,7 +89,7 @@ lake env lean checks/Verify.lean
 
 The [audit](checks/Verify.lean) checks 36 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. A local con-ron replay accepted 28,930 declarations including dependencies.
 
-### Combined build for the exact exponent
+### Combined build for both theorems
 
 Run these commands from the repository root. This Lake package compiles the same series sources from the parent directory and the adelic modules together. It uses Lean 4.35.0-rc3, [mathlib 5e0c4e5](https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22) and Ralf Stephan's [Subspace-Theorems e345643](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc). The degree and growth arguments use the weighted polynomial spaces, rational change of basis and nonvanishing results from [rational-power-floor-rigidity dc455ed](https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a). No compiled modules cross the toolchain boundary.
 
@@ -89,6 +103,16 @@ lake env lean Cases.lean
 lake env lean Verify.lean
 ```
 
-The 16 declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 84,428 declarations including dependencies.
+The 28 declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 84,945 declarations including dependencies.
+
+With `leanexport` and `con-ron` on the executable path, replay the combined check in Bash from `adelic/`.
+
+```bash
+mapfile -t names < <(awk '/^#print axioms/ {print "FloorAdelic."$3}' Verify.lean)
+out=$(mktemp)
+lake env leanexport FloorAdelic -- "${names[@]}" > "$out"
+lake env con-ron --jobs=6 "$out"
+rm "$out"
+```
 
 OpenAI Codex developed the Lean proofs.

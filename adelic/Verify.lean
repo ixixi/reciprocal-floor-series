@@ -51,3 +51,39 @@ open FloorAdelic
 
 #check exponent_eq
 #print axioms exponent_eq
+
+#check Projection.short
+#print axioms Projection.short
+
+#check Projection.descend
+#print axioms Projection.descend
+
+#check Projection.fixed_after_gap
+#print axioms Projection.fixed_after_gap
+
+#check Projection.forward_basis
+#print axioms Projection.forward_basis
+
+#check Projection.gain_bound
+#print axioms Projection.gain_bound
+
+#check Homogeneous.window_test
+#print axioms Homogeneous.window_test
+
+#check Homogeneous.basis_at_test
+#print axioms Homogeneous.basis_at_test
+
+#check Homogeneous.exclude_paths
+#print axioms Homogeneous.exclude_paths
+
+#check Homogeneous.prefix_bound
+#print axioms Homogeneous.prefix_bound
+
+#check prefix_estimate
+#print axioms prefix_estimate
+
+#check prefix_estimate_rat
+#print axioms prefix_estimate_rat
+
+#check algebraic_independence
+#print axioms algebraic_independence

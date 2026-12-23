@@ -34,3 +34,22 @@ example (a : ℕ → ℚ) (hf : (Set.range a).Finite)
     (ha : ∃ᶠ n in atTop, a n ≠ 0) :
     exponent (series (7/4) a) = subsequenceGrowth a := by
   simpa using exponent_eq (x := 7/4) (by norm_num) (by norm_num) hf ha
+
+example : Family.PrefixEstimate ((1001:ℝ) / 1000) := by
+  simpa using prefix_estimate_rat (x := 1001/1000) (by norm_num) (by norm_num)
+
+-- Every row is nonzero in this example.
+example : AlgebraicIndependent (algebraicClosure ℚ ℂ)
+    (fun i : Fin 1 => (Family.sums (3/2) (fun _ _ => 1) i : ℂ)) := by
+  have h : Family.Detects (fun _ (_ : Fin 1) => 1) := by
+    intro d hd
+    have hn : d 0 ≠ 0 := fun h0 => hd (funext fun i => by
+      rw [Subsingleton.elim i 0]; exact h0)
+    exact (Eventually.of_forall fun _ => by simpa using hn).frequently
+  simpa using algebraic_independence (x := 3/2) (by norm_num) (by norm_num)
+    Set.finite_range_const h
+
+example {r : ℕ} (a : ℕ → Fin r → ℚ) (hf : (Set.range a).Finite) (hd : Family.Detects a) :
+    AlgebraicIndependent (algebraicClosure ℚ ℂ)
+      (fun i => (Family.sums (7/4) a i : ℂ)) := by
+  simpa using algebraic_independence (x := 7/4) (by norm_num) (by norm_num) hf hd
