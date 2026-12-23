@@ -17,3 +17,7 @@ rev = "dc455edfdf027db83e2fe60c5f2a61020a32ee6a"
 
 [[lean_lib]]
 name = "FloorAdelic"
+
+[[lean_lib]]
+name = "ReciprocalFloorSeries"
+srcDir = ".."

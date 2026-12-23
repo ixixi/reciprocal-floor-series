@@ -1,15 +1,17 @@
 # Reciprocal floor series
 
-This Lean 4 library proves a lower bound for the irrationality exponent of a signed series. Let $A>1$ be real. For a sequence of rational numbers $(a_j)_{j\ge 1}$ taking only finitely many values, write $j_1<j_2<\cdots$ for the indices of its nonzero terms. Assume there are infinitely many such indices. Then
+For every **nonintegral rational** $A>1$, this Lean 4 library proves the exact irrationality exponent of a signed series. For a sequence of rational numbers $(a_j)_{j\ge 1}$ taking only finitely many values, write $j_1<j_2<\cdots$ for the indices of its nonzero terms. Assume there are infinitely many such indices. Then
 
 $$
 x=\sum_{j\ge 1}\frac{a_j}{\lfloor A^{3^j}\rfloor}
 \qquad\text{is irrational, and}\qquad
-\mu(x)\ \ge\ \limsup_{\ell\to\infty}
+\mu(x)=\limsup_{\ell\to\infty}
 \frac{3^{j_{\ell+1}}}{\sum_{k=1}^{\ell}3^{j_k}}\ \ge\ 2.
 $$
 
-In particular, an infinite limsup gives a Liouville number. The proof uses the product of the denominators as a common denominator after clearing the coefficients. Reduction of the fraction can only help. Eventually the first omitted nonzero term dominates the remaining tail, even with signed coefficients.
+The theorem [FloorAdelic.exponent_eq](adelic/FloorAdelic/Separation.lean) assumes $1<A$ and $A.\mathrm{den}\ne 1$ for a reduced rational $A$. It applies to every infinite support, including consecutive indices and arbitrarily long gaps. With all coefficients equal to one, the exponent is exactly two.
+
+The lower bound and irrationality hold for every real $A>1$. In particular, an infinite limsup gives a Liouville number. The proof uses the product of the denominators as a common denominator after clearing the coefficients. Reduction of the fraction can only help. Eventually the first omitted nonzero term dominates the remaining tail, even with signed coefficients.
 
 For **integer** $A>1$, the last denominator clears the entire partial sum. We prove $\mu(x)\ge3$ in this case. With every coefficient equal to one the displayed limsup is two, so equality fails.
 
@@ -23,23 +25,26 @@ $$
 
 is algebraically independent over $\overline{\mathbb Q}$ for every real $A>1$. The proof of `Family.independent_sparse` bounds denominators of polynomial evaluations at partial sums. A relation at the limit would persist at every sufficiently long prefix. Successive prefixes then force the relation to vanish along each recurrent direction. These directions span $\mathbb Q^r$.
 
-## Open formalization goals
+The extension to general coefficient rows for nonintegral rational bases is open in Lean. The remaining estimate `Family.PrefixEstimate` tests a polynomial at a prefix extended by a fixed number of terms and concludes exact vanishing at the earlier prefix. The implication from this estimate to algebraic independence is `Family.independent_of_prefix`.
 
-For nonintegral rational $A>1$, the two goals are equality in the exponent bound for arbitrary infinite support and algebraic independence under the linear form condition alone. Two reductions isolate the missing estimates.
+## Proof of the upper bound
 
-- `Window.Separation` bounds the distance from a **finite** block to rational numbers at scales selected by signed ternary sums. The proof of `exponent_eq_of_separation` includes the choice of block and index for each denominator.
-- `Family.PrefixEstimate` uses a fixed number of additional terms to test polynomial values. It implies that every relation at the limit holds at all sufficiently long prefixes. The conclusion of `Family.independent_of_prefix` includes dense sign rows.
+For each fixed width and finite alphabet, [separation_rat](adelic/FloorAdelic/Separation.lean) gives one threshold for all blocks and all positive signed sums $B$ of powers of three at the nonzero positions. With $X=A^{3^{n+1}}$ and $R=\sum_{j<L} c_j/\lfloor X^{3^j}\rfloor$, it proves
 
-Both estimates remain hypotheses. The separate [adelic target](adelic/FloorAdelic.lean) verifies the product inequality from the Subspace Theorem for rational vectors in general position. For nonintegral rational $A>1$, [`window_ne`](adelic/FloorAdelic/Ternary.lean) proves that for any fixed $L\ge 1$ and nonzero rational polynomial $P$,
 $$
- P(x_n,\lfloor x_n\rfloor,\lfloor x_n^3\rfloor,\ldots,\lfloor x_n^{3^{L-1}}\rfloor)\ne 0,
- \qquad x_n=A^{3^{n+1}},
+1\le q\le X^{B-1}\quad\Longrightarrow\quad |qR-p|\ge X^{-B-1}.
 $$
-for all sufficiently large $n$. Equivalently, these sequences are algebraically independent over $\mathbb Q$ after restriction to any infinite subsequence (`window_independent`). The transfers to the two estimates for sums remain open in Lean.
+
+* [Degree](adelic/FloorAdelic/Degree.lean) and [Exchange](adelic/FloorAdelic/Exchange.lean) bound the degrees of a primitive polynomial relation by comparing bases at the real place and the primes of the numerator and denominator of $A$.
+* [Graph](adelic/FloorAdelic/Graph.lean) adjoins a polynomial value to independent integer sequences. Its defining relation lets the real basis use a high-degree component. [Pair](adelic/FloorAdelic/Pair.lean) excludes two simultaneously small forms, including when the integers satisfy a polynomial relation.
+* [Approximation](adelic/FloorAdelic/Approximation.lean), [Steps](adelic/FloorAdelic/Steps.lean) and [Digits](adelic/FloorAdelic/Digits.lean) construct two polynomial approximants with nonzero constant determinant in the power variable. Cubing and adding one simple pole implement the three signed digits.
+* [Specialize](adelic/FloorAdelic/Specialize.lean) and [Block](adelic/FloorAdelic/Block.lean) evaluate the formal errors at the actual floors. The existing [denominator selection argument](ReciprocalFloorSeries/Upper.lean) then yields the upper bound.
+
+The moving coordinates themselves are also algebraically independent as sequence germs on any infinite subsequence ([Ternary](adelic/FloorAdelic/Ternary.lean)). This separate result concerns the denominators before summation.
 
 ## Lean statements
 
-The namespace is `ReciprocalFloorSeries`. The index `n` represents $j=n+1$. The exponent is the supremum of the nonnegative real exponents permitted by mathlib's `LiouvilleWith`, with values in the extended nonnegative reals. Allowing a constant in the error bound preserves the supremum.
+The series definitions are in `ReciprocalFloorSeries`. The proof of equality is in `FloorAdelic`. The index `n` represents $j=n+1$. The exponent is the supremum of the nonnegative real exponents permitted by mathlib's `LiouvilleWith`, with values in the extended nonnegative reals. Allowing a constant in the error bound preserves the supremum.
 
 | File | Main declarations |
 |---|---|
@@ -54,6 +59,10 @@ The namespace is `ReciprocalFloorSeries`. The index `n` represents $j=n+1$. The 
 
 ## Reproduction
 
+For the exact exponent, use the combined build below. The smaller build is available to downstream users of the elementary results.
+
+### Elementary library
+
 Use Git and elan. The toolchain selects Lean 4.35.0 and the manifest pins [mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679).
 
 ```bash
@@ -66,18 +75,20 @@ lake env lean checks/Verify.lean
 
 The [audit](checks/Verify.lean) checks 36 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. A local con-ron replay accepted 28,930 declarations including dependencies.
 
-### Adelic target
+### Combined build for the exact exponent
 
-Run these commands from the repository root. This independent Lake package uses Lean 4.35.0-rc3, [mathlib 5e0c4e5](https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22) and Ralf Stephan's [Subspace-Theorems e345643](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc). The window results apply the fixed-scale separation theorem from [rational-power-floor-rigidity dc455ed](https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a). Keeping it separate preserves the root library's toolchain for downstream users.
+Run these commands from the repository root. This Lake package compiles the same series sources from the parent directory and the adelic modules together. It uses Lean 4.35.0-rc3, [mathlib 5e0c4e5](https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22) and Ralf Stephan's [Subspace-Theorems e345643](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc). The degree and growth arguments use the weighted polynomial spaces, rational change of basis and nonvanishing results from [rational-power-floor-rigidity dc455ed](https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a). No compiled modules cross the toolchain boundary.
 
 ```bash
 cd adelic
 lake resolve-deps
 lake exe cache get
+lake build ReciprocalFloorSeries
 lake build
+lake env lean Cases.lean
 lake env lean Verify.lean
 ```
 
-The four declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 83,446 declarations including dependencies.
+The 16 declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 84,428 declarations including dependencies.
 
 OpenAI Codex developed the Lean proofs.
