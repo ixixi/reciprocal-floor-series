@@ -164,6 +164,33 @@ For the same support and coefficients, Theorem~\ref{main} replaces
 $u_\ell$ in the denominator by $\sum_{k\le\ell}u_k$. Thus every $k$th
 index gives $3^k$ in the integer case and $3^k-1$ here.
 
+\smallskip
+\noindent\emph{Why the last denominator suffices.}
+Here is an elementary proof of this specialization for integer bases.
+Clear the finite coefficient alphabet by a common multiple, which leaves
+$\mu$ unchanged. Write $X_n=N^{3^{n+1}}$, $|a_n|\le C$ and use the
+partial sums $U_n$ above. We have $|U-U_n|\le T/X_n$ for a fixed $T$.
+If $i<j$ are consecutive nonzero positions, then $X_iU_{i+1}$ is an
+integer and $|U-U_{i+1}|\asymp 1/X_j$, since the term at $j$ dominates
+the remaining tail. This proves irrationality and the lower bound.
+
+For the reverse inequality take $r$ above the displayed upper limit,
+assumed finite. Given large $q$, choose $n$ minimal with
+$X_n^2\ge (2T+1)q$. Then $X_n\ll q^{3/2}$. If $p/q\ne U_{n+1}$, then
+\[
+ |U-p/q|\ge \frac1{qX_n}-\frac{T}{X_n^3}\ge\frac1{2qX_n}\gg q^{-r}.
+\]
+Otherwise let $i\le n$ be the last nonzero position and put
+$R=N^{3^i}$, $z=a_i$. Then $pR^3=q(vR^2+z)$ for some integer $v$.
+Multiplying by $z-vR^2$ gives $R^3\mid qz^2$, so $X_i\le qC^2$ even
+after cancellation. For the next nonzero position $j$ we have
+$X_j\le X_i^r$ eventually. Hence $|U-p/q|\gg 1/X_j\gg q^{-r}$.
+The divisibility step has no such justification for the floors in
+Theorem~\ref{main}.
+
+\smallskip
+\noindent\emph{Comparison with other independence criteria.}
+
 The criterion of Han\v{c}l, Kristensen and Laursen
 \cite[Theorem 2 of the preprint]{HKL} for algebraic independence of
 series of rational terms does not apply directly to our representation.
