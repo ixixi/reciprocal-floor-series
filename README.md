@@ -33,15 +33,21 @@ If $k$ is the largest number of consecutive omissions recurring arbitrarily late
 
 The lower endpoint $2\cdot 3^k$ holds whenever runs of $k$ omissions recur arbitrarily late and every window of fixed length sufficiently far along the sequence has at most $k$ omissions. See `FloorAdelic.thin_exponent`.
 
+The [gap test](adelic/FloorAdelic/Gaps.lean) enumerates every complementary interval in $[2,\infty)$ by checking a rational midpoint. Both $13/2$ and $54/7$ occur but nothing strictly between them does. In particular, $7$ is impossible.
+
+For $k\ge1$ the part of the spectrum in $[2\cdot3^k,3^{k+1}-1]$ has [dimension](adelic/FloorAdelic/BandDimension.lean) $\log\lambda_k/\log 3$, where $\sum_{j=1}^{k+1}\lambda_k^{-j}=1$. Its [Hausdorff measure](adelic/FloorAdelic/BandNull.lean) in that dimension is zero. For $k=1$ the root is the golden ratio.
+
 ## Algebraic independence
 
-Let $A>1$ be a nonintegral rational and let $c_n$ be a sequence in a finite subset of $\mathbb Q^r$. Suppose every nonzero rational linear form is nonzero on infinitely many $c_n$. Then
+For all integers $B,d\ge2$, the same recurrent-row criterion below holds for $\sum_{n\ge0} c_n B^{-d^{n+1}}$. The [elementary proof](ReciprocalFloorSeries/IntegerIndependent.lean) isolates a coefficient using digit sums and directional derivatives.
+
+Let $A>1$ be rational, including integers, and let $c_n$ be a sequence in a finite subset of $\mathbb Q^r$. Suppose every nonzero rational linear form is nonzero on infinitely many $c_n$. Then
 
 $$
 \left(\sum_{n\ge 0}\frac{c_{n,i}}{\lfloor A^{3^{n+1}}\rfloor}\right)_{i=1}^r
 $$
 
-is algebraically independent over $\overline{\mathbb Q}$. The [converse](adelic/FloorAdelic/Criterion.lean) follows from an eventual linear relation. The criterion allows consecutive nonzero rows and zero rows in any positions. In particular, the series with every coefficient equal to one is transcendental and has irrationality exponent two.
+is algebraically independent over $\overline{\mathbb Q}$. The [converse](adelic/FloorAdelic/Criterion.lean) follows from an eventual linear relation. The criterion allows consecutive nonzero rows and zero rows in any positions. In particular, the series with every coefficient equal to one is transcendental. Its exponent is two at nonintegral rational bases and three at integer bases.
 
 ### The uniform prefix test
 
@@ -89,10 +95,14 @@ The series definitions are in `ReciprocalFloorSeries`. The main proofs are in `F
 | [Sparse](ReciprocalFloorSeries/Sparse.lean) | `Family.stable_of_sparse`, `Family.independent_sparse` |
 | [Separation](adelic/FloorAdelic/Separation.lean) | `FloorAdelic.separation_rat`, `FloorAdelic.exponent_eq` |
 | [Prefix](adelic/FloorAdelic/Prefix.lean) | `FloorAdelic.prefix_estimate_rat`, `FloorAdelic.algebraic_independence` |
-| [Criterion](adelic/FloorAdelic/Criterion.lean) | `algebraic_independence_iff` |
+| [Criterion](adelic/FloorAdelic/Criterion.lean) | `rational_independence_iff`, `sparse_independence_iff` |
 | [Spectrum](adelic/FloorAdelic/Spectrum.lean) | `growth_finite_iff`, `exponent_band`, `growth_sparse_blocks` |
 | [Classes](adelic/FloorAdelic/Classes.lean) and [Deletions](adelic/FloorAdelic/Deletions.lean) | `residue_independent`, `residue_exponent`, `residue_sum_exponent`, `deletion_exponent` |
 | [Orbit](adelic/FloorAdelic/Orbit.lean) and [Realization](adelic/FloorAdelic/Realization.lean) | `orbit_necessary`, `Follows.growth_eq`, `template_exponent`, `spectrum_iff` |
+
+## Independent statements
+
+In `adelic/`, [SeriesReview/Challenge.lean](adelic/SeriesReview/Challenge.lean) states the exponent formula, the two independence criteria for rational and integer bases and the spectrum criterion in mathlib notation. Run `lake build SeriesReview.Challenge SeriesReview.Solution` before `lake comparator`. Only the challenge has proof placeholders. The [solution](adelic/SeriesReview/Solution.lean) imports the proofs directly.
 
 ## Reproduction
 
@@ -110,13 +120,13 @@ lake env lean checks/Cases.lean
 lake env lean checks/Verify.lean
 ```
 
-The [audit](checks/Verify.lean) checks 36 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. A local con-ron replay accepted 28,930 declarations including dependencies.
+The [audit](checks/Verify.lean) checks 38 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 [Integer-base checks](checks/IntegerExact.lean) cover ten more declarations and four examples. Run `lake env lean -DwarningAsError=true checks/IntegerExact.lean`. The same three axioms suffice and con-ron accepted 18,263 declarations including dependencies.
 
 ### Combined build for all results
 
-Run these commands from the repository root. This Lake package compiles the same series sources from the parent directory and the adelic modules together. It uses Lean 4.35.0-rc3, [mathlib 5e0c4e5](https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22) and Ralf Stephan's [Subspace-Theorems e345643](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc). The degree and growth arguments use the weighted polynomial spaces, rational change of basis and nonvanishing results from [rational-power-floor-rigidity dc455ed](https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a). No compiled modules cross the toolchain boundary.
+Run these commands from the repository root. This Lake package compiles the same series sources from the parent directory and the adelic modules together. It uses Lean 4.35.0-rc3, [mathlib 5e0c4e5](https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22) and Ralf Stephan's [Subspace-Theorems e345643](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc). The degree and growth arguments use the weighted polynomial spaces, rational change of basis and nonvanishing results from [rational-power-floor-rigidity 5094f5c](https://github.com/ixixi/rational-power-floor-rigidity/tree/5094f5cf82f4e9bf5b71f3067a2413ec69470205). No compiled modules cross the toolchain boundary.
 
 ```bash
 cd adelic
@@ -128,7 +138,7 @@ lake env lean Cases.lean
 lake env lean Verify.lean
 ```
 
-The 52 declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 85,645 declarations including dependencies.
+The 61 declarations in [this audit](adelic/Verify.lean) use the same three axioms.
 
 With `leanexport` and `con-ron` on the executable path, replay the combined check in Bash from `adelic/`.
 

@@ -10,6 +10,9 @@ public import FloorAdelic.Classes
 public import FloorAdelic.Deletions
 public import FloorAdelic.Realization
 public import FloorAdelic.Coding
+public import FloorAdelic.Gaps
+public import FloorAdelic.BandDimension
+public import FloorAdelic.BandNull
 
 /-! The S-integral subspace estimate used when comparing two bases of a
 space of rational sequences. This target uses the dependency's toolchain. -/

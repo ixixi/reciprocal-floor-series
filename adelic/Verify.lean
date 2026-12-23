@@ -149,3 +149,30 @@ open FloorAdelic
 #print axioms sparse_independence_iff
 #check thin_exponent
 #print axioms thin_exponent
+
+#check rational_independence_iff
+#print axioms rational_independence_iff
+
+#check spectrumGap_iff
+#print axioms spectrumGap_iff
+
+#check finiteSpectrum_gaps
+#print axioms finiteSpectrum_gaps
+
+#check gap_thirteen_halves
+#print axioms gap_thirteen_halves
+
+#check band_root
+#print axioms band_root
+
+#check spectrumBand_zero
+#print axioms spectrumBand_zero
+
+#check spectrumBand_dim
+#print axioms spectrumBand_dim
+
+#check spectrumBand_dim_one
+#print axioms spectrumBand_dim_one
+
+#check spectrumBand_null
+#print axioms spectrumBand_null

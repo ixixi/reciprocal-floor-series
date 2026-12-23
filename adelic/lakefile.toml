@@ -13,7 +13,7 @@ rev = "e345643c2531c6902c38d316c3490f5b55b182cc"
 [[require]]
 name = "rational-power-floor-rigidity"
 git = "https://github.com/ixixi/rational-power-floor-rigidity"
-rev = "dc455edfdf027db83e2fe60c5f2a61020a32ee6a"
+rev = "5094f5cf82f4e9bf5b71f3067a2413ec69470205"
 
 [[lean_lib]]
 name = "FloorAdelic"
@@ -21,3 +21,7 @@ name = "FloorAdelic"
 [[lean_lib]]
 name = "ReciprocalFloorSeries"
 srcDir = ".."
+
+[[lean_lib]]
+name = "SeriesReview"
+roots = ["SeriesReview.Challenge", "SeriesReview.Solution"]

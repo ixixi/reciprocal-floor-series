@@ -1,0 +1,15 @@
+{
+  "challenge_module": "SeriesReview.Challenge",
+  "solution_module": "SeriesReview.Solution",
+  "theorem_names": [
+    "SeriesCertificate.exponent",
+    "SeriesCertificate.rational",
+    "SeriesCertificate.integral",
+    "SeriesCertificate.spectrum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

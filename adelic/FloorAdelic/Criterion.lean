@@ -2,6 +2,7 @@ module
 
 public import FloorAdelic.Prefix
 public import ReciprocalFloorSeries.Sparse
+public import ReciprocalFloorSeries.IntegerIndependent
 
 /-! A linear combination that eventually annihilates the rows is a finite
 rational sum. This direction also holds for irrational real bases. -/
@@ -60,11 +61,24 @@ theorem detects_of_independent {x : ℝ} (hx : 1 < x) (hf : (Set.range a).Finite
   have ht := congrArg (eval (fun j ↦ if j = i then (1:ℚ) else 0)) he
   simpa [P,← hz] using ht
 
-/-- Theorem 1.2, in both directions. -/
+/-- The nonintegral case of the floor-series criterion. -/
 theorem algebraic_independence_iff {x : ℚ} (hx : 1 < x) (hb : x.den ≠ 1)
     (hf : (Set.range a).Finite) :
     AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i ↦ (sums x a i : ℂ)) ↔ Detects a :=
   ⟨detects_of_independent (by exact_mod_cast hx) hf, algebraic_independence hx hb hf⟩
+
+/-- Recurrent rows characterize algebraic independence for every rational base above one. -/
+theorem rational_independence_iff {x : ℚ} (hx : 1 < x) (hf : (Set.range a).Finite) :
+    AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i ↦ (sums x a i : ℂ)) ↔ Detects a := by
+  by_cases hb : x.den = 1
+  · have he : (x : ℝ) = (x.num.natAbs : ℝ) := by
+      rw [Nat.cast_natAbs, Int.cast_abs, abs_of_pos
+        (Int.cast_pos.mpr (Rat.num_pos.mpr (zero_lt_one.trans hx))), Rat.cast_def, hb,
+        Nat.cast_one, div_one]
+    have h : (1 : ℝ) < x.num.natAbs := by rw [← he]; exact_mod_cast hx
+    rw [he]
+    exact integer_floor_independence_iff (by exact_mod_cast h) hf
+  · exact algebraic_independence_iff hx hb hf
 
 /-- The sparse case of Theorem 1.2, including irrational and integral bases. -/
 theorem sparse_independence_iff {x : ℝ} (hx : 1 < x) (hf : (Set.range a).Finite)
