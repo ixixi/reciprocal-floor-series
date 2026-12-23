@@ -10,5 +10,10 @@ name = "SubspaceTheorems"
 git = "https://github.com/rwst/Subspace-Theorems"
 rev = "e345643c2531c6902c38d316c3490f5b55b182cc"
 
+[[require]]
+name = "rational-power-floor-rigidity"
+git = "https://github.com/ixixi/rational-power-floor-rigidity"
+rev = "dc455edfdf027db83e2fe60c5f2a61020a32ee6a"
+
 [[lean_lib]]
 name = "FloorAdelic"

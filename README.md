@@ -30,7 +30,12 @@ For nonintegral rational $A>1$, the two goals are equality in the exponent bound
 - `Window.Separation` bounds the distance from a **finite** block to rational numbers at scales selected by signed ternary sums. The proof of `exponent_eq_of_separation` includes the choice of block and index for each denominator.
 - `Family.PrefixEstimate` uses a fixed number of additional terms to test polynomial values. It implies that every relation at the limit holds at all sufficiently long prefixes. The conclusion of `Family.independent_of_prefix` includes dense sign rows.
 
-Both estimates remain hypotheses. The separate [adelic target](adelic/FloorAdelic.lean) verifies the product inequality from the Subspace Theorem for rational vectors in general position. The transfers from this inequality to the two estimates remain open in Lean.
+Both estimates remain hypotheses. The separate [adelic target](adelic/FloorAdelic.lean) verifies the product inequality from the Subspace Theorem for rational vectors in general position. For nonintegral rational $A>1$, [`window_ne`](adelic/FloorAdelic/Ternary.lean) proves that for any fixed $L\ge 1$ and nonzero rational polynomial $P$,
+$$
+ P(x_n,\lfloor x_n\rfloor,\lfloor x_n^3\rfloor,\ldots,\lfloor x_n^{3^{L-1}}\rfloor)\ne 0,
+ \qquad x_n=A^{3^{n+1}},
+$$
+for all sufficiently large $n$. Equivalently, these sequences are algebraically independent over $\mathbb Q$ after restriction to any infinite subsequence (`window_independent`). The transfers to the two estimates for sums remain open in Lean.
 
 ## Lean statements
 
@@ -63,7 +68,7 @@ The [audit](checks/Verify.lean) checks 36 declarations. Each depends only on `pr
 
 ### Adelic target
 
-Run these commands from the repository root. This independent Lake package uses Lean 4.35.0-rc3, [mathlib 5e0c4e5](https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22) and Ralf Stephan's [Subspace-Theorems e345643](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc). Keeping it separate preserves the root library's toolchain for downstream users.
+Run these commands from the repository root. This independent Lake package uses Lean 4.35.0-rc3, [mathlib 5e0c4e5](https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22) and Ralf Stephan's [Subspace-Theorems e345643](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc). The window results apply the fixed-scale separation theorem from [rational-power-floor-rigidity dc455ed](https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a). Keeping it separate preserves the root library's toolchain for downstream users.
 
 ```bash
 cd adelic
@@ -73,6 +78,6 @@ lake build
 lake env lean Verify.lean
 ```
 
-The two declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 82,574 declarations including dependencies.
+The four declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 83,446 declarations including dependencies.
 
 OpenAI Codex developed the Lean proofs.

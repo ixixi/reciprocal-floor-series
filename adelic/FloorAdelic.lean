@@ -1,6 +1,7 @@
 module
 
 public import DiophantineApproximation.SubspaceAffine
+public import FloorAdelic.Ternary
 
 /-! The S-integral subspace estimate used when comparing two bases of a
 space of rational sequences. This target uses the dependency's toolchain. -/
