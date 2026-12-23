@@ -45,7 +45,9 @@ after replacing each floor by the corresponding power plus its error.
 It gives uniform estimates for finite words, including a polynomial test
 that looks ahead a fixed number of terms. We characterize the finite
 exponents by a shift inequality on the ternary Cantor set and realize
-each with binary coefficients. All three theorems are formalized in Lean~4.
+each with binary coefficients. The spectrum has Hausdorff dimension
+$\log 2/\log 3$ and zero measure in that dimension. All three main
+theorems are formalized in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -128,7 +130,11 @@ For every nonintegral rational $A>1$ and every $t>0$,
  \quad\Longleftrightarrow\quad
  t\in C\quad\text{and}\quad t\le T^i(t)\quad(i\ge0).
 \]
-Every such exponent occurs with coefficients in $\{0,1\}$.
+Every such exponent occurs with coefficients in $\{0,1\}$. Moreover,
+for $s=\log 2/\log 3$,
+\[
+ \dim_H\mathcal M_A=s,\qquad \mathcal H^s(\mathcal M_A)=0.
+\]
 \end{theorem}
 
 An exponent is finite precisely when the gaps in the support are bounded.
@@ -856,19 +862,63 @@ parameters for interval maps with a hole at zero
 set with the endpoint convention of Section~1. The reversed words above
 realize the orbit condition by supports of reciprocal floor series.
 
+\subsection*{Dimension and measure}
+Put $s=\log 2/\log 3$ and $E=\{t\in C:t>0,\ T^i(t)\ge t\ (i\ge0)\}$.
+The map $t\mapsto2/t$ is an involution and is Lipschitz on each
+$[1/n,\infty)$. By countable stability it suffices to prove the
+dimension and measure assertions for $E$.
+
+For $\epsilon>0$ put $K=\{t\in C:T^i(t)\ge\epsilon\ (i\ge0)\}$.
+This is compact and $\mathcal H^s(K)<\infty$, since $C$ is covered by
+$2^n$ intervals of length $3^{-n}$. Define
+\[
+ \Phi(B)=(B/3)\cup((2+B)/3).
+\]
+Then $K\subseteq\Phi(K)$ by forward invariance, and
+$\mathcal H^s(\Phi(B))\le 2\cdot3^{-s}\mathcal H^s(B)=\mathcal H^s(B)$.
+For $3^{-n}<\epsilon$, the set $\Phi^n(K)$ contains the two disjoint
+sets $K$ and $3^{-n}K$. Consequently
+\[
+ (1+3^{-ns})\mathcal H^s(K)\le\mathcal H^s(\Phi^n(K))
+   \le\mathcal H^s(K),
+\]
+so $\mathcal H^s(K)=0$. Taking $\epsilon=1/m$, $m\ge1$, covers $E$ by
+countably many such null sets.
+
+For the reverse dimension bound fix $b\ge1$. Start a ternary expansion
+with $b+1$ zeros. Follow them by successive blocks consisting of a
+$2$ and $b$ free digits from $\{0,2\}$. The resulting point is at most
+$3^{-(b+1)}$, whereas every positive shift has a $2$ among its first
+$b+1$ digits. Thus all these points lie in $E$.
+Reading only the free digits and dividing each by two gives a binary
+expansion. This defines a surjection onto $[0,1]$ that is H\"older
+continuous with exponent $\gamma=sb/(b+1)$. Indeed, if the first
+different free digit has index $i$ starting at zero, the images are at
+distance at most $2^{-i}$. The original points are separated by at least
+$3^{-(b+3+i+\lfloor i/b\rfloor)}$, since two different ternary digits
+leave a middle-third gap. The H\"older bound follows from
+$3^{\gamma(1+1/b)}=2$. Hence $1\le\dim_H E/\gamma$. Letting
+$b\to\infty$ gives $\dim_H E=s$.
+
 \section{Formal verification}
 The Lean library \cite{Lean} proves irrationality for every real $A>1$
 in \code{ReciprocalFloorSeries.}\allowbreak\code{irrational\_series}.
-In the namespace
-\code{FloorAdelic}, \code{power\_separation\_rat} proves
-Proposition~\ref{separation} for all sufficiently large integers $m$.
-Theorems~\ref{main}, \ref{family} and~\ref{spectrum} correspond to\par\noindent
-\code{exponent\_eq}, \code{algebraic\_independence\_iff}
-and \code{spectrum\_iff}, respectively.
-Theorem~\ref{prefix} is \code{prefix\_estimate\_rat}.
-The proof of \code{Follows.growth\_eq} allows the changes of digits in
-Section~\ref{digitspectrum}. The bounds \eqref{bands} and the endpoint
-examples are in \code{Spectrum}, \code{Classes} and \code{Deletions}.
+For nonintegral rational bases the following declarations are in the
+namespace \code{FloorAdelic}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\hline
+Result & Declaration \\ \hline
+Theorem~\ref{main} & \code{exponent\_eq}\\
+Theorem~\ref{family} & \code{algebraic\_independence\_iff}\\
+Theorem~\ref{spectrum}, characterization & \code{spectrum\_iff}, \code{template\_exponent}\\
+Dimension and measure & \code{finiteSpectrum\_dim}, \code{finiteSpectrum\_null}\\
+Bands and endpoints & \code{exponent\_band}, \code{residue\_exponent}, \code{deletion\_exponent}\\
+Proposition~\ref{separation}, all large $m$ & \code{power\_separation\_rat}\\
+Theorem~\ref{prefix} & \code{prefix\_estimate\_rat}\\
+Restoring omitted terms & \code{Follows.growth\_eq}\\ \hline
+\end{tabular}
+\end{center}
 For integer bases the library proves the lower bound $3$. The exact
 value in the opening example comes from \cite{Bugeaud}.
 
@@ -888,8 +938,8 @@ fixed constants.
 \subsection*{Disclosure}
 OpenAI Codex assisted with the mathematical arguments, developed the
 Lean formalization for this article and drafted the English text.
-Comments from GPT~6.3 Astra suggested studying the bands of exponents
-and their Cantor structure. Gemini Carbon suggested deleting blocks
+Comments from GPT~6.3 Astra suggested the exponent bands,
+the dimension formula and the vanishing of the critical measure. Gemini Carbon suggested deleting blocks
 of consecutive terms.
 
 \begin{thebibliography}{9}
@@ -930,7 +980,7 @@ Y.~Odagiri,
 \cite{Companion}, revision \code{dc455ed}.
 
 \bibitem{Lean}
-Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/f570cc49b9bfe5899de10a909936a791339f9379}
+Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/7789a484f064a9415d6ebe426676c81d51dda488}
 {Reciprocal floor series}, Lean 4 library, combined build in \code{adelic/}.
 
 \bibitem{Zhang}
