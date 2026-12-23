@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleWith
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Instances.CantorSet
@@ -48,6 +49,16 @@ theorem spectrum {x : ℚ} (hx : 1 < x) (hb : x.den ≠ 1) {t : ℝ} (ht : 0 < t
     (∃ a : ℕ → ℚ, (Set.range a).Finite ∧ (∃ᶠ n in atTop, a n ≠ 0) ∧
       μ (∑' n, (a n : ℝ) * w n) = ENNReal.ofReal (2/t)) ↔
       t ∈ cantorSet ∧ ∀ k : ℕ, t ≤ T^[k] t :=
+  by sorry
+
+theorem delay {x : ℚ} (hx : 1 < x) (hb : x.den ≠ 1) {r D L : ℕ} (hr : 0 < r) :
+    let X := fun n : ℕ => (x : ℝ) ^ (3 ^ (n + 1) : ℕ)
+    let U := fun (a : ℕ → Fin r → ℚ) (n : ℕ) (i : Fin r) =>
+      ∑ j ∈ range n, (a j i : ℝ) * (⌊X j⌋₊ : ℝ)⁻¹
+    (∀ S : Set (Fin r → ℚ), S.Finite → ∀ P : MvPolynomial (Fin r) ℚ, P.totalDegree ≤ D →
+      ∀ K : ℝ, 0 < K → ∀ᶠ n in atTop, ∀ a : ℕ → Fin r → ℚ, (∀ j < n+L, a j ∈ S) →
+        |MvPolynomial.aeval (U a (n+L)) P| ≤ K / X (n+L) → MvPolynomial.aeval (U a n) P = 0)
+      ↔ (if r = 1 then D else D + D/3) < 3^(L+1) :=
   by sorry
 
 end SeriesCertificate

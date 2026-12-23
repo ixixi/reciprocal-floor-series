@@ -4,6 +4,8 @@ public import DiophantineApproximation.SubspaceAffine
 public import FloorAdelic.Ternary
 public import FloorAdelic.Separation
 public import FloorAdelic.Prefix
+public import FloorAdelic.OptimalDelay
+public import FloorAdelic.Periodic
 public import FloorAdelic.Criterion
 public import FloorAdelic.Spectrum
 public import FloorAdelic.Classes

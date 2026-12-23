@@ -44,12 +44,15 @@ space. For integer bases an elementary digit argument proves this
 criterion with $3$ replaced by any integer $d\ge2$. For the original
 cubic sequence the criterion extends to all real bases greater than one
 when the gaps between nonzero vectors tend to infinity. For nonintegral
-rational bases we compare the degrees of polynomial relations before and
-after replacing each floor by the corresponding power plus its error.
-This gives uniform estimates for finite words, including a polynomial test
-that looks ahead a fixed number of terms. We characterize the finite
-exponents by a shift inequality on the ternary Cantor set and realize
-each with binary coefficients. The spectrum has Hausdorff dimension
+rational bases we determine the optimal delay $L$ in a polynomial test
+on partial sums. If a polynomial value is bounded in absolute value by
+a constant times the first omitted reciprocal power, the polynomial
+vanishes $L$ terms earlier. For rational polynomials of total degree at
+most $D$ this test holds uniformly over sufficiently long words exactly
+when $3^{L+1}>D$ in one variable or $3^{L+1}>D+\fl{D/3}$ in two or more
+variables. We characterize the finite exponents by a shift inequality
+on the ternary Cantor set and realize each with binary coefficients.
+The spectrum has Hausdorff dimension
 $\log 2/\log 3$ and zero measure in that dimension. We enumerate
 its gaps and compute the dimension of each band. Each nontrivial
 band has zero Hausdorff measure in its own dimension. The main
@@ -135,6 +138,16 @@ modulo $k\ge1$. These $k$ subsums are algebraically independent.
 Each has exponent $3^k-1$ by the geometric sum formula, whereas their
 sum has exponent $2$. In particular, the even and odd subsums each have
 exponent $8$.
+
+The key step in the independence proof for a nonintegral rational base
+is to pass from a relation $P(U)=0$ to exact equalities $P(U_n)=0$ for
+all large $n$. The tail bound gives only $|P(U_n)|\ll X_n^{-1}$.
+How many further terms must we include for the bound
+$|P(U_{n+L})|\le C/X_{n+L}$ to force the equality at $n$?
+Theorem~\ref{prefix} gives the optimal delay $L$ for each degree bound,
+uniformly over finite words. For degree seven, one further term suffices
+in one variable. In two variables $Z_1(Z_1^3-Z_2)^2$ shows why we need
+two further terms.
 
 Which exponents can occur as the support varies? Let $\mathcal M_A$
 be the set of finite values in Theorem~\ref{main}. On the middle-thirds
@@ -261,12 +274,22 @@ positive integer coefficients $t_i(n)$ on the support and requires
 $t_2(n)/t_1(n)^M\to\infty$ there for every $M>0$.
 Here that ratio is at most two.
 
+For integer bases and periodic coefficient vectors of period $p$,
+splitting the sum into residue classes gives
+\[
+ \sum_{n\ge0}a_n B^{-d^{n+1}}
+ =\sum_{i=0}^{p-1}a_i f_{d^p}(B^{-d^{i+1}}),
+ \qquad f_q(z)=\sum_{j\ge0}z^{q^j}.
+\]
+This reduces the question to values of a single Fredholm series,
+as in Loxton and van der Poorten~\cite[Theorem~3]{LvP}.
+
 Nishioka \cite[Theorem~1]{Nishioka} treats one Fredholm series
 $\sum_{n\ge0}\sigma_{d,n}z^{d^n}$ for each $d=2,3,\ldots$, allowing
 a finite alphabet of nonzero algebraic coefficients for each $d$
 and any algebraic argument $0<|z|<1$. Theorem~\ref{family} treats
-several series with the \emph{same} $d$ at $z=1/B$, allowing zero
-coefficients and arbitrary signs.
+several series with the \emph{same} $d$ at $z=1/B$, allowing arbitrary
+finite rational alphabets, including zeros, without assuming periodicity.
 
 \smallskip
 \noindent\emph{The nonintegral case.}
@@ -279,7 +302,12 @@ growth estimate \eqref{growth} are special cases of
 estimates with variable integer multipliers let us rule out two
 simultaneously small linear forms in a rational approximant's numerator
 and denominator. They also let us eliminate subsequent floors from
-relations among the coordinates of a partial sum.
+relations among the coordinates of a partial sum. To determine the
+optimal delay we start the calculation several terms before the prefix
+under test. This puts the prefix and the longer sum in a single window.
+For polynomials of total degree at most $D$ in several variables,
+cancellation between $T_i^{-3}$ and $T_{i+1}^{-1}$ accounts for the
+extra $\fl{D/3}$ in Theorem~\ref{prefix}.
 
 \section{Two degrees of a relation}\label{degrees}
 
@@ -852,44 +880,68 @@ linear system whose rank is unchanged by extension to $K_0$.
 This proves the proposition.
 \end{proof}
 
-\section{A uniform polynomial test}\label{test}
-\begin{theorem}\label{prefix}
-Fix $A\in\Q\setminus\Z$, $A>1$, a finite set $\A\subset\Q^r$,
-$P\in\Q[Z_1,\ldots,Z_r]$ and $C\in\R$. There is an integer $L\ge0$
-such that for every sufficiently large $n$ and every word of length
-$n+L$ in $\A$,
-\[
+\section{Optimal delay in the polynomial test}\label{test}
+
+For a real base $A>1$ and integers $r\ge1$, $D,L\ge0$, call $L$ a
+\emph{sufficient delay} if the following holds. For every finite
+$\A\subset\Q^r$, every $P\in\Q[Z_1,\ldots,Z_r]$ of total degree at most
+$D$ and every real $C>0$, there exists $n_0$ such that for all
+$n\ge n_0$ and all words in $\A^{n+L}$,
+\begin{equation}\label{delaytest}
   |P(U_{n+L})|\le C/X_{n+L}\quad\Longrightarrow\quad P(U_n)=0 .
+\end{equation}
+Thus $n_0$ may depend on $\A,P,C$ as well as on $A,r,D,L$.
+
+\begin{theorem}\label{prefix}
+Let $A>1$ be rational and nonintegral, and let $r\ge1$, $D,L\ge0$
+be integers. Then $L$ is a sufficient delay if and only if
+\[
+ 3^{L+1}>h_r(D),\qquad
+ h_r(D)=
+ \begin{cases}
+ D & (r=1),\\
+ D+\fl{D/3} & (r\ge2).
+ \end{cases}
 \]
+The inequality is necessary for every real $A>1$.
 \end{theorem}
 
-\begin{proof}
-Take $D\ge\deg P$, $s$ and $c$ as in \eqref{size}, and choose $L$
-with $3^L>sc+1$. Suppose a sequence of counterexamples exists.
-Make the choices used in Proposition~\ref{cut}. In particular the
-$L$ letters following the cut are fixed. Write $x=X_n$,
-$Y_i=T_{n+i}$ for $0\le i<L$, and express $z_n=Mu$ in a rational
-basis $u$ of $p\le s$ of its coordinates. The basis is independent
-over $\Q(x,Y_0,\ldots,Y_{L-1})$ by Proposition~\ref{cut}.
-Choose a rational row $\ell$ representing $q_j^D P(U_j)=\ell z_j$
-for all $j$. Set
-\[
- G=\ell B_{d_0a_{n+L-1}}(Y_{L-1})\cdots B_{d_0a_n}(Y_0)M,\qquad
- N=D\sum_{i<L}3^i .
-\]
-In the shifted coordinates the coefficient of $X^N$ in $G$ is
-$\ell M$, since each factor has leading coefficient the identity.
-This row is nonzero since $\ell Mu=q_n^D P(U_n)\ne0$. Thus $\dd(G)=N$.
+For instance $h_1(7)=7$ and $h_2(7)=9$. The least delays are therefore
+one and two, respectively, for a nonintegral rational base. The construction
+below with $P=Z_1(Z_1^3-Z_2)^2$ shows why equality at $3^2=9$
+does not suffice.
 
-On the other hand $q_{n+L}^D\le q_n^D x^N$ and $X_{n+L}=x^{3^L}$.
-Consequently
+\begin{proof}[Proof of necessity]
+Let $A>1$ be real and suppose $3^{L+1}\le h_r(D)$. For each $n\ge1$
+put $Y=X_{n-1}$, so $X_{n+L}=Y^{3^{L+1}}$. In each word we set all
+unspecified letters to zero.
+
+If $3^{L+1}\le D$, put the all-ones vector at $n-1$ and take
+$P(Z)=Z_1^D$. Then
 \[
- |G(x,Y)u|=q_{n+L}^D|P(U_{n+L})|
- \le x^{N+c-3^L+o(1)} .
+ 0<P(U_n)=P(U_{n+L})=T_{n-1}^{-D}\le 2^D/X_{n+L}.
 \]
-Lemma~\ref{graph} gives $N-(p-1)c\le N+c-3^L$, contradicting the
-choice of $L$. The choice preceded all restrictions of the sequence,
-so the implication holds uniformly over the allowed words.
+In the remaining case $D<3^{L+1}\le h_r(D)$ forces $r\ge2$ and $D\ge3$,
+so $L\ge1$.
+Put the first two standard basis vectors at $n-1$ and $n$, respectively.
+With $m=\fl{D/3}$ and $d=D-3m$ take
+\[
+ P(Z)=Z_1^d(Z_1^3-Z_2)^m .
+\]
+We have $P(U_n)=T_{n-1}^{-D}>0$. Since
+$0\le T_n-T_{n-1}^3\le Y^3-\fl{Y}^3\le 3Y^2$, we obtain
+\[
+ |T_{n-1}^{-3}-T_n^{-1}|
+ =\frac{T_n-T_{n-1}^3}{T_{n-1}^3 T_n}\le 48Y^{-4}.
+\]
+It follows that
+\[
+ |P(U_{n+L})|\le 2^d\cdot48^m Y^{-(d+4m)}
+ \le 2^d\cdot48^m/X_{n+L},
+\]
+as $d+4m=D+m$. In both cases a fixed alphabet, polynomial and positive
+constant give failures for every $n\ge1$, including at equality in
+$3^{L+1}\le h_r(D)$.
 \end{proof}
 
 \begin{remark}\label{delay}
@@ -902,6 +954,142 @@ for all sufficiently large $n$ we have
 \]
 \end{remark}
 
+\subsection{Degree after clearing the denominators}
+We now bound how much of the leading degree can be lost to cancellation.
+For integers $1\le B\le M$ set $e_i=3^i$ for $0\le i<M$.
+As in Section~\ref{degrees}, $\dd$ measures the degree in $X$ after
+substitution of $X^{e_i}+E_i$ for $Y_i$, with the $E_i$ independent
+indeterminates.
+
+\begin{lemma}\label{cleared}
+Let $H\in\Z[t_0,\ldots,t_{M-1}]$ have total degree at most $D$.
+Suppose some $\tau\in\Q^M$ satisfies $\tau_i=0$ for $i\ge B$ and
+$H(\tau)\ne0$. Put
+\[
+ F(Y)=\left(\prod_{i<M}Y_i^D\right)H(Y_0^{-1},\ldots,Y_{M-1}^{-1}),
+ \qquad N=D\sum_{i<M}e_i .
+\]
+Then $F$ is a nonzero polynomial and
+\[
+ \dd(F)\ge N-3^{B-1}(D+\fl{D/3}).
+\]
+If $H=Q(\sum_{i<M}a_it_i)$ with $a_i\in\Z$ and $Q\in\Z[Z]$ of
+degree at most $D$, then $\dd(F)\ge N-3^{B-1}D$.
+\end{lemma}
+
+\begin{proof}
+For $i<M-1$ write $V_i=t_i^3-t_{i+1}$. The products
+\[
+ t^b\prod_{i<M-1} V_i^{c_i},\qquad
+ b,c\in\N^M,\quad |b|+3|c|\le D,
+\]
+with $b_i<3$ for $i<M-1$ and $c_{M-1}=0$ span the polynomials of
+degree at most $D$ over $\Z$. Here $|b|=\sum_i b_i$, and $b_{M-1}$
+has no digit restriction.
+Indeed, in each monomial replace any available $t_i^3$ with
+$V_i+t_{i+1}$. Each branch decreases the number of ordinary $t$ factors
+and preserves the bound on $|b|+3|c|$. Collect identical products in
+the resulting expansion of $H$ and discard zero coefficients.
+
+After clearing the denominators, the numerator of one product is
+\[
+ \prod_{i<M}Y_i^{D-b_i-3c_i-c_{i-1}}
+ \prod_{i<M-1}(Y_{i+1}-Y_i^3)^{c_i},\qquad c_{-1}=0 .
+\]
+All exponents are nonnegative by the degree bound. After substitution,
+$Y_{i+1}-Y_i^3$ has leading term $-3E_iX^{2e_i}$ because $e_{i+1}=3e_i$.
+Hence the displayed numerator has leading term
+\[
+ (-3)^{|c|}E^c X^{N-w(b,c)},\qquad
+ w(b,c)=\sum_{i<M}e_i(b_i+4c_i).
+\]
+At a fixed weight, different $c$ give distinct error monomials.
+For a fixed $c$ the weight determines $\sum_i3^ib_i$, hence $b$ by
+successive division by three, with the final quotient giving $b_{M-1}$.
+Thus the terms of least weight contribute a nonzero leading coefficient
+to $\sigma F$, giving $\dd(F)=N-\min w$ over the products that occur.
+
+At least one product in the expansion is nonzero at $\tau$.
+For this product $b_i=c_i=0$ whenever $i\ge B$. If $B<M$, the factor
+$V_{B-1}$ takes the value $\tau_{B-1}^3$. Thus
+\[
+ \min w\le w(b,c)\le 3^{B-1}(|b|+4|c|)
+ \le 3^{B-1}(D+\fl{D/3}),
+\]
+which proves the first bound.
+
+For the second bound write $\ell=\sum_i a_it_i$ and $J=\prod_i Y_i$.
+If $Q(0)\ne0$, the constant term of $Q$ alone contributes in degree $N$.
+Otherwise $\ell(\tau)\ne0$, so the least $i$ with $a_i\ne0$ satisfies
+$i<B$. The numerator $J\ell(Y^{-1})=\sum_j a_j\prod_{k\ne j}Y_k$
+has leading term $a_iX^{\sum_j e_j-e_i}$ after substitution. Thus
+$J^{D-k}(J\ell(Y^{-1}))^k$ has degree $N-ke_i$ after substitution.
+These degrees are distinct for $0\le k\le D$, and each is at least
+$N-3^{B-1}D$.
+\end{proof}
+
+\subsection{A window containing both partial sums}
+\begin{proof}[Proof of sufficiency in Theorem~\ref{prefix}]
+Fix $A\in\Q\setminus\Z$, $A>1$, and suppose $3^{L+1}>h_r(D)$.
+Fix $\A,P,C$ as in the definition. Take $d_0$, $s=(r+1)^D$ and the
+height bound $c$ from Section~\ref{projection}. Choose $B\ge1$ with
+\begin{equation}\label{pastlength}
+ 3^{B-1}(3^{L+1}-h_r(D))>sc+1.
+\end{equation}
+We move the cut back $B$ terms from $n$, keeping the delay $L$ fixed.
+
+Suppose there are failures of~\eqref{delaytest} at a strictly increasing
+sequence of indices $n\ge B$, with a possibly different word for each.
+Apply Proposition~\ref{cut} with prefix length $j=n-B$ and window
+length $M=B+L$. Write $x=X_j$ and $y_i=T_{j+i}=\fl{x^{3^i}}$ for
+$0\le i<M$. On the selected subsequence we may fix the letters
+$a'_i=a_{j+i}$ of the window. Choose a basis $u$ of the rational span
+of the coordinate sequences of $z_j$ from among those sequences.
+Its $p\le s$ entries are linearly independent over
+$K=\Q(x,y_0,\ldots,y_{M-1})$ by the proposition. We have $z_j=Wu$
+for a fixed rational matrix $W$ and $\|u\|_\infty\le x^{c+o(1)}$.
+
+Expand $q_j^D P(U_j+Z/d_0)$ in the $r$ indeterminates $Z$.
+Each coefficient is a fixed rational row applied to $z_j$, by the
+ordered product construction in Section~\ref{projection}. Substitute
+$z_j=Wu$ and clear the rational constants by a fixed positive integer
+$k$. This gives a row $Q$ of $p$ integral polynomials of total degree
+at most $D$ such that
+\[
+ k q_j^D P(U_j+Z/d_0)=Q(Z)u .
+\]
+The identity holds for every sufficiently late word on our subsequence.
+Put
+\[
+ H(t)=Q\left(\sum_{i<M} d_0a'_i t_i\right),\qquad
+ F(Y)=\left(\prod_{i<M} Y_i^D\right)H(Y_0^{-1},\ldots,Y_{M-1}^{-1}).
+\]
+Both rows have integral coefficients. For one sufficiently late
+failing word take $\tau_i=1/y_i$ for $i<B$ and $\tau_i=0$ for $i\ge B$.
+Evaluating $u$ at that index gives
+$H(\tau)u=k q_j^D P(U_n)\ne0$. Hence some entry of the fixed row $H$
+is nonzero at this rational point. When $r=1$ it is a polynomial in
+a single homogeneous linear form. Lemma~\ref{cleared} therefore gives
+\[
+ F\ne0,\qquad \dd(F)\ge N-3^{B-1}h_r(D),\qquad N=D\sum_{i<M}3^i.
+\]
+
+Now use all $M$ reciprocals along the subsequence. Since $j+M=n+L$,
+$X_{j+M}=x^{3^M}$ and $q_{j+M}^D\le q_j^D x^N$, we have
+\[
+ |F(y)u|=k q_{j+M}^D |P(U_{j+M})|
+ \le k C q_j^D x^{N-3^M}
+ \le x^{N+c-3^M+1+o(1)}
+\]
+by~\eqref{size}, absorbing $kC$ in one power of $x$.
+Lemma~\ref{graph} implies
+\[
+ N-3^{B-1}h_r(D)-(p-1)c\le N+c-3^M+1 .
+\]
+Thus $3^{B-1}(3^{L+1}-h_r(D))\le pc+1\le sc+1$, contrary
+to~\eqref{pastlength}. This proves the uniform assertion over words.
+\end{proof}
+
 \section{Algebraic independence}\label{limit}
 It suffices to exclude nonzero rational polynomial relations. A relation
 over $\overline{\Q}$ would give one over $\Q$ by multiplying the conjugate
@@ -910,14 +1098,16 @@ Necessity was observed after Theorem~\ref{family}.
 
 \subsection{Nonintegral rational bases and sparse real series}
 \begin{proof}[Proof of sufficiency in these two cases]
-Assume \eqref{detect}. If a rational polynomial $P$ vanishes at $U$,
-we first show that $P(U_j)=0$ for every sufficiently large $j$.
-For a nonintegral rational base we have $|P(U_j)|\ll_P X_j^{-1}$ by
-the tail bound and boundedness of the partial sums. Apply
-Theorem~\ref{prefix}.
+Assume~\eqref{detect}. We may take $r\ge1$ since the empty family is
+independent. If a rational polynomial $P$ of degree at most $D$ vanishes
+at $U$, we first show that $P(U_j)=0$ for every sufficiently large $j$.
+For a nonintegral rational base choose $L$ with $3^{L+1}>h_r(D)$.
+The tail bound and boundedness of the partial sums give
+$|P(U_{j+L})|\le C/X_{j+L}$ for some $C>0$. Theorem~\ref{prefix}
+gives the desired equality at $j$.
 
-For the second hypothesis, take any real $A>1$. Let $D$ be the degree
-of $P$ and fix $L$ with $3^L>D/2$. When $a_n\ne0$ and $n$ is large,
+For the second hypothesis, take any real $A>1$ and fix $L\ge1$
+with $3^L>D/2$. When $a_n\ne0$ and $n$ is large,
 the next $L$ rows vanish, so
 \[
   |P(U_{n+1})|\ll_P X_{n+1+L}^{-1}=X_{n+1}^{-3^L}.
@@ -1231,20 +1421,28 @@ Theorem~\ref{spectrum}, characterization & \code{spectrum\_iff}, \code{template\
 Dimension and measure & \code{finiteSpectrum\_dim}, \code{finiteSpectrum\_null}\\
 Bands and endpoints & \code{exponent\_band}, \code{residue\_exponent}, \code{deletion\_exponent}\\
 Proposition~\ref{separation}, all large $m$ & \code{power\_separation\_rat}\\
-Theorem~\ref{prefix} & \code{prefix\_estimate\_rat}\\
+Theorem~\ref{prefix} & \code{optimal\_delay}\\
+Sufficiency and necessity & \code{sharp\_prefix\_estimate}, \code{delay\_lower}\\
+Degree seven & \code{seventh\_degree}\\
+Lemma~\ref{cleared} & \code{Homogeneous.sharp\_order}\\
+One linear form & \code{Homogeneous.sharp\_order\_scalar}\\
 Restoring omitted terms & \code{Follows.growth\_eq}\\
 Theorem~\ref{bandspec}, gaps & \code{spectrumGap\_iff}, \code{finiteSpectrum\_gaps}\\
 Individual bands & \code{spectrumBand\_dim}, \code{spectrumBand\_null}\\ \hline
 \end{tabular}
 \end{center}
-The file \code{adelic/SeriesReview/Challenge.lean} gives mathlib statements
-of the exponent formula, the rational and integer independence criteria
-and the shift characterization. For integers $B,d\ge2$ see
+The file \code{adelic/SeriesReview/Challenge.lean} gives independent
+statements using only mathlib for the exponent formula, the rational
+and integer independence criteria, the shift characterization and the
+optimal delay. Its \code{SeriesCertificate.delay} spells
+out~\eqref{delaytest} directly in terms of finite sums and floors.
+For integers $B,d\ge2$ see
 \code{ReciprocalFloorSeries.Family.integer\_independence\_iff}.
-The two recurrent rows in Section~1 are treated in
+The Fredholm decomposition for periodic coefficients is
+\code{periodic\_decomposition}. The two recurrent rows in Section~1 are treated in
 \code{adelic/CommonSupport.lean}, and Remark~\ref{delay} in
 \code{adelic/Delay.lean}.
-The elementary proof of Zhang's formula for the cubic sequence is
+For Zhang's formula in the cubic case see
 \code{integer\_base\_exact}, with the opening example in
 \code{integer\_base\_ones\_tsum}.
 
@@ -1254,13 +1452,15 @@ Subspace Theorem from \cite{ST} and the weighted polynomial spaces
 from \cite{Rigidity}, including \code{Mixed.log\_growth} for
 \eqref{growth}. It constructs the rows of Lemma~\ref{frame} over an
 integral polynomial ring. In Proposition~\ref{cut} it minimizes over
-both cuts and infinite restrictions, allowing one extra unit in the
-final exponent estimate to absorb fixed constants.
+both cuts and infinite restrictions. The proof of Theorem~\ref{prefix}
+uses the extra unit in~\eqref{pastlength} to absorb fixed constants.
 
 \subsection*{Disclosure}
 OpenAI Codex assisted with proofs, formalized them in Lean and drafted the text.
 GPT~6.3 Astra suggested the integer-base criterion, the spectrum and its
-critical measure, the gap around seven and the band dimensions.
+critical measure, the gap around seven and the band dimensions. Astra
+also suggested the optimal delay formula and the two-variable
+counterexample in Theorem~\ref{prefix}.
 Gemini Carbon suggested deleting blocks of consecutive terms.
 
 \begin{thebibliography}{99}
@@ -1306,6 +1506,12 @@ M.~J.~Knight, \href{https://doi.org/10.1080/00029890.1991.12000817}
 {An \textquotedblleft oceans of zeros\textquotedblright{} proof that a certain non-Liouville number is transcendental},
 \emph{Amer. Math. Monthly} \textbf{98} (1991), 947--949.
 
+\bibitem{LvP}
+J.~H.~Loxton and A.~J.~van der Poorten,
+\href{https://doi.org/10.1017/S1446788700011472}
+{Algebraic independence properties of the Fredholm series},
+\emph{J. Austral. Math. Soc. Ser. A} \textbf{26} (1978), 31--45.
+
 \bibitem{Nishioka}
 K.~Nishioka, \href{https://doi.org/10.4064/aa100-4-2}
 {Algebraic independence of Fredholm series},
@@ -1322,13 +1528,13 @@ R.~Stephan and contributors,
 
 \bibitem{Rigidity}
 Y.~Odagiri,
-\href{https://github.com/ixixi/rational-power-floor-rigidity/tree/5094f5cf82f4e9bf5b71f3067a2413ec69470205}
+\href{https://github.com/ixixi/rational-power-floor-rigidity/tree/a147eebc0af28253edcc41e120dff2aa98cf0581}
 {Rational power floor rigidity}, Lean 4 library accompanying
-\cite{Companion}, revision \code{5094f5c}.
+\cite{Companion}, revision \code{a147eeb}.
 
 \bibitem{Lean}
-Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/paper-20261224-rc1}
-{Reciprocal floor series}, Lean 4 library, \code{paper-20261224-rc1}.
+Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/paper-20261224-rc2}
+{Reciprocal floor series}, Lean 4 library, \code{paper-20261224-rc2}.
 
 \bibitem{Zhang}
 R.~Zhang, \href{https://ryzfsu.github.io/html/small-height-lacunary-irrationality-exponent/}

@@ -5,7 +5,8 @@
     "SeriesCertificate.exponent",
     "SeriesCertificate.rational",
     "SeriesCertificate.integral",
-    "SeriesCertificate.spectrum"
+    "SeriesCertificate.spectrum",
+    "SeriesCertificate.delay"
   ],
   "permitted_axioms": [
     "propext",

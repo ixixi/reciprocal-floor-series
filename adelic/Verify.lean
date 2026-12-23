@@ -176,3 +176,21 @@ open FloorAdelic
 
 #check spectrumBand_null
 #print axioms spectrumBand_null
+
+#check sharp_prefix_estimate
+#print axioms sharp_prefix_estimate
+
+#check DelayLower.cubic_gap
+#print axioms DelayLower.cubic_gap
+
+#check delay_lower
+#print axioms delay_lower
+
+#check optimal_delay
+#print axioms optimal_delay
+
+#check seventh_degree
+#print axioms seventh_degree
+
+#check periodic_decomposition
+#print axioms periodic_decomposition

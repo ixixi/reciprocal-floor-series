@@ -49,14 +49,23 @@ $$
 
 is algebraically independent over $\overline{\mathbb Q}$. The [converse](adelic/FloorAdelic/Criterion.lean) follows from an eventual linear relation. The criterion allows consecutive nonzero rows and zero rows in any positions. In particular, the series with every coefficient equal to one is transcendental. Its exponent is two at nonintegral rational bases and three at integer bases.
 
-### The uniform prefix test
+### Optimal delay in the polynomial test
 
-Write $X_n=A^{3^{n+1}}$ and let $U_n$ be the vector sum over indices $i<n$. For each finite alphabet, rational polynomial $P$ and real constant $C$, [prefix_estimate_rat](adelic/FloorAdelic/Prefix.lean) gives a fixed length $L$ such that for all sufficiently large $n$ and **all** allowed words of length $n+L$,
+Let $X_n=A^{3^{n+1}}$ and let $U_n$ be the sum over $i<n$. For a nonintegral rational base $A>1$, [optimal_delay](adelic/FloorAdelic/OptimalDelay.lean) determines exactly when $L$ steps suffice for every finite rational alphabet, every polynomial $P$ in $r\ge1$ variables of total degree at most $D$ and every $C>0$. The test is
 
 $$
 |P(U_{n+L})|\le C/X_{n+L}\quad\Longrightarrow\quad P(U_n)=0.
 $$
 
+For all sufficiently large $n$ this must hold for every allowed word of length $n+L$. The cutoff may depend on the alphabet, $P$ and $C$. The necessary and sufficient condition is
+
+$$
+3^{L+1}>D+\mathbf 1_{r\ge2}\lfloor D/3\rfloor.
+$$
+
+For degree seven one step suffices in one variable and two steps are necessary and sufficient in two variables. The [counterexample](adelic/FloorAdelic/DelayLower.lean) uses $Z_1(Z_1^3-Z_2)^2$ on two consecutive letters. Necessity holds for every real base $A>1$.
+
+* [SharpOrder](adelic/FloorAdelic/SharpOrder.lean) bounds cancellation in reciprocal variables after clearing denominators. [SharpUpper](adelic/FloorAdelic/SharpUpper.lean) applies this bound to a window starting before the prefix ends.
 * [Projection](adelic/FloorAdelic/Projection.lean), [Peel](adelic/FloorAdelic/Peel.lean) and [Residues](adelic/FloorAdelic/Residues.lean) remove the earlier floor variables from a short polynomial relation. Grouping powers of $X$ by their residues then gives a nonzero integer row.
 * [Descent](adelic/FloorAdelic/Descent.lean), [Span](adelic/FloorAdelic/Span.lean) and [Forward](adelic/FloorAdelic/Forward.lean) compare the relations at two cuts in a word. [Basis](adelic/FloorAdelic/Basis.lean) obtains a rational basis that remains independent over the later power and floors.
 * [WindowTest](adelic/FloorAdelic/WindowTest.lean) applies the adelic estimate to the translated polynomial. [Partial](adelic/FloorAdelic/Partial.lean) and [Failure](adelic/FloorAdelic/Failure.lean) check the uniform bounds for actual prefixes. The existing theorem `Family.independent_of_prefix` passes to the limit.
@@ -95,6 +104,7 @@ The series definitions are in `ReciprocalFloorSeries`. The main proofs are in `F
 | [Sparse](ReciprocalFloorSeries/Sparse.lean) | `Family.stable_of_sparse`, `Family.independent_sparse` |
 | [Separation](adelic/FloorAdelic/Separation.lean) | `FloorAdelic.separation_rat`, `FloorAdelic.exponent_eq` |
 | [Prefix](adelic/FloorAdelic/Prefix.lean) | `FloorAdelic.prefix_estimate_rat`, `FloorAdelic.algebraic_independence` |
+| [OptimalDelay](adelic/FloorAdelic/OptimalDelay.lean) | `FloorAdelic.optimal_delay`, `FloorAdelic.seventh_degree` |
 | [Criterion](adelic/FloorAdelic/Criterion.lean) | `rational_independence_iff`, `sparse_independence_iff` |
 | [Spectrum](adelic/FloorAdelic/Spectrum.lean) | `growth_finite_iff`, `exponent_band`, `growth_sparse_blocks` |
 | [Classes](adelic/FloorAdelic/Classes.lean) and [Deletions](adelic/FloorAdelic/Deletions.lean) | `residue_independent`, `residue_exponent`, `residue_sum_exponent`, `deletion_exponent` |
@@ -106,7 +116,7 @@ In `adelic/`, run `lake env lean -DwarningAsError=true CommonSupport.lean` after
 
 Run `lake env lean -DwarningAsError=true Delay.lean` for the [zero-delay counterexample](adelic/Delay.lean). With $P(Z)=Z^4$, a final one after a string of zeros defeats the test at $L=0$ for every real $A>1$ and every $C>0$.
 
-In `adelic/`, [SeriesReview/Challenge.lean](adelic/SeriesReview/Challenge.lean) states the exponent formula, the two independence criteria for rational and integer bases and the spectrum criterion in mathlib notation. Run `lake build SeriesReview.Challenge SeriesReview.Solution` before `lake comparator`. Only the challenge has proof placeholders. The [solution](adelic/SeriesReview/Solution.lean) imports the proofs directly.
+In `adelic/`, [SeriesReview/Challenge.lean](adelic/SeriesReview/Challenge.lean) states the exponent formula, the two independence criteria for rational and integer bases, the spectrum criterion and the optimal delay in mathlib notation. Run `lake build SeriesReview.Challenge SeriesReview.Solution` before `lake comparator`. Only the challenge has proof placeholders. The [solution](adelic/SeriesReview/Solution.lean) imports the proofs directly.
 
 ## Reproduction
 
@@ -130,7 +140,7 @@ The [audit](checks/Verify.lean) checks 38 declarations. Each depends only on `pr
 
 ### Combined build for all results
 
-Run these commands from the repository root. This Lake package compiles the same series sources from the parent directory and the adelic modules together. It uses Lean 4.35.0-rc3, [mathlib 5e0c4e5](https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22) and Ralf Stephan's [Subspace-Theorems e345643](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc). The degree and growth arguments use the weighted polynomial spaces, rational change of basis and nonvanishing results from [rational-power-floor-rigidity 5094f5c](https://github.com/ixixi/rational-power-floor-rigidity/tree/5094f5cf82f4e9bf5b71f3067a2413ec69470205). No compiled modules cross the toolchain boundary.
+Run these commands from the repository root. This Lake package compiles the same series sources from the parent directory and the adelic modules together. It uses Lean 4.35.0-rc3, [mathlib 5e0c4e5](https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22) and Ralf Stephan's [Subspace-Theorems e345643](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc). The degree and growth arguments use the weighted polynomial spaces, rational change of basis and nonvanishing results from [rational-power-floor-rigidity a147eeb](https://github.com/ixixi/rational-power-floor-rigidity/tree/a147eebc0af28253edcc41e120dff2aa98cf0581). No compiled modules cross the toolchain boundary.
 
 ```bash
 cd adelic
@@ -142,7 +152,7 @@ lake env lean Cases.lean
 lake env lean Verify.lean
 ```
 
-The 61 declarations in [this audit](adelic/Verify.lean) use the same three axioms.
+The 67 declarations in [this audit](adelic/Verify.lean) use the same three axioms.
 
 With `leanexport` and `con-ron` on the executable path, replay the combined check in Bash from `adelic/`.
 
