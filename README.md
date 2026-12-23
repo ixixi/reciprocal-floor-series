@@ -1,5 +1,7 @@
 # Reciprocal floor series
 
+[Preprint (PDF)](paper/preprint.pdf) · [LaTeX source](paper/reciprocal-floor-series.tex)
+
 For every **nonintegral rational** $A>1$, this Lean 4 library proves the exact irrationality exponent of a signed series and algebraic independence of families of such series. For a sequence of rational numbers $(a_j)_{j\ge 1}$ taking only finitely many values, write $j_1<j_2<\cdots$ for the indices of its nonzero terms. Assume there are infinitely many such indices. Then
 
 $$

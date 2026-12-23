@@ -1,0 +1,842 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=29mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,64,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={YURI ODAGIRI},pdfsubject={Preprint},pdftitle={Irrationality exponents and algebraic independence of reciprocal floor series}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\dd}{\delta}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\wt}{\operatorname{wt}}
+\allowdisplaybreaks[2]
+\title[Reciprocal floor series]{Irrationality exponents and algebraic independence\\ of reciprocal floor series}
+\author{YURI ODAGIRI}
+\date{Preprint \enspace$\cdot$\enspace 23 December 2026}
+\subjclass[2020]{11J82, 11J85, 11J87}
+\keywords{Irrationality exponent, algebraic independence, integer parts, Subspace Theorem}
+\begin{document}
+\begin{abstract}
+Let $A>1$ be rational and nonintegral. For a series with terms
+$c_j/\fl{A^{3^j}}$ and coefficients in a finite subset of $\Q$, we compute
+the irrationality exponent from the infinite support alone. If the nonzero terms
+occur at $j_1<j_2<\cdots$, the exponent is the upper limit of
+$3^{j_{\ell+1}}/\sum_{k\le\ell}3^{j_k}$. For vector coefficients, the
+coordinates of the sum are algebraically independent over $\overline{\Q}$
+exactly when the recurrent coefficient vectors span the ambient rational
+space. The proof compares the degrees of polynomial relations before and
+after replacing each floor by the corresponding power plus its error.
+It gives uniform estimates for finite words, including a polynomial test
+that looks ahead a fixed number of terms. The exponent formula and the
+sufficiency of the spanning condition have been formalized in Lean 4.
+\end{abstract}
+\maketitle
+
+\section{Two results for finite alphabets}
+
+Consider the two numbers
+\[
+ \sum_{j\ge1}\frac{1}{3^{3^j}},
+ \qquad
+ \sum_{j\ge1}\frac{1}{\fl{(3/2)^{3^j}}}.
+\]
+Their irrationality exponents are $3$ and $2$, respectively. In the first
+series the last denominator of a partial sum clears every earlier term.
+In the second, using the product of the denominators to clear each
+partial sum gives a lower bound for the exponent that turns out to be
+sharp. This holds for every nonintegral rational base greater than one,
+even with omissions and changes of sign.
+
+For an irrational real $\xi$, write $\mu(\xi)$ for the supremum of
+the $\nu$ such that $0<|\xi-p/q|<q^{-\nu}$ for infinitely many
+$p/q\in\Q$ with $q>0$. Allowing a fixed positive factor on the right
+gives the same supremum. We write $\N=\{0,1,\ldots\}$.
+
+\begin{theorem}\label{main}
+Let $A\in\Q\setminus\Z$, $A>1$, and let $(c_j)_{j\ge1}$ take values
+in a finite subset of $\Q$. Suppose that its support is infinite,
+enumerated as $j_1<j_2<\cdots$. Then
+\[
+ \xi=\sum_{j\ge1}\frac{c_j}{\fl{A^{3^j}}}
+ \quad\text{is irrational and}\quad
+ \mu(\xi)=\limsup_{\ell\to\infty}
+ \frac{3^{j_{\ell+1}}}{\sum_{k=1}^{\ell}3^{j_k}}.
+\]
+The equality includes $+\infty$.
+\end{theorem}
+
+For the rest of the paper we count terms from zero. Put
+\[
+ X_n=A^{3^{n+1}},\qquad T_n=\fl{X_n},\qquad
+ U_n=\sum_{i<n}\frac{a_i}{T_i},\qquad U=\sum_{i\ge0}\frac{a_i}{T_i}.
+\]
+Here $a_i$ is either a scalar or a rational vector. In Theorem~\ref{main}
+the scalar convention is $a_i=c_{i+1}$. The tails are
+controlled by $T_i\ge X_i/2$ and $X_{i+1}=X_i^3$.
+
+\begin{theorem}\label{family}
+Let $A\in\Q\setminus\Z$, $A>1$, and let $a_i$ belong to a finite set
+$\A\subset\Q^r$. The coordinates of $U$ are algebraically independent
+over $\overline{\Q}$ if and only if
+\begin{equation}\label{detect}
+ \text{for every }0\ne d\in\Q^r,\qquad d\cdot a_i\ne0
+ \quad\text{for infinitely many }i .
+\end{equation}
+\end{theorem}
+
+Condition~\eqref{detect} says that the vectors occurring infinitely often
+span $\Q^r$. Necessity follows since otherwise some nonzero rational
+linear form takes a rational value at $U$. In particular, Theorem~\ref{family}
+gives transcendence of every series in Theorem~\ref{main}. Splitting the
+indices into any finite number of infinite classes gives algebraically
+independent subsums of the all-ones series, by taking the corresponding
+standard basis vectors as letters.
+
+The exponent formula gives $2$ for consecutive indices and $3^k-1$
+for every $k$th index. Omitting just the powers of two gives $6$.
+Indeed, along $j_\ell=2^t-1$ the sum
+$\sum_{k\le\ell}3^{j_k-j_\ell}$ tends to $3/2$ because the preceding
+run of consecutive indices grows without bound. The next retained
+power of three is $3^{j_{\ell+1}}=9\cdot3^{j_\ell}$. Away from these omissions the
+ratio in Theorem~\ref{main} is at most $3$ for all large $\ell$.
+Unbounded gaps give $+\infty$.
+
+\subsection*{Related results and method}
+Bugeaud's construction in the ternary Cantor set
+\cite[Theorem 2]{Bugeaud} gives the first example above by taking
+$\tau=3$, $\lambda=1$ and scaling by $1/2$. For an integer base $N\ge2$,
+Zhang \cite[Theorem 1]{Zhang} treats increasing positive integer
+exponents $u_\ell$ with $\liminf u_{\ell+1}/u_\ell\ge2$ and nonzero
+rational coefficients of logarithmic height $o(u_\ell)$. Taking
+$u_\ell=3^{j_\ell}$ and the coefficients of Theorem~\ref{main} gives
+\[
+ \mu\left(\sum_{\ell\ge1}c_{j_\ell}N^{-u_\ell}\right)
+ =\limsup_{\ell\to\infty}\frac{u_{\ell+1}}{u_\ell}.
+\]
+For the same support and coefficients, Theorem~\ref{main} replaces
+$u_\ell$ in the denominator by $\sum_{k\le\ell}u_k$. Thus every $k$th
+index gives $3^k$ in the integer case and $3^k-1$ here.
+
+The criterion of Han\v{c}l, Kristensen and Laursen
+\cite[Theorem 2 of the preprint]{HKL} for algebraic independence of
+series of rational terms does not apply directly to our representation.
+It requires nonzero integer numerators. Even with such numerators,
+common denominators in two coordinates give a ratio of maximal
+$p$-adic orders at most one in their condition (7). Moreover, keeping
+all indices gives $\log T_{n-1}\sim 3^n\log A$. The lower bound in
+their (8) then forces the auxiliary sequence to have logarithm $O(3^n)$,
+contrary to (9), already for the parameter $3$.
+
+For consecutive indices the product bound gives only exponent two.
+It leaves both the upper bound and transcendence open. We address both
+questions by estimating two degrees of a polynomial relation among
+integer sequences. For a fixed nonzero polynomial, nonvanishing and the
+growth estimate \eqref{growth} are special cases of
+\cite[Corollary 3.1]{Companion}. We give a direct proof here. The
+estimates with variable integer multipliers let us rule out two
+simultaneously small linear forms in a rational approximant's numerator
+and denominator. They also let us eliminate subsequent floors from
+relations among the coordinates of a partial sum.
+
+\section{Two degrees of a relation}\label{degrees}
+
+Write $A=a/b$ in lowest terms, $a>b>1$. For a positive integer $m$ set
+$x=A^m$ and $H=\log x$. Fix distinct positive integers $e_1,\ldots,e_k$
+and put
+\[
+ y_i=\fl{x^{e_i}},\qquad \epsilon_i=y_i-x^{e_i}.
+\]
+The corresponding indeterminates are $X,Y_i,E_i$. In
+$\mathcal R=\Q[X,Y_1,\ldots,Y_k]$ give $X$ weight $1$ and $Y_i$ weight
+$e_i$. Write
+\[
+ \sigma F=F(X,(X^{e_i}+E_i)_i),\quad
+ d(F)=\deg_X F,\quad \dd(F)=\deg_X\sigma F.
+\]
+The $E_i$ also have weight $e_i$. The substitution and its inverse
+preserve the spaces of bounded weighted degree. For a nonzero row we
+take the maximum of each degree over its nonzero entries. Throughout,
+the degree of the zero polynomial is $-\infty$. At the real place the
+errors are bounded, so the relevant degree is $\dd$. At primes dividing
+$b$, the floors are integral and $|x|_p>1$, so the relevant degree is
+$d$. The assumption $b>1$ lets us control both.
+
+\subsection{Sequences and the product inequality}
+Whenever an estimate fails infinitely often, we can work along a
+subsequence of the exceptional indices. For any countable list of
+rational sequences, refine this subsequence so that each polynomial
+in any finite number of the sequences, with rational coefficients,
+is eventually zero or eventually nonzero. This follows by successive
+infinite restrictions and a diagonal choice. Modulo eventual equality,
+the generated ring is an integral domain. We use its fraction field
+and evaluate fractions sufficiently far out. Finite-valued sequences
+in the list are eventually constant. Further infinite restrictions
+preserve all these decisions.
+
+In Lemmas~\ref{degree} and~\ref{graph} we assume that $x$, all the
+$y_i$ and all the $z_j$ have undergone this diagonal selection together.
+Kernels, independence and limits in these lemmas refer to the selected
+subsequence. In particular, a nonzero element of the generated ring
+can vanish only finitely often.
+
+Let $S$ consist of the real place and the primes dividing $ab$, with
+$|p|_p=p^{-1}$. We will use the following consequence of the Subspace
+Theorem in the form of Schlickewei given in \cite[Theorem 1.1]{Evertse}.
+Suppose a $B$-dimensional rational space of sequences has a basis of
+$S$-integers with projective logarithmic height $O(H)$, and no nontrivial
+rational combination of that basis vanishes infinitely often. For every
+$v\in S$ independently choose a rational basis $f_{v,1},\ldots,f_{v,B}$
+of the space. Then
+\begin{equation}\label{product}
+ \liminf_{m\to\infty}\frac1H
+ \sum_{v\in S}\sum_{j=1}^B\log |f_{v,j}(m)|_v\ \ge 0 .
+\end{equation}
+Indeed, multiply the starting vector by a common $S$-unit to clear the
+denominators, then divide by the gcd to obtain a primitive vector.
+The first operation preserves the product. Division by the gcd $g$
+multiplies it by $(\prod_{p\notin S}|g|_p)^B\le1$, by the product
+formula. The maximum norm of this vector
+is at most $\exp(CH)$ for a fixed $C>0$. A product below $\exp(-\eta H)$
+would put the vector into a finite union of proper rational subspaces
+by the cited theorem with $B$ forms in $B$ variables and exponent
+$\eta/C$. Each subspace is eventually avoided. For $B=1$ the product
+formula suffices. All our initial columns are products of bounded powers
+of $x$, the $y_i$ and integers of size $\exp(O(H))$, or fixed sums of
+such products. A common fixed integer clears rational constants.
+
+\subsection{A principal kernel}
+
+\begin{lemma}\label{degree}
+Suppose $z_1,\ldots,z_s$ are integer sequences with
+$|z_j|\le x^{c+o(1)}$, $c\ge0$. Suppose the kernel of
+\[
+ \mathcal R^s\longrightarrow \{\text{sequences modulo eventual equality}\},
+ \qquad F\longmapsto\sum_j F_j(x,y)z_j
+\]
+is generated by a single nonzero row $G$, with some entry not divisible
+by $X$. Then
+\begin{equation}\label{price}
+ \dd(G)+\frac{\log b}{\log A}d(G)\le (s-1)c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $s=1$ and $z_1$ is eventually zero, then $G$ is a unit and the
+claim is immediate. In every other case the image has positive
+dimension for large degree bounds, as the count below shows.
+Let $L_N$ be the space of weighted degree at most $N$, $B_N=\dim L_N$,
+and let $D$ be the largest weighted degree of an entry of $G$.
+The kernel on $L_N^s$ is precisely $L_{N-D}G$, by additivity of
+weighted degree on products. We have $B_N\asymp N^{k+1}$ by bounding
+the weighted simplex between two boxes. Also $B_N-B_{N-D}=O_D(N^k)$,
+by fixing the floor exponents and counting possible powers of $X$.
+
+At each finite place use the monomials $X^hY^\alpha$ in each component.
+At the real place use $X^hE^\alpha$. With $E$ evaluated at $\epsilon$,
+all these lists span the same space of sequences. To get a basis, delete
+one pivot column for each monomial multiple of $G$ in the kernel. At
+the real place choose a pivot of $G$ with highest $X$ exponent in
+$\sigma G$. At primes dividing $b$ use the highest ordinary $X$
+exponent, and at primes dividing $a$ use exponent zero. Break ties by
+lexicographic order of exponents and then by component. In each case
+the order is preserved under multiplication by a common monomial,
+including the order that favors small $X$ exponents. Thus the chosen
+positions in the multiples are distinct and the triangular elimination
+leaves a basis.
+
+Assign to each column the log bound $h\log |x|_v$ at finite places
+and $(h+c+o(1))H$ at infinity. These bounds need only be used on
+retained columns. In the full lists the contributions depending on $h$
+cancel by the product formula. The same holds for the exponents
+of the multipliers of the deleted columns. The pivot exponents in $G$
+itself contribute $\dd(G)H+d(G)m\log b$ per multiplier. Hence
+\eqref{product}, first with $N$ fixed, gives
+\[
+ 0\le (sB_N-B_{N-D})c
+   -B_{N-D}\left(\dd(G)+d(G)\frac{\log b}{\log A}\right).
+\]
+Divide by $B_{N-D}$ and let $N$ tend to infinity.
+\end{proof}
+
+\begin{cor}\label{free}
+The sequences $x,y_1,\ldots,y_k$ are algebraically independent over
+$\Q$ on every subsequence chosen as above. In particular every fixed
+nonzero polynomial in these variables is eventually nonzero on the
+full sequence.
+\end{cor}
+\begin{proof}
+The powers $x$ are distinct. If a first floor is algebraic over the
+preceding variables, take its minimal polynomial over their fraction
+field and clear denominators primitively. By Gauss's lemma it generates
+the full kernel in this shorter list of variables. It has no common
+factor $X$. Lemma~\ref{degree} with $s=1$ and $z_1=1$ gives both
+degrees zero, since $b>1$. Differentiating $\sigma G$ in $X$ and
+undoing the substitution gives
+$\sum_i e_iX^{e_i-1}\partial_{Y_i}G=0$. Here $G$ itself is independent
+of $X$, so the distinct exponents force all partial derivatives to
+vanish. This contradicts the choice of a minimal polynomial. An infinite
+set of zeros would give a subsequence contradicting the same argument.
+\end{proof}
+
+
+\subsection{Adjoining the value of a polynomial row}
+Write $K=\Q(x,y_1,\ldots,y_k)$ in the sequence field. We now let
+the new coordinate have a different size from the others.
+\begin{lemma}\label{graph}
+Suppose the integer sequences $z_1,\ldots,z_s$ are linearly independent
+over $K$, with $|z_j|\le x^{c+o(1)}$. If $F\in\mathcal R^s$ is nonzero
+and $v=\sum_j F_j(x,y)z_j$ satisfies $|v|\le x^{t+o(1)}$, then
+\[
+ \dd(F)-(s-1)c\le t.
+\]
+\end{lemma}
+\begin{proof}
+The kernel for $(-v,z_1,\ldots,z_s)$ consists exactly of multiples of
+$(1,F)$, by Corollary~\ref{free} and independence. The added column is $S$-integral after a fixed denominator is cleared.
+Delete the pivot in the first component at every finite place. At the
+real place delete a pivot in a component of $F$ attaining $\dd(F)$.
+One can put that component first in the ordering before comparing
+exponents. Each order is still preserved by monomial multiplication.
+The same count as in Lemma~\ref{degree} gives
+\[
+ 0\le B_N(t+sc)-B_{N-D}(c+\dd(F)),
+\]
+where $D$ is the maximum weighted degree of the entries of $(1,F)$.
+The limit proves
+the assertion.
+\end{proof}
+
+For $F\ne0$ a single polynomial we obtain
+\begin{equation}\label{growth}
+ |F(x,y)|=x^{\dd(F)+o(1)} .
+\end{equation}
+The upper bound follows from $|\epsilon_i|\le1$. Any fixed loss in
+the lower bound along a subsequence contradicts Lemma~\ref{graph}
+with $s=1$ and $z_1=1$.
+
+\section{Two approximants at a signed ternary index}\label{pade}
+
+Fix a word $a_0,\ldots,a_{L-1}$ of rational coefficients. Its admissible
+indices are
+\[
+ \calD_L=\left\{\sum_{j<L}\eta_j3^j\ \middle|\
+ \eta_j\in\{-1,0,1\},\ \eta_j=0\text{ if }a_j=0\right\}.
+\]
+Use indeterminates $u_j$ and write
+\[
+ \frac VW=\sum_{j<L}\frac{a_j}{X^{3^j}-u_j},
+ \qquad W=\prod_{j<L}(X^{3^j}-u_j),\qquad N=\deg_X W .
+\]
+Keep the full denominator, even at zero letters. All degrees in this
+section are taken in $X$ over $\Q[u_0,\ldots,u_{L-1}]$. Write
+$\rho(q,p)=Vq-Wp$.
+
+\begin{lemma}\label{frame}
+For each $h\in\calD_L$ with $h\ge0$ there are two polynomial rows
+$(q,p),(r,s)$ with determinant $qs-rp$ nonzero and independent of $X$,
+such that
+\[
+\begin{array}{ll}
+ \deg q\le h, & \deg\rho(q,p)\le N-h-1,\\
+ \deg r\le h-1, & \deg\rho(r,s)\le N-h .
+\end{array}
+\]
+In fact $\deg q=h$, and $r\ne0$ when $h>0$.
+\end{lemma}
+
+\begin{proof}
+The identity $r\rho(q,p)-q\rho(r,s)=W(qs-rp)$ forces the asserted
+degree of $q$. If $r=0$, then $qs$ is a nonzero constant in $X$ and
+$h=0$. At index zero the rows $(1,0),(0,1)$ always work.
+
+We construct the rows by induction on $L$. For a positive index,
+remove the lowest digit and divide the remaining sum by three.
+The old index is nonnegative since a negative value could not become
+positive by tripling and adding at most one. Apply induction to the
+shorter word, then replace $X$ by $X^3$ in every polynomial.
+For this step only, denote the resulting numerator, denominator and
+rows by $V,W,(q,p),(r,s)$, and write $n=\deg W$ and $H$ for three
+times the old index. Thus for the two rows the denominator degrees
+are at most $H,H-3$ and the residual degrees are at most
+$n-H-3,n-H$. A positive lowest digit will require interchanging the
+two rows before the next calculation.
+
+Let $u$ be the fresh indeterminate, $c$ the new letter and $D=X-u$.
+The new numerator and denominator are $DV+cW,DW$. Denote their
+residual by $\rho'$. In whichever order the rows have been taken, put
+\[
+ k=qs-rp,\quad R=r(u),\quad Q=q(u),\quad
+ f=Rq-Qr,\quad g=Rp-Qs+c f/D,\enspace \lambda=k-c(f/D)(u).
+\]
+Here $D\mid f$. The polynomial $\lambda$ is nonzero since at $u=0$
+it specializes to $k$ by the absence of a linear term in the cubed
+polynomials. Set
+\[
+ F=(f,g),\qquad B=(Dr,Ds+cr),\qquad D\,C=cR F+\lambda B .
+\]
+Both coordinates of $C$ are polynomials. In the second coordinate this
+follows from $g(u)=-\lambda$. Direct expansion gives
+\begin{align*}
+ \det(F,B)&=DRk,& \det(C,B)&=cR^2k,&\det(F,C)&=\lambda Rk,\\
+ \rho'(F)&=D\{R\rho(q,p)-Q\rho(r,s)\},&
+ \rho'(B)&=D^2\rho(r,s),\\
+ D\rho'(C)&=cR\rho'(F)+\lambda\rho'(B).
+\end{align*}
+For clarity, the bounds for the new rows are displayed below.
+Each degree pair lists the degree of the first coordinate, followed
+by that of the new residual.
+\[
+\begin{array}{c|c|c|c|c}
+\text{index}&\text{first row}&\text{bounds}&\text{second row}&\text{bounds}\\ \hline
+ H-1&C&(H-1,n-H+1)&B&(H-2,n-H+2)\\
+ H&\lambda F+QC&(H,n-H)&C&(H-1,n-H+1)\\
+ H+1&B&(H+1,n-H-1)&C&(H,n-H)
+\end{array}
+\]
+In the first two lines we use the original order, with $H>0$,
+so $R\ne0$ by induction and freshness of $u$. The bounds for $C$
+follow by dividing by $D$. In the middle line one also uses
+\[
+ D\rho'(\lambda F+QC)
+ =\lambda R D^2\rho(q,p)+QcR\,\rho'(F).
+\]
+In the last line interchange the two old rows first. Then
+$\deg r=H$ and $\deg\rho(r,s)\le n-H-3$, which give the indicated
+bounds for $B$ and $C$. Again $R\ne0$, including when $H=0$.
+The determinants in the three lines are $cR^2k,\lambda^2Rk,-cR^2k$
+in the respective orders. A nonzero digit requires $c\ne0$.
+Since the new denominator has degree $n+1$, the table proves the
+induction step.
+\end{proof}
+
+\section{From finite windows to the irrationality exponent}\label{approx}
+
+\begin{prop}\label{separation}
+Fix a finite alphabet in $\Q$ and a width $L$. For all sufficiently
+large $m$, every word of this length, every positive $B\in\calD_L$,
+and all integers $p,q$ satisfy
+\[
+ 1\le q\le x^{B-1}\quad\Longrightarrow\quad
+ \left|q\sum_{j<L}\frac{a_j}{\fl{x^{3^j}}}-p\right|\ge x^{-B-1},
+ \qquad x=A^m .
+\]
+\end{prop}
+
+\begin{proof}
+On an infinite sequence of exceptions fix the word and $B$ by finiteness.
+Call the sum $R$. Both $p$ and $q$ are $O(x^{B-1})$. Take the rows
+of Lemma~\ref{frame} at $h=B$, denoting them by $(Q_i,P_i)$,
+$i=1,2$. Substitute $u_j=X^{3^j}-Y_j$. Applying $\sigma$ now amounts
+to replacing $u_j$ by $-E_j$. This change of sign is injective, so
+the determinant remains a nonzero polynomial and the degrees in $X$
+are preserved in the shifted coordinates. Evaluate at the actual
+power and floors.
+The shifted degrees of $Q_1,Q_2$ are respectively $B$ and at most
+$B-1$, and $W(x)\asymp x^N$ after evaluation. The residual bounds give
+\begin{equation}\label{twoforms}
+ |Q_i p-P_i q|\le |Q_i|\,|p-qR|+q|Q_iR-P_i|\ll x^{-1}.
+\end{equation}
+Make the diagonal selection of Section~\ref{degrees} for $x$, the
+floors and both $p$ and $q$. If $p,q$ are
+independent over $K$, Lemma~\ref{graph} applied to the first form
+would give $B-(B-1)\le-1$.
+
+Otherwise the kernel for $(p,q)$ has a primitive generator
+$G=(G_1,G_2)$ by clearing a fraction in $K$ and using Gauss's lemma.
+Choose one of the two forms with coefficient row $F$ such that
+$\Delta=\det(G,F)\ne0$. For $z=(p,q)^{\mathsf T}$, the two entries
+of $\Delta z$ are $-G_2 Fz$ and $G_1 Fz$. By \eqref{growth},
+$|\Delta(x,y)|=x^{\dd(\Delta)+o(1)}$ with $\dd(\Delta)\ge0$.
+Dividing the bounds from \eqref{twoforms} by $|\Delta(x,y)|$ thus gives
+$\max(|p|,q)\le x^{\dd(G)-1+o(1)}$.
+If $\dd(G)=0$ this contradicts $q\ge1$. Otherwise
+Lemma~\ref{degree} with $c=\dd(G)-1$ is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Clear a common denominator of the letters. Multiplication by a fixed
+nonzero rational number preserves the irrationality exponent, since
+in either direction the error scales by a constant and the denominator
+increases by at most a constant factor.
+Put $M_n=\sum_{i<n,\ a_i\ne0}3^i$ and denote the stated upper limit
+by $G$. The denominator of $U_n$ divides a product bounded by $A^{3M_n}$.
+If $a_n\ne0$, the tail $U-U_n$ has absolute value between two positive
+constant multiples of $X_n^{-1}$ for all large $n$, since the terms
+after the first contribute $O(X_n^{-3})$. As $2M_n<3^n$, these
+approximations exclude rationality by the elementary lower bound for
+the distance between two distinct rationals. For every $0<\nu<G$,
+infinitely many $n=j_{\ell+1}-1$ satisfy $3^n>\nu M_n$. For these $n$,
+writing $U_n=p_n/q_n$ in lowest terms gives
+\[
+ 0<|U-U_n|\ll A^{-3\cdot 3^n}\le A^{-3\nu M_n}\le q_n^{-\nu}.
+\]
+These approximants take infinitely many distinct values since they
+converge to $U$ without reaching it. Thus $\mu(U)\ge G\ge2$. Both
+irrationality and this bound hold for every real $A>1$, and settle
+the case $G=\infty$.
+
+Fix $G<r<s$. For every sufficiently large $n$,
+$3^n\le rM_n$ by looking ahead to the next nonzero term, before which
+$M_n$ does not change. For a window starting at $n$, let
+$D_i=\sum_{j<i,\ a_{n+j}\ne0}3^j$. Since $M_{n+i}=M_n+3^nD_i$,
+\[
+ 3^i\le r(D_i+1/2).
+\]
+For every $-D_L\le t<D_L$ some signed index $B$ in the window satisfies
+\begin{equation}\label{gap}
+ t<B,\qquad B-t\le (r-2)|t|+r/2 .
+\end{equation}
+To see this, build the signed sums in increasing order of the powers.
+On adding a nonzero position of weight $e$ to a list of mass $D$,
+take three copies translated by $-e,0,e$. Their enclosing intervals
+are disjoint since $e>2D$. Within a copy, translating back can only
+decrease the absolute value of the argument. In a gap, including its
+left endpoint, one has $|t|\ge D$ and the next endpoint is at distance
+at most $e-2D\le(r-2)D+r/2$. This proves \eqref{gap} inductively,
+starting from the singleton $\{0\}$.
+
+Choose $K\ge1$ with $(s-r)K>3r+4$ and $L$ with $3^L>s(3K+3)$.
+For every sufficiently large positive integer $v$ take $n$ so that
+$X_n^K\le v<X_{n+1}^K$. Write $x=X_n$ and $v=x^u$, so $K\le u<3K$.
+Then $D_L\ge 3^L/r-1/2>u+2$. Applying \eqref{gap} at $u+2$ gives
+\[
+ u+2<B,\qquad B+u+3\le ru+5r/2+1<su .
+\]
+If $|U-p/v|<C v^{-s}$ for a fixed $C$, write $p/v-U_n=P/Q$ with
+$1\le Q\le vx$ using the product bound on the prefix. The window
+$R=U_{n+L}-U_n$ satisfies
+\[
+ Q\le x^{u+1}<x^{B-1},\qquad
+ |R-P/Q|\le Cv^{-s}+O(x^{-3^L})<xv^{-s}\le x^{-B-1}/Q .
+\]
+This contradicts Proposition~\ref{separation} with $m=3^{n+1}$.
+Letting $s$ decrease to $G$ finishes the proof.
+\end{proof}
+
+
+\section{Independence from the subsequent floors}\label{projection}
+
+For the polynomial test we need to distinguish the floors used to form a
+prefix from those in the next several terms. We first prove two algebraic
+facts about the substitution
+$Y_i\mapsto X^{3^i}+E_i$, now with $0\le i<l$.
+
+\begin{lemma}\label{short}
+Let $R\le l$ and $M=3^R$. If $F$ involves none of
+$Y_0,\ldots,Y_{R-1}$ and satisfies $d(F),\dd(F)<M$, then
+$F\in\Q[X]$.
+\end{lemma}
+\begin{proof}
+Induct on the sum of the individual $Y$ degrees, treating zero separately.
+Every nonzero $F_i=\partial_{Y_i}F$ satisfies the same degree bounds
+because differentiation corresponds to $\partial_{E_i}$ after substitution.
+Hence every $F_i$ belongs to $\Q[X]$. Subtracting $\sum_iY_iF_i$
+from $F$ leaves a polynomial in $X$ alone. Identifying the names
+$E_i$ and $Y_i$ after substitution gives
+\[
+ \sigma F-F=\sum_{i\ge R}X^{3^i}F_i .
+\]
+The intervals $[3^i,3^i+M)$ are disjoint for $i\ge R$, and the left
+side has degree less than $M$. All the $F_i$ vanish.
+\end{proof}
+
+\begin{lemma}\label{peel}
+Let $W_0,\ldots,W_R$ be polynomial matrices of the same size.
+Suppose $W_{i+1}$ is independent of $Y_i$ and
+\[
+ W_i=Y_i^{D_i} W_{i+1}+V_i,\qquad \deg_{Y_i}V_i<D_i
+ \quad(0\le i<R).
+\]
+Suppose also that every $X$ exponent in $W_R$ is divisible by $M=3^R$.
+If a nonzero row $G$ satisfies $GW_0=0$ and $d(G),\dd(G)<M$, some
+nonzero constant rational row $g$ satisfies $gW_R=0$.
+\end{lemma}
+\begin{proof}
+Suppose the current row is $F$ with $FW_i=0$, and let
+$b=\max_j\deg_{Y_i}F_j$. Comparing degrees in
+$Y_i^{D_i}FW_{i+1}=-FV_i$ gives $\deg_{Y_i}(FW_{i+1})<b$.
+Thus $\partial_{Y_i}^{b}F$ annihilates $W_{i+1}$, is nonzero, and
+has lost the variable $Y_i$. Neither degree in $X$ increases, and
+previously removed variables do not return. At the last step,
+Lemma~\ref{short} makes the resulting row a polynomial in $X$ alone,
+of degree less than $M$. In its product with $W_R$ the different
+powers of $X$ in the row produce disjoint residue classes modulo $M$.
+Each coefficient row therefore annihilates $W_R$. Choose a nonzero one.
+\end{proof}
+
+\subsection{Integral coordinates and translations}
+Fix a finite alphabet $\A\subset\Q^r$, a positive integer $d_0$ clearing
+all its denominators, and an integer $D\ge0$. Set
+\[
+ q_j=\prod_{i<j} T_i,\qquad
+ v_j=(q_j,d_0q_jU_j),\qquad
+ z_j=\left(\prod_{h=1}^D v_{j,\alpha_h}\right)_{\alpha\in\{0,\ldots,r\}^D}.
+\]
+These column vectors have integer coordinates. We use ordered products,
+allowing duplicates, so the number of entries of $z_j$ is $s=(r+1)^D$.
+When $D=0$ the unique product is $1$. Every $q_j^D P(U_j)$ with
+$\deg P\le D$ is a fixed rational row applied to $z_j$. Indeed,
+expand in monomials and fill unused positions with the first coordinate.
+This statement includes constant terms.
+
+Uniformly in the word, $q_j\le X_j^{1/2}$ and all partial sums are
+bounded. In particular one may choose $c\ge0$ so that
+\begin{equation}\label{size}
+ q_j^D,\ \|z_j\|_\infty\le X_j^{c+o(1)} .
+\end{equation}
+One can take $c=D/2$ here. The formal proof uses the looser bound
+$c=M_0D$ with $M_0\ge1$ large enough that $1+|d_0 a_{i,k}|\le A^{M_0}$
+for all letters and coordinates.
+
+For an integral vector $w$, let $L_w(Y)$ act by
+$(v_0,v')\mapsto(Yv_0,Yv'+wv_0)$, and put
+$B_w(Y)=L_w(Y)^{\otimes D}$ in the ordered product coordinates.
+The leading coefficient is the identity in degree $D$. Moreover
+\begin{equation}\label{both}
+ z_{j+1}=B_{d_0a_j}(T_j)z_j,\qquad
+ T_j^{2D}z_j=B_{-d_0a_j}(T_j)z_{j+1},
+\end{equation}
+since the two linear maps in opposite directions compose to $T_j^2 I$.
+
+\subsection{Choosing where to cut}
+Take a strictly increasing sequence of indices $n$ and, for each $n$,
+any word of length $n+L$ in $\A$, with $L$ fixed. The words can be
+unrelated. For every fixed $B\ge0$ put
+\[
+ j=n-B,\qquad
+ K_B=\Q(X_j,T_j,\ldots,T_{n+L-1}).
+\]
+Make one diagonal selection as in Section~\ref{degrees}, including
+simultaneously for every $B$ all coordinates of $z_{n-B}$, the power
+and floors defining $K_B$, and the coordinates of the letters from
+$n-B$ to $n+L-1$. We ignore the finitely many undefined terms for each
+$B$. Each field is a rational
+function field by Corollary~\ref{free}, applied with $m=3^{j+1}$,
+and $K_B\subseteq K_{B+R}$ for every $R\ge0$.
+
+\begin{prop}\label{cut}
+Every rationally linearly independent subtuple of $z_n$ is linearly
+independent over $K_0$ on this subsequence.
+\end{prop}
+\begin{proof}
+Choose $B$ minimizing the dimension of the span of the coordinates of
+$z_{n-B}$ over $K_B$. Call the minimum $p$, and select a basis $u$ of
+$p$ coordinates at $j=n-B$. For every $R\ge0$ the coordinates of
+$z_{j-R}$ and $z_j$ span the same space over $K_{B+R}$ by the
+invertible transformations \eqref{both}. The $p$ entries of $u$ still
+span it over this larger field, so its dimension is at most $p$.
+Minimality at the cut $B+R$ gives the opposite inequality. Thus $u$
+remains independent over $K_{B+R}$.
+
+Clear the common denominator in the representation of $z_j$ in this
+basis, giving $H z_j=W_Ru$ with $H\ne0$ and polynomial coefficients
+from the variables of $K_B$. Choose $R$ large enough that
+\[
+ sc<3^R,\qquad sc<3^R\frac{\log b}{\log A}.
+\]
+Here and below $b$ is the denominator of the base. Use the polynomial
+coordinates of $K_{B+R}$, starting at $X=X_{j-R}$, with
+$Y_i=T_{j-R+i}$. In these coordinates the power at $j$ is $X^{3^R}$.
+Consequently the entries of $W_R$ have only $X$ exponents divisible
+by $3^R$ and contain none of $Y_0,\ldots,Y_{R-1}$.
+
+Define the preceding matrices successively by
+$W_i=B_{-d_0a_{j-R+i}}(Y_i)W_{i+1}$ for $i=R-1,\ldots,0$.
+Thus $W_0u$ is a common nonzero scalar times $z_{j-R}$, and
+the hypotheses on the matrices in Lemma~\ref{peel} hold.
+They continue to hold after the same selection of rows at every step.
+
+Choose any one further coordinate of $z_j$ and the $p$ basis coordinates.
+At $j-R$ the corresponding $p+1$ coordinates are dependent over
+$K_{B+R}$. Take a minimally dependent subtuple. The kernel for this
+subtuple over the polynomial ring is principal, since its rational
+function kernel is one-dimensional and clearing denominators primitively
+gives a generator by Gauss's lemma. This also covers a zero coordinate
+by itself. Lemma~\ref{degree} and \eqref{size} show that the generator
+has both degrees less than $3^R$. Extend the row by zeros to the
+$p+1$ chosen positions. It annihilates the corresponding rows of $W_0$
+identically, by independence of $u$ and algebraic independence of the
+window variables. Lemma~\ref{peel} now gives a nonzero rational relation
+on these positions at $j$. Its coefficient on the further coordinate
+cannot vanish because $u$ is independent. Hence $z_j$ is a rational
+matrix times $u$.
+
+Finally, move forward $B$ steps by \eqref{both}. We obtain $z_n=Vu$,
+where $V$ is a polynomial matrix in $T_j,\ldots,T_{n-1}$ alone.
+Write $T=(T_j,\ldots,T_{n-1})$ and $V=\sum_\alpha V_\alpha T^\alpha$
+with rational matrices $V_\alpha$. Since $X_n=X_j^{3^B}$,
+Corollary~\ref{free} at $j$ gives algebraic independence of $T$ over
+$K_0$. For any row $h$ over $K_0$ we therefore have
+\[
+ hz_n=0\quad\Longleftrightarrow\quad hV=0
+ \quad\Longleftrightarrow\quad hV_\alpha=0\ \text{for every }\alpha,
+\]
+where the first equivalence uses independence of $u$ over $K_B$.
+Restricting $h$ to any prescribed set of positions gives a rational
+linear system whose rank is unchanged by extension to $K_0$.
+This proves the proposition.
+\end{proof}
+
+\section{A uniform polynomial test}\label{test}
+\begin{theorem}\label{prefix}
+Fix $A\in\Q\setminus\Z$, $A>1$, a finite set $\A\subset\Q^r$,
+$P\in\Q[Z_1,\ldots,Z_r]$ and $C\in\R$. There is an integer $L\ge0$
+such that for every sufficiently large $n$ and every word of length
+$n+L$ in $\A$,
+\[
+  |P(U_{n+L})|\le C/X_{n+L}\quad\Longrightarrow\quad P(U_n)=0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Take $D\ge\deg P$, $s$ and $c$ as in \eqref{size}, and choose $L$
+with $3^L>sc+1$. Suppose a sequence of counterexamples exists.
+Make the choices used in Proposition~\ref{cut}. In particular the
+$L$ letters following the cut are fixed. Write $x=X_n$,
+$Y_i=T_{n+i}$ for $0\le i<L$, and express $z_n=Mu$ in a rational
+basis $u$ of $p\le s$ of its coordinates. The basis is independent
+over $\Q(x,Y_0,\ldots,Y_{L-1})$ by Proposition~\ref{cut}.
+Choose a rational row $\ell$ representing $q_j^D P(U_j)=\ell z_j$
+for all $j$. Set
+\[
+ G=\ell B_{d_0a_{n+L-1}}(Y_{L-1})\cdots B_{d_0a_n}(Y_0)M,\qquad
+ N=D\sum_{i<L}3^i .
+\]
+In the shifted coordinates the coefficient of $X^N$ in $G$ is
+$\ell M$, since each factor has leading coefficient the identity.
+This row is nonzero since $\ell Mu=q_n^D P(U_n)\ne0$. Thus $\dd(G)=N$.
+
+On the other hand $q_{n+L}^D\le q_n^D x^N$ and $X_{n+L}=x^{3^L}$.
+Consequently
+\[
+ |G(x,Y)u|=q_{n+L}^D|P(U_{n+L})|
+ \le x^{N+c-3^L+o(1)} .
+\]
+Lemma~\ref{graph} gives $N-(p-1)c\le N+c-3^L$, contradicting the
+choice of $L$. The choice preceded all restrictions of the sequence,
+so the implication holds uniformly over the allowed words.
+\end{proof}
+
+\begin{remark}
+The fixed delay matters. In one dimension take $\A=\{0,1\}$, a word of
+length $n$ with only its last letter nonzero, and $P(Z)=Z^4$.
+Then $0<P(U_n)=T_{n-1}^{-4}\asymp X_n^{-4/3}$, so the assertion
+with $C=1$ and $L=0$ fails at all sufficiently large $n$.
+\end{remark}
+
+\section{From prefixes to algebraic independence}\label{limit}
+\begin{proof}[Proof of Theorem~\ref{family}]
+Assume \eqref{detect}. If a rational polynomial $P$ vanishes at $U$,
+then $|P(U_j)|\ll X_j^{-1}$ by the tail bound and boundedness of the
+partial sums. Theorem~\ref{prefix} implies $P(U_j)=0$ for every
+sufficiently large $j$. This conclusion holds for each rational
+polynomial vanishing at $U$.
+
+Let $v$ occur infinitely often and expand
+$P(Z+tv)=\sum_{k=0}^D P_k(Z)t^k$. We show successively that
+$P_k(U)=0$. This is known for $k=0$. If it holds for all smaller
+indices, their values at $U_j$ are eventually zero. Along the indices
+with $a_j=v$ one then has
+\[
+ 0=T_j^k P(U_{j+1})
+   = P_k(U_j)+\sum_{l>k} T_j^{k-l} P_l(U_j)
+\]
+for large $j$. Taking the limit proves the inductive assertion.
+Hence $P(U+tv)=0$ for all rational $t$.
+
+Translation by a rational multiple of $v$ therefore preserves the
+ideal of rational polynomials vanishing at $U$. The recurrent vectors
+span $\Q^r$, so iteration gives $P(U+w)=0$ for every $w\in\Q^r$.
+Density forces $P=0$. Algebraic independence persists over
+$\overline{\Q}$, for a nonzero algebraic-coefficient relation would
+give a nonzero rational one by multiplying all conjugates over the
+normal closure of the field generated by its coefficients.
+\end{proof}
+
+\section{Formal verification}
+The Lean library \cite{Lean} proves irrationality for every real $A>1$
+in \code{ReciprocalFloorSeries.}\allowbreak\code{irrational\_series}.
+In the namespace
+\code{FloorAdelic}, the theorem \code{separation\_rat} proves
+Proposition~\ref{separation} for $m=3^{n+1}$, the case used in
+Theorem~\ref{main}. The theorem \code{exponent\_eq} gives the exponent
+formula. The declarations \code{prefix\_estimate\_rat} and
+\code{algebraic\_independence} prove Theorem~\ref{prefix} and the
+sufficiency of \eqref{detect} in Theorem~\ref{family}, respectively.
+For integer bases the library proves the lower bound $3$. The exact
+value in the opening example comes from \cite{Bugeaud}.
+
+In place of the countable diagonal choice, the formal proof treats
+recurring relations on infinite sets, restricts to further infinite sets
+to select generators, and uses ultrafilters for the comparison of local
+bounds. It invokes the affine Subspace Theorem from \cite{ST} and the
+weighted polynomial spaces of \cite{Rigidity}. In particular, the proof
+for a pair of integers uses \code{Mixed.log\_growth} from that library
+for \eqref{growth}. For the exponent
+it constructs the two rows of Lemma~\ref{frame} over an integral
+polynomial ring. For the prefix test it takes the minimum in
+Proposition~\ref{cut} simultaneously over cuts and infinite restrictions.
+The code allows one extra unit in the final exponent estimate to absorb
+fixed constants.
+
+\subsection*{Disclosure}
+OpenAI Codex assisted with the mathematical arguments, developed the
+Lean formalization for this article and drafted the English text.
+
+\begin{thebibliography}{9}
+\bibitem{Bugeaud}
+Y.~Bugeaud, \href{https://irma.math.unistra.fr/~bugeaud/travaux/IrratK1.pdf}
+{Diophantine approximation and Cantor sets},
+\emph{Math. Ann.} \textbf{341} (2008), 677--684.
+
+\bibitem{Evertse}
+J.-H.~Evertse, \href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}
+{The $p$-adic Subspace Theorem}, Master Course Diophantine Equations,
+Leiden, May 2011, Theorem 1.1.
+
+\bibitem{HKL}
+J.~Han\v{c}l, S.~Kristensen and M.~L.~Laursen,
+\href{https://doi.org/10.1007/s00009-026-03240-x}{Algebraic independence of infinite series},
+\emph{Mediterr. J. Math.} \textbf{23} (2026), Art.~242.
+Preprint \href{https://arxiv.org/abs/2502.19079v1}{arXiv:2502.19079v1} (2025).
+
+\bibitem{Companion}
+Y.~Odagiri, \emph{Multiscale rigidity and congruence transfer for
+integer parts of rational powers}, preprint (2026).
+
+\bibitem{ST}
+R.~Stephan and contributors,
+\href{https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc}
+{Subspace-Theorems}, Lean 4 library, revision \code{e345643}.
+
+\bibitem{Rigidity}
+Y.~Odagiri,
+\href{https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a}
+{Rational power floor rigidity}, Lean 4 library accompanying
+\cite{Companion}, revision \code{dc455ed}.
+
+\bibitem{Lean}
+Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/125b88e19fcfa4151bc0c9b956a789a16b0fe75c}
+{Reciprocal floor series}, Lean 4 library, combined build in \code{adelic/}.
+
+\bibitem{Zhang}
+R.~Zhang, \href{https://ryzfsu.github.io/html/small-height-lacunary-irrationality-exponent/}
+{The irrationality exponent of small-height lacunary series}, preprint (2026).
+\end{thebibliography}
+\end{document}
