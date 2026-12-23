@@ -1,0 +1,24 @@
+name: Lean verification
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          auto-config: "false"
+          build: "true"
+          use-mathlib-cache: "true"
+      - name: Check examples, signatures and axiom dependencies
+        run: |
+          lake env lean checks/Cases.lean
+          lake env lean checks/Verify.lean | tee "$RUNNER_TEMP/audit.txt"
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/audit.txt")" -eq "$(grep -c '^#print axioms ' checks/Verify.lean)"
