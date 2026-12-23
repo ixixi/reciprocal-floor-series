@@ -144,3 +144,8 @@ open FloorAdelic
 #print axioms orbitMin_null
 #print axioms finiteSpectrum_null
 #print axioms finiteSpectrum_dim
+
+#check sparse_independence_iff
+#print axioms sparse_independence_iff
+#check thin_exponent
+#print axioms thin_exponent

@@ -90,4 +90,12 @@ theorem deletion_exponent {x : ℚ} (hx : 1 < x) (hb : x.den ≠ 1)
   rw [exponent_eq hx hb hf hi, ← growth_eq_subsequence hi]
   exact growth_sparse_blocks hi h0 ht
 
+/-- The lower endpoint only needs a bound on omissions in each fixed window. -/
+theorem thin_exponent {x : ℚ} (hx : 1 < x) (hb : x.den ≠ 1) (hf : (Set.range a).Finite)
+    (ht : ThinZeros a k) (h0 : ¬Covered a k) :
+    exponent (series x a) = ENNReal.ofReal (2*3^k) := by
+  have hi := thin_infinite ht
+  rw [exponent_eq hx hb hf hi, ← growth_eq_subsequence hi]
+  exact growth_sparse_blocks hi h0 ht
+
 end FloorAdelic

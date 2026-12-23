@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,mathtools,amssymb}
 \usepackage[expansion=false]{microtype}
-\usepackage[margin=29mm,headheight=14pt]{geometry}
+\usepackage[hmargin=28mm,vmargin=27mm,headheight=14pt]{geometry}
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{20,64,100}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
@@ -40,7 +40,8 @@ occur at $j_1<j_2<\cdots$, the exponent is the upper limit of
 $3^{j_{\ell+1}}/\sum_{k\le\ell}3^{j_k}$. For vector coefficients, the
 coordinates of the sum are algebraically independent over $\overline{\Q}$
 exactly when the recurrent coefficient vectors span the ambient rational
-space. The proof compares the degrees of polynomial relations before and
+space. When the gaps between nonzero vectors tend to infinity, this
+criterion holds for every real base greater than one. The proof compares the degrees of polynomial relations before and
 after replacing each floor by the corresponding power plus its error.
 It gives uniform estimates for finite words, including a polynomial test
 that looks ahead a fixed number of terms. We characterize the finite
@@ -94,8 +95,10 @@ the scalar convention is $a_i=c_{i+1}$. The tails are
 controlled by $T_i\ge X_i/2$ and $X_{i+1}=X_i^3$.
 
 \begin{theorem}\label{family}
-Let $A\in\Q\setminus\Z$, $A>1$, and let $a_i$ belong to a finite set
-$\A\subset\Q^r$. The coordinates of $U$ are algebraically independent
+Let $A>1$ be real and let $a_i$ belong to a finite set $\A\subset\Q^r$.
+Suppose either that $A$ is a nonintegral rational or that for every
+$L\ge1$ each sufficiently late nonzero vector is followed by at least
+$L$ zero vectors. Then the coordinates of $U$ are algebraically independent
 over $\overline{\Q}$ if and only if
 \begin{equation}\label{detect}
  \text{for every }0\ne d\in\Q^r,\qquad d\cdot a_i\ne0
@@ -105,7 +108,13 @@ over $\overline{\Q}$ if and only if
 
 Condition~\eqref{detect} says that the vectors occurring infinitely often
 span $\Q^r$. Necessity follows since otherwise some nonzero rational
-linear form takes a rational value at $U$. In particular, Theorem~\ref{family}
+linear form takes a rational value at $U$. The two hypotheses provide
+different ways of transferring polynomial relations to partial sums.
+Long strings of zeros suffice by an elementary denominator estimate.
+For a nonintegral rational base we can dispense with these strings by
+using the Subspace Theorem.
+
+In particular, Theorem~\ref{family}
 gives transcendence of every series in Theorem~\ref{main}. Splitting the
 indices into any finite number of infinite classes gives algebraically
 independent subsums of the all-ones series, by taking the corresponding
@@ -143,7 +152,9 @@ late, then
 \begin{equation}\label{bands}
  2\cdot3^k\le\mu(U)\le 3^{k+1}-1.
 \end{equation}
-Both bounds are attained. The first three bands are $\{2\}$, $[6,8]$
+Both bounds are attained. The lower endpoint occurs whenever, for
+each fixed $L$, every sufficiently late window of length $L$ contains
+at most $k$ omissions. The first three bands are $\{2\}$, $[6,8]$
 and $[18,26]$. In particular, no exponent lies strictly between $2$ and
 $6$. Section~\ref{digitspectrum} proves these assertions and gives a
 construction in which some of the omitted terms can be restored.
@@ -801,10 +812,22 @@ with $C=1$ and $L=0$ fails at all sufficiently large $n$.
 \section{From prefixes to algebraic independence}\label{limit}
 \begin{proof}[Proof of Theorem~\ref{family}]
 Assume \eqref{detect}. If a rational polynomial $P$ vanishes at $U$,
-then $|P(U_j)|\ll X_j^{-1}$ by the tail bound and boundedness of the
-partial sums. Theorem~\ref{prefix} implies $P(U_j)=0$ for every
-sufficiently large $j$. This conclusion holds for each rational
-polynomial vanishing at $U$.
+we first show that $P(U_j)=0$ for every sufficiently large $j$.
+For a nonintegral rational base we have $|P(U_j)|\ll_P X_j^{-1}$ by
+the tail bound and boundedness of the partial sums. Apply
+Theorem~\ref{prefix}.
+
+For the second hypothesis, take any real $A>1$. Let $D$ be the degree
+of $P$ and fix $L$ with $3^L>D/2$. When $a_n\ne0$ and $n$ is large,
+the next $L$ rows vanish, so
+\[
+  |P(U_{n+1})|\ll_P X_{n+1+L}^{-1}=X_{n+1}^{-3^L}.
+\]
+Yet a nonzero value has absolute value at least a fixed positive
+multiple of $q_{n+1}^{-D}\ge X_{n+1}^{-D/2}$, by clearing the
+denominators of $P$ and the alphabet. Thus $P$ vanishes just after
+each sufficiently late nonzero row. The intervening partial sums are
+unchanged. This proves the assertion in both cases.
 
 Let $v$ occur infinitely often and expand
 $P(Z+tv)=\sum_{k=0}^D P_k(Z)t^k$. We show successively that
@@ -877,11 +900,16 @@ successive group of $k+1$ digits, read backwards from position $n-1$,
 contributes at least $2\cdot3^{-j(k+1)}$ for group $j=1,2,\ldots$
 as long as it lies in this tail. Hence
 $\liminf r_n\ge 2/(3^{k+1}-1)$. Taking every $(k+1)$st term attains
-the upper bound. For the lower bound, in the one-based indexing of
-Theorem~\ref{main} omit the $k$ terms starting at $2^u$ for any infinite
-set of integers $u\ge0$. In any fixed number $L\ge k$ of consecutive
-positions far enough out there are at most $k$ omissions. Thus
-$r_n\ge3^{-k}-3^{-L}$ for large $n$, and we let $L\to\infty$.
+the upper bound.
+
+For the lower endpoint, suppose runs of $k$ omissions occur arbitrarily
+late and, for each fixed $L\ge k$, every sufficiently late window of
+length $L$ contains at most $k$ omissions. The smallest contribution
+of the last $L$ digits occurs when the $k$ most recent terms are missing.
+Thus $r_n\ge3^{-k}-3^{-L}$ for large $n$. Letting $L\to\infty$ gives
+$\liminf r_n=3^{-k}$ and $\mu(U)=2\cdot3^k$. For example, in the
+one-based indexing of Theorem~\ref{main} omit the $k$ terms starting
+at $2^u$ for any infinite set of integers $u\ge0$.
 
 The orbit condition is related to the description of bifurcation
 parameters for interval maps with a hole at zero
@@ -930,14 +958,16 @@ $b\to\infty$ gives $\dim_H E=s$.
 \section{Formal verification}
 The Lean library \cite{Lean} proves irrationality for every real $A>1$
 in \code{ReciprocalFloorSeries.}\allowbreak\code{irrational\_series}.
-For nonintegral rational bases the following declarations are in the
+The following declarations are in the
 namespace \code{FloorAdelic}.
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \hline
 Result & Declaration \\ \hline
 Theorem~\ref{main} & \code{exponent\_eq}\\
-Theorem~\ref{family} & \code{algebraic\_independence\_iff}\\
+Theorem~\ref{family}, rational case & \code{algebraic\_independence\_iff}\\
+Theorem~\ref{family}, sparse real-base case & \code{sparse\_independence\_iff}\\
+Lower endpoint for sparse omissions & \code{thin\_exponent}\\
 Theorem~\ref{spectrum}, characterization & \code{spectrum\_iff}, \code{template\_exponent}\\
 Dimension and measure & \code{finiteSpectrum\_dim}, \code{finiteSpectrum\_null}\\
 Bands and endpoints & \code{exponent\_band}, \code{residue\_exponent}, \code{deletion\_exponent}\\

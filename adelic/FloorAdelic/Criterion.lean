@@ -1,6 +1,7 @@
 module
 
 public import FloorAdelic.Prefix
+public import ReciprocalFloorSeries.Sparse
 
 /-! A linear combination that eventually annihilates the rows is a finite
 rational sum. This direction also holds for irrational real bases. -/
@@ -64,5 +65,11 @@ theorem algebraic_independence_iff {x : ℚ} (hx : 1 < x) (hb : x.den ≠ 1)
     (hf : (Set.range a).Finite) :
     AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i ↦ (sums x a i : ℂ)) ↔ Detects a :=
   ⟨detects_of_independent (by exact_mod_cast hx) hf, algebraic_independence hx hb hf⟩
+
+/-- The sparse case of Theorem 1.2, including irrational and integral bases. -/
+theorem sparse_independence_iff {x : ℝ} (hx : 1 < x) (hf : (Set.range a).Finite)
+    (hs : Sparse a) :
+    AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i ↦ (sums x a i : ℂ)) ↔ Detects a :=
+  ⟨detects_of_independent hx hf, fun ha ↦ independent_sparse hx hf ha hs⟩
 
 end FloorAdelic

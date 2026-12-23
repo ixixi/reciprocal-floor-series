@@ -31,6 +31,8 @@ Coefficients in $\{0,1\}$ suffice. The construction alternates runs of ones with
 
 If $k$ is the largest number of consecutive omissions recurring arbitrarily late, the exponent lies between $2\cdot 3^k$ and $3^{k+1}-1$. The first bands are $\{2\},[6,8],[18,26]$. Both endpoints occur. For example, splitting the all-ones series into even and odd indices gives two algebraically independent numbers of exponent eight whose sum has exponent two.
 
+The lower endpoint $2\cdot 3^k$ holds whenever runs of $k$ omissions recur arbitrarily late and every window of fixed length sufficiently far along the sequence has at most $k$ omissions. See `FloorAdelic.thin_exponent`.
+
 ## Algebraic independence
 
 Let $A>1$ be a nonintegral rational and let $c_n$ be a sequence in a finite subset of $\mathbb Q^r$. Suppose every nonzero rational linear form is nonzero on infinitely many $c_n$. Then
@@ -53,7 +55,7 @@ $$
 * [Descent](adelic/FloorAdelic/Descent.lean), [Span](adelic/FloorAdelic/Span.lean) and [Forward](adelic/FloorAdelic/Forward.lean) compare the relations at two cuts in a word. [Basis](adelic/FloorAdelic/Basis.lean) obtains a rational basis that remains independent over the later power and floors.
 * [WindowTest](adelic/FloorAdelic/WindowTest.lean) applies the adelic estimate to the translated polynomial. [Partial](adelic/FloorAdelic/Partial.lean) and [Failure](adelic/FloorAdelic/Failure.lean) check the uniform bounds for actual prefixes. The existing theorem `Family.independent_of_prefix` passes to the limit.
 
-For arbitrary **real** bases $A>1$, the separate theorem `Family.independent_sparse` assumes that the gaps between consecutive nonzero rows tend to infinity.
+For every **real** base $A>1$, the same equivalence holds if the gaps between consecutive nonzero rows tend to infinity. See `FloorAdelic.sparse_independence_iff`. Here the long gaps force polynomial relations at the limit to hold at every sufficiently late partial sum.
 
 ## Proof of the upper bound
 
@@ -126,7 +128,7 @@ lake env lean Cases.lean
 lake env lean Verify.lean
 ```
 
-The 50 declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 85,631 declarations including dependencies.
+The 52 declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 85,645 declarations including dependencies.
 
 With `leanexport` and `con-ron` on the executable path, replay the combined check in Bash from `adelic/`.
 
