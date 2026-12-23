@@ -120,7 +120,7 @@ indices into any finite number of infinite classes gives algebraically
 independent subsums of the all-ones series, by taking the corresponding
 standard basis vectors as letters.
 
-For instance, split the all-ones series into the $k$ residue classes
+For a nonintegral rational base, split the all-ones series into the $k$ residue classes
 modulo $k\ge1$. These $k$ subsums are algebraically independent.
 Each has exponent $3^k-1$ by the geometric sum formula, whereas their
 sum has exponent $2$. In particular, the even and odd subsums each have
@@ -965,7 +965,7 @@ namespace \code{FloorAdelic}.
 \hline
 Result & Declaration \\ \hline
 Theorem~\ref{main} & \code{exponent\_eq}\\
-Theorem~\ref{family}, rational case & \code{algebraic\_independence\_iff}\\
+Theorem~\ref{family}, nonintegral rational case & \code{algebraic\_independence\_iff}\\
 Theorem~\ref{family}, sparse real-base case & \code{sparse\_independence\_iff}\\
 Lower endpoint for sparse omissions & \code{thin\_exponent}\\
 Theorem~\ref{spectrum}, characterization & \code{spectrum\_iff}, \code{template\_exponent}\\
@@ -1038,7 +1038,7 @@ Y.~Odagiri,
 \cite{Companion}, revision \code{dc455ed}.
 
 \bibitem{Lean}
-Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/52fd647657180ef05902fa70e1bc2192affe692e}
+Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/e5e77ff9559da02bb8f557f92ad63b25a0129ec6}
 {Reciprocal floor series}, Lean 4 library, combined build in \code{adelic/}.
 
 \bibitem{Zhang}
