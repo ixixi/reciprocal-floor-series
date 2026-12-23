@@ -1,6 +1,10 @@
-import FloorAdelic.Criterion
-import FloorAdelic.Realization
-import FloorAdelic.Separation
+module
+
+public import FloorAdelic.Criterion
+public import FloorAdelic.Realization
+public import FloorAdelic.Separation
+
+public section
 
 open Filter Finset Classical
 open scoped ENNReal Topology

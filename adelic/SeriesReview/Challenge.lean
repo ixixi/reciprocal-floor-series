@@ -1,11 +1,15 @@
-import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleWith
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Instances.CantorSet
-import Mathlib.Data.Nat.Nth
-import Mathlib.Order.LiminfLimsup
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.Basic
+module
+
+public import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleWith
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Instances.CantorSet
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Order.LiminfLimsup
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
+
+public section
 
 /- Statements for Comparator. No proof imports this file. -/
 

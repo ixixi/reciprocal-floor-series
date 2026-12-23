@@ -102,6 +102,10 @@ The series definitions are in `ReciprocalFloorSeries`. The main proofs are in `F
 
 ## Independent statements
 
+In `adelic/`, run `lake env lean -DwarningAsError=true CommonSupport.lean` after the build. [The common-support example](adelic/CommonSupport.lean) proves algebraic independence for the recurrent rows $(1,1)$ and $(1,2)$ in the comparison with Kaneko.
+
+Run `lake env lean -DwarningAsError=true Delay.lean` for the [zero-delay counterexample](adelic/Delay.lean). With $P(Z)=Z^4$, a final one after a string of zeros defeats the test at $L=0$ for every real $A>1$ and every $C>0$.
+
 In `adelic/`, [SeriesReview/Challenge.lean](adelic/SeriesReview/Challenge.lean) states the exponent formula, the two independence criteria for rational and integer bases and the spectrum criterion in mathlib notation. Run `lake build SeriesReview.Challenge SeriesReview.Solution` before `lake comparator`. Only the challenge has proof placeholders. The [solution](adelic/SeriesReview/Solution.lean) imports the proofs directly.
 
 ## Reproduction

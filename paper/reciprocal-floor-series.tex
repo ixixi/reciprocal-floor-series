@@ -1,8 +1,8 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,mathtools,amssymb}
-\usepackage[expansion=false]{microtype}
-\usepackage[hmargin=28mm,vmargin=27mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[hmargin=28mm,vmargin=24mm,headheight=14pt]{geometry}
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{20,64,100}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
@@ -28,7 +28,7 @@
 \allowdisplaybreaks[2]
 \title[Reciprocal floor series]{Irrationality exponents and algebraic independence\\ of reciprocal floor series}
 \author{YURI ODAGIRI}
-\date{Preprint \enspace$\cdot$\enspace 23 December 2026}
+\date{Preprint \enspace$\cdot$\enspace 24 December 2026}
 \subjclass[2020]{11J82, 11J85, 11J87, 28A80}
 \keywords{Irrationality exponent, algebraic independence, integer parts, Subspace Theorem}
 \begin{document}
@@ -243,19 +243,33 @@ all indices gives $\log T_{n-1}\sim 3^n\log A$. The lower bound in
 their (8) then forces the auxiliary sequence to have logarithm $O(3^n)$,
 contrary to (9), already for the parameter $3$.
 
-For integer bases our proof builds on the separation of binary
-digits in Knight's proof of transcendence of the Kempner number
-\cite{Knight}. Here a polynomial may involve several coordinates,
-and contributions to a given exponent can cancel. Directional
-derivatives along recurrent vectors select a coefficient that survives.
+The integer-base argument starts from Knight's proof
+\cite{Knight} of the transcendence of the Kempner number
+$\sum_{n\ge0}2^{-2^n}$ by isolating binary digits.
+With several series, contributions at the chosen exponent may cancel.
+We use directional derivatives along recurrent rows to select a
+nonzero coefficient before isolating it by the base-$d$ digit sum.
 
-A different approach uses the relative sparsity of digit supports.
-For example, Kaneko \cite[Theorem~2.1]{Kaneko} requires successive
-digit counts, in a suitable ordering of the numbers, to grow more
-slowly than every positive power of the preceding count. Our criterion
-allows the same support in every coordinate, even when all coefficients
-are nonzero.
+For example, use the rows $(1,1)$ and $(1,2)$ in any order, each
+infinitely often. They span $\Q^2$, so the two sums are algebraically
+independent for every $B,d\ge2$. For $B\ge3$ the two base-$B$
+expansions have identical digit supports. Kaneko's criterion
+\cite[Theorem~2.1]{Kaneko} requires successive nonzero digit counts to
+grow more slowly than every positive power of the preceding count.
+His common-support criterion \cite[Theorem~3.2]{KanekoGrowth} uses
+positive integer coefficients $t_i(n)$ on the support and requires
+$t_2(n)/t_1(n)^M\to\infty$ there for every $M>0$.
+Here that ratio is at most two.
 
+Nishioka \cite[Theorem~1]{Nishioka} treats one Fredholm series
+$\sum_{n\ge0}\sigma_{d,n}z^{d^n}$ for each $d=2,3,\ldots$, allowing
+a finite alphabet of nonzero algebraic coefficients for each $d$
+and any algebraic argument $0<|z|<1$. Theorem~\ref{family} treats
+several series with the \emph{same} $d$ at $z=1/B$, allowing zero
+coefficients and arbitrary signs.
+
+\smallskip
+\noindent\emph{The nonintegral case.}
 For consecutive indices the product bound gives only exponent two.
 It leaves both the upper bound and transcendence open. We address both
 questions by estimating two degrees of a polynomial relation among
@@ -878,11 +892,14 @@ choice of $L$. The choice preceded all restrictions of the sequence,
 so the implication holds uniformly over the allowed words.
 \end{proof}
 
-\begin{remark}
-The fixed delay matters. In one dimension take $\A=\{0,1\}$, a word of
-length $n$ with only its last letter nonzero, and $P(Z)=Z^4$.
-Then $0<P(U_n)=T_{n-1}^{-4}\asymp X_n^{-4/3}$, so the assertion
-with $C=1$ and $L=0$ fails at all sufficiently large $n$.
+\begin{remark}\label{delay}
+The delay cannot in general be zero, however small $C>0$ is.
+For any real $A>1$, take the binary word of length $n$ with a single
+one in its last position and put $P(Z)=Z^4$. Since $X_n=X_{n-1}^3$,
+for all sufficiently large $n$ we have
+\[
+  0<P(U_n)=T_{n-1}^{-4}\le 16X_{n-1}^{-4}<C/X_n .
+\]
 \end{remark}
 
 \section{Algebraic independence}\label{limit}
@@ -1224,7 +1241,10 @@ The file \code{adelic/SeriesReview/Challenge.lean} gives mathlib statements
 of the exponent formula, the rational and integer independence criteria
 and the shift characterization. For integers $B,d\ge2$ see
 \code{ReciprocalFloorSeries.Family.integer\_independence\_iff}.
-The elementary proof of Zhang's formula in our setting is
+The two recurrent rows in Section~1 are treated in
+\code{adelic/CommonSupport.lean}, and Remark~\ref{delay} in
+\code{adelic/Delay.lean}.
+The elementary proof of Zhang's formula for the cubic sequence is
 \code{integer\_base\_exact}, with the opening example in
 \code{integer\_base\_ones\_tsum}.
 
@@ -1276,14 +1296,24 @@ H.~Kaneko, \href{https://doi.org/10.4064/aa154-4-1}
 {Algebraic independence of real numbers with low density of nonzero digits},
 \emph{Acta Arith.} \textbf{154} (2012), 325--351.
 
+\bibitem{KanekoGrowth}
+H.~Kaneko, \href{https://doi.org/10.4310/ARKIV.2017.v55.n1.a3}
+{Algebraic independence of the values of power series with unbounded coefficients},
+\emph{Ark. Mat.} \textbf{55} (2017), 61--87.
+
 \bibitem{Knight}
 M.~J.~Knight, \href{https://doi.org/10.1080/00029890.1991.12000817}
 {An \textquotedblleft oceans of zeros\textquotedblright{} proof that a certain non-Liouville number is transcendental},
 \emph{Amer. Math. Monthly} \textbf{98} (1991), 947--949.
 
+\bibitem{Nishioka}
+K.~Nishioka, \href{https://doi.org/10.4064/aa100-4-2}
+{Algebraic independence of Fredholm series},
+\emph{Acta Arith.} \textbf{100} (2001), 315--327.
+
 \bibitem{Companion}
-Y.~Odagiri, \href{https://github.com/ixixi/rational-power-floor-rigidity/blob/5094f5cf82f4e9bf5b71f3067a2413ec69470205/paper/main.pdf}{Multiscale rigidity and congruence transfer for
-integer parts of rational powers}, preprint (2026), revision \code{5094f5c}.
+Y.~Odagiri, \href{https://github.com/ixixi/rational-power-floor-rigidity/blob/paper-20261224-rc1/paper/main.pdf}{Multiscale rigidity and congruence transfer for
+integer parts of rational powers}, preprint (2026), \code{paper-20261224-rc1}.
 
 \bibitem{ST}
 R.~Stephan and contributors,
@@ -1297,8 +1327,8 @@ Y.~Odagiri,
 \cite{Companion}, revision \code{5094f5c}.
 
 \bibitem{Lean}
-Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284}
-{Reciprocal floor series}, Lean 4 library, \code{adelic/} at revision \code{e92639a}.
+Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/paper-20261224-rc1}
+{Reciprocal floor series}, Lean 4 library, \code{paper-20261224-rc1}.
 
 \bibitem{Zhang}
 R.~Zhang, \href{https://ryzfsu.github.io/html/small-height-lacunary-irrationality-exponent/}
