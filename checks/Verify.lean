@@ -96,3 +96,9 @@ open ReciprocalFloorSeries
 #print axioms Family.polynomial_denominator
 #print axioms Family.stable_of_sparse
 #print axioms Family.independent_sparse
+
+#check Family.integer_independence_iff
+#print axioms Family.integer_independence_iff
+
+#check Family.integer_floor_independence_iff
+#print axioms Family.integer_floor_independence_iff

@@ -7,3 +7,4 @@ public import ReciprocalFloorSeries.IntegerExact
 public import ReciprocalFloorSeries.Upper
 public import ReciprocalFloorSeries.Family
 public import ReciprocalFloorSeries.Sparse
+public import ReciprocalFloorSeries.IntegerIndependent
