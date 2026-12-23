@@ -29,7 +29,7 @@
 \title[Reciprocal floor series]{Irrationality exponents and algebraic independence\\ of reciprocal floor series}
 \author{YURI ODAGIRI}
 \date{Preprint \enspace$\cdot$\enspace 23 December 2026}
-\subjclass[2020]{11J82, 11J85, 11J87}
+\subjclass[2020]{11J82, 11J85, 11J87, 28A80}
 \keywords{Irrationality exponent, algebraic independence, integer parts, Subspace Theorem}
 \begin{document}
 \begin{abstract}
@@ -37,17 +37,22 @@ Let $A>1$ be rational and nonintegral. For a series with terms
 $c_j/\fl{A^{3^j}}$ and coefficients in a finite subset of $\Q$, we compute
 the irrationality exponent from the infinite support alone. If the nonzero terms
 occur at $j_1<j_2<\cdots$, the exponent is the upper limit of
-$3^{j_{\ell+1}}/\sum_{k\le\ell}3^{j_k}$. For vector coefficients, the
-coordinates of the sum are algebraically independent over $\overline{\Q}$
+$3^{j_{\ell+1}}/\sum_{k\le\ell}3^{j_k}$. For every rational base $A>1$, including integers, the
+coordinates of a finite-alphabet vector sum are algebraically independent over $\overline{\Q}$
 exactly when the recurrent coefficient vectors span the ambient rational
-space. When the gaps between nonzero vectors tend to infinity, this
-criterion holds for every real base greater than one. The proof compares the degrees of polynomial relations before and
+space. For integer bases an elementary digit argument proves this
+criterion with $3$ replaced by any integer $d\ge2$. For the original
+cubic sequence the criterion extends to all real bases greater than one
+when the gaps between nonzero vectors tend to infinity. For nonintegral
+rational bases we compare the degrees of polynomial relations before and
 after replacing each floor by the corresponding power plus its error.
-It gives uniform estimates for finite words, including a polynomial test
+This gives uniform estimates for finite words, including a polynomial test
 that looks ahead a fixed number of terms. We characterize the finite
 exponents by a shift inequality on the ternary Cantor set and realize
 each with binary coefficients. The spectrum has Hausdorff dimension
-$\log 2/\log 3$ and zero measure in that dimension. All three main
+$\log 2/\log 3$ and zero measure in that dimension. We enumerate
+its gaps and compute the dimension of each band. Each nontrivial
+band has zero Hausdorff measure in its own dimension. The main
 theorems are formalized in Lean~4.
 \end{abstract}
 \maketitle
@@ -96,21 +101,26 @@ controlled by $T_i\ge X_i/2$ and $X_{i+1}=X_i^3$.
 
 \begin{theorem}\label{family}
 Let $A>1$ be real and let $a_i$ belong to a finite set $\A\subset\Q^r$.
-Suppose either that $A$ is a nonintegral rational or that for every
+Suppose either that $A$ is rational or that for every
 $L\ge1$ each sufficiently late nonzero vector is followed by at least
 $L$ zero vectors. Then the coordinates of $U$ are algebraically independent
 over $\overline{\Q}$ if and only if
 \begin{equation}\label{detect}
- \text{for every }0\ne d\in\Q^r,\qquad d\cdot a_i\ne0
+ \text{for every }0\ne u\in\Q^r,\qquad u\cdot a_i\ne0
  \quad\text{for infinitely many }i .
 \end{equation}
+For integers $B,d\ge2$ the same equivalence holds for
+\[
+ \sum_{n\ge0} a_n B^{-d^{n+1}} .
+\]
 \end{theorem}
 
 Condition~\eqref{detect} says that the vectors occurring infinitely often
 span $\Q^r$. Necessity follows since otherwise some nonzero rational
-linear form takes a rational value at $U$. The two hypotheses provide
-different ways of transferring polynomial relations to partial sums.
-Long strings of zeros suffice by an elementary denominator estimate.
+linear form takes a rational value at $U$. The sufficiency proof depends on the base.
+For integer bases we use the recurrent vectors to isolate a nonzero
+coefficient in a polynomial expansion. For arbitrary real bases,
+long strings of zeros suffice by an elementary denominator estimate.
 For a nonintegral rational base we can dispense with these strings by
 using the Subspace Theorem.
 
@@ -158,6 +168,27 @@ at most $k$ omissions. The first three bands are $\{2\}$, $[6,8]$
 and $[18,26]$. In particular, no exponent lies strictly between $2$ and
 $6$. Section~\ref{digitspectrum} proves these assertions and gives a
 construction in which some of the omitted terms can be restored.
+
+Even within a band there are gaps. For instance $6$ and $8$ occur
+whereas $7$ does not. Write
+$M_k=\mathcal M_A\cap[2\cdot3^k,3^{k+1}-1]$.
+By a gap we mean an open interval disjoint from $\mathcal M_A$
+with both endpoints in $\mathcal M_A$.
+
+\begin{theorem}\label{bandspec}
+The test in Section~\ref{gaptest} enumerates all gaps using only
+rational arithmetic. One gap is $(13/2,54/7)$. For $k\ge1$ let
+$\lambda_k>1$ be the unique solution of
+$\sum_{j=1}^{k+1}\lambda_k^{-j}=1$. Then
+\[
+ \dim_H M_k=s_k:=\frac{\log\lambda_k}{\log3},
+ \qquad \mathcal H^{s_k}(M_k)=0.
+\]
+In particular $\dim_H M_1=\log((1+\sqrt5)/2)/\log3$.
+\end{theorem}
+The index $k$ limits the number of consecutive zeros in a ternary
+expansion. A run of $i$ zeros followed by a $2$ consumes $i+1$ digits,
+which accounts for the terms in the equation for $\lambda_k$.
 
 \subsection*{Related results and method}
 Bugeaud's construction in the ternary Cantor set
@@ -211,6 +242,19 @@ $p$-adic orders at most one in their condition (7). Moreover, keeping
 all indices gives $\log T_{n-1}\sim 3^n\log A$. The lower bound in
 their (8) then forces the auxiliary sequence to have logarithm $O(3^n)$,
 contrary to (9), already for the parameter $3$.
+
+For integer bases our proof builds on the separation of binary
+digits in Knight's proof of transcendence of the Kempner number
+\cite{Knight}. Here a polynomial may involve several coordinates,
+and contributions to a given exponent can cancel. Directional
+derivatives along recurrent vectors select a coefficient that survives.
+
+A different approach uses the relative sparsity of digit supports.
+For example, Kaneko \cite[Theorem~2.1]{Kaneko} requires successive
+digit counts, in a suitable ordering of the numbers, to grow more
+slowly than every positive power of the preceding count. Our criterion
+allows the same support in every coordinate, even when all coefficients
+are nonzero.
 
 For consecutive indices the product bound gives only exponent two.
 It leaves both the upper bound and transcendence open. We address both
@@ -316,30 +360,62 @@ weighted degree on products. We have $B_N\asymp N^{k+1}$ by bounding
 the weighted simplex between two boxes. Also $B_N-B_{N-D}=O_D(N^k)$,
 by fixing the floor exponents and counting possible powers of $X$.
 
-At each finite place use the monomials $X^hY^\alpha$ in each component.
-At the real place use $X^hE^\alpha$. With $E$ evaluated at $\epsilon$,
-all these lists span the same space of sequences. To get a basis, delete
-one pivot column for each monomial multiple of $G$ in the kernel. At
-the real place choose a pivot of $G$ with highest $X$ exponent in
-$\sigma G$. At primes dividing $b$ use the highest ordinary $X$
-exponent, and at primes dividing $a$ use exponent zero. Break ties by
-lexicographic order of exponents and then by component. In each case
-the order is preserved under multiplication by a common monomial,
-including the order that favors small $X$ exponents. Thus the chosen
-positions in the multiples are distinct and the triangular elimination
-leaves a basis.
-
-Assign to each column the log bound $h\log |x|_v$ at finite places
-and $(h+c+o(1))H$ at infinity. These bounds need only be used on
-retained columns. In the full lists the contributions depending on $h$
-cancel by the product formula. The same holds for the exponents
-of the multipliers of the deleted columns. The pivot exponents in $G$
-itself contribute $\dd(G)H+d(G)m\log b$ per multiplier. Hence
-\eqref{product}, first with $N$ fixed, gives
+\smallskip
+\noindent\emph{The vector and the forms.}
+Keep $N\ge D$ fixed. The image has dimension $b_N=sB_N-B_{N-D}$.
+Two lists spanning it, indexed by $1\le j\le s$ and
+$h+\sum e_i\alpha_i\le N$, are
 \[
- 0\le (sB_N-B_{N-D})c
-   -B_{N-D}\left(\dd(G)+d(G)\frac{\log b}{\log A}\right).
+ u_{j,h,\alpha}=z_j x^h y^\alpha,\qquad
+ v_{j,h,\alpha}=z_j x^h\epsilon^\alpha .
 \]
+Choose a basis $u_1,\ldots,u_{b_N}$ from the first list.
+Use $\mathbf u(m)=(u_1(m),\ldots,u_{b_N}(m))$ in \eqref{product}.
+Its entries are $S$-integers, with common denominator dividing $b^{mN}$
+and numerators of size $\exp(O_N(H))$. The diagonal choice ensures that
+no fixed nonzero rational form vanishes infinitely often on these vectors.
+
+For each place $v$ we now specify a basis of forms. Use the first list
+at the finite places and the second at infinity. For each monomial of
+weight at most $N-D$, delete the pivot of its product with $G$ (with
+$\sigma G$ in the second list). Choose the pivot of $G$ by the following
+rule, breaking ties lexicographically by the remaining exponents and then
+by component.
+\[
+\begin{array}{c|c|c}
+ \text{place} & \text{choice of }X\text{ exponent} & \text{exponent chosen}\\ \hline
+ \infty & \text{largest in }\sigma G & \dd(G)\\
+ p\mid b & \text{largest in }G & d(G)\\
+ p\mid a & \text{smallest in }G & 0
+\end{array}
+\]
+The last entry uses the hypothesis on divisibility by $X$. Multiplication
+by any common monomial preserves each ordering. Thus the deleted
+positions are distinct and triangular elimination leaves a basis.
+Explicitly, for each retained entry $f$ express its polynomial row
+modulo $L_{N-D}G$ in the chosen $u$-basis, first replacing $E_i$ by
+$Y_i-X^{e_i}$ if necessary. If its coordinates are $(c_{f,i})_i$,
+the form is $\sum_i c_{f,i} Z_i$. These coefficients are rational,
+independent of $m$, and the matrix is invertible at every place.
+
+\smallskip
+\noindent\emph{Summing the weights.}
+The logarithmic bounds at the finite places are $h\log |x|_p$ since
+the $z_j,y_i$ are integral. At infinity they are $(h+c+o(1))H$
+since $|\epsilon_i|\le1$. For the complete lists the $h$-terms sum
+to zero by the product formula. In the deleted positions the contribution
+of the common multiplier also cancels. The extra weight of the pivot
+per deletion, apart from the $c$-term, is
+\[
+ \dd(G)H+d(G)\sum_{p\mid b}\log|x|_p
+ =\dd(G)H+d(G)m\log b .
+\]
+Only $b_N$ copies of the $c$-term remain. Consequently the sum in
+\eqref{product}, divided by $H$, is at most
+\[
+ b_N c-B_{N-D}\left(\dd(G)+d(G)\frac{\log b}{\log A}\right)+o(1).
+\]
+A negative constant term would contradict \eqref{product}.
 Divide by $B_{N-D}$ and let $N$ tend to infinity.
 \end{proof}
 
@@ -809,8 +885,14 @@ Then $0<P(U_n)=T_{n-1}^{-4}\asymp X_n^{-4/3}$, so the assertion
 with $C=1$ and $L=0$ fails at all sufficiently large $n$.
 \end{remark}
 
-\section{From prefixes to algebraic independence}\label{limit}
-\begin{proof}[Proof of Theorem~\ref{family}]
+\section{Algebraic independence}\label{limit}
+It suffices to exclude nonzero rational polynomial relations. A relation
+over $\overline{\Q}$ would give one over $\Q$ by multiplying the conjugate
+polynomials over a finite normal extension containing their coefficients.
+Necessity was observed after Theorem~\ref{family}.
+
+\subsection{Nonintegral rational bases and sparse real series}
+\begin{proof}[Proof of sufficiency in these two cases]
 Assume \eqref{detect}. If a rational polynomial $P$ vanishes at $U$,
 we first show that $P(U_j)=0$ for every sufficiently large $j$.
 For a nonintegral rational base we have $|P(U_j)|\ll_P X_j^{-1}$ by
@@ -844,10 +926,64 @@ Hence $P(U+tv)=0$ for all rational $t$.
 Translation by a rational multiple of $v$ therefore preserves the
 ideal of rational polynomials vanishing at $U$. The recurrent vectors
 span $\Q^r$, so iteration gives $P(U+w)=0$ for every $w\in\Q^r$.
-Density forces $P=0$. Algebraic independence persists over
-$\overline{\Q}$, for a nonzero algebraic-coefficient relation would
-give a nonzero rational one by multiplying all conjugates over the
-normal closure of the field generated by its coefficients.
+Density forces $P=0$.
+\end{proof}
+
+\subsection{Integer bases and arbitrary integer ratios}
+\begin{proof}[Completion of the proof of Theorem~\ref{family}]
+Let $B,d\ge2$ be integers. For $P\in\Q[Z_1,\ldots,Z_r]$ of degree $D$
+write
+\[
+ R_N(P)=P\left(\sum_{n<N}a_n X^{d^{n+1}}\right).
+\]
+We will isolate a nonzero coefficient, with gaps on both sides long
+enough to preclude cancellation at $X=1/B$.
+
+Write $s(m)$ for the sum of the base-$d$ digits of $m$. Every exponent
+$m$ occurring in $R_N(P)$ has $s(m)\le D$, since it is a sum of at
+most $D$ powers of $d$. Equality excludes carries, so then $m<d^{N+1}$.
+
+For fixed $P$ the coefficients of all $R_N(P)$ lie in a finite
+set. Induct on monomials. Multiplication by one coordinate
+requires summing over $j$ with $d^j\le m$ and $s(m-d^j)\le k$, where
+$k$ is the degree before multiplication. There are at most
+$(k+2)(k+1)$ choices. Indeed $s(m)\le k+1$ and
+\[
+ j\longmapsto \bigl(s(m\bmod d^j),s(m-d^j)\bigr)
+\]
+is injective on these choices. If $i<j$ have the same first component,
+the residues coincide. Writing $m=q d^j+(m\bmod d^j)$ gives
+$s(m-d^i)-s(m-d^j)=s(d^{j-i}-1)>0$. This proves the assertion since the
+rows $a_n$ also lie in a finite set.
+
+Assume \eqref{detect} and $P\ne0$. For every $\ell\ge1$ there is an
+$m$ with $s(m)=D$, $d^{\ell+1}\mid m$ and $[X^m]R_N(P)\ne0$ for
+all large $N$. For constants take $m=0$. For $D>0$, some recurrent
+row $v$ gives $\deg D_v P=D-1$, where $D_v$ is the directional
+derivative. Otherwise every partial derivative of the top homogeneous
+part would vanish, since the recurrent rows span $\Q^r$.
+Apply induction to $D_vP$ to obtain an exponent $t$. Choose a
+sufficiently late $a_N=v$ with $N\ge\ell$ and $H=d^{N+1}>t$. Then
+\[
+ R_{N+1}(P)\equiv R_N(P)+X^H R_N(D_vP)\pmod{X^{2H}}.
+\]
+At $m=H+t$ the first term has zero coefficient, since $s(m)=D$ and
+$m\ge H$. The second gives a nonzero coefficient which remains
+unchanged, as $m<2H\le dH$.
+
+Put $G=d^\ell$. If $0<|j-m|<G$ and $j\ge0$, then $s(j)>D$.
+This is immediate on the right. On the left write $m=d^{\ell+1}(q+1)$.
+Then $j=d^{\ell+1}q+(d-1)d^\ell+(G-(m-j))$ has digit sum at least
+$s(q)+2>s(q+1)$.
+
+Choose a common denominator $Q$ so that the coefficients of $Q R_N(P)$
+are integers bounded in absolute value by $M$, uniformly in $N$.
+Choose $\ell$ with $M<B^G$ and $MB^{-G}/(1-B^{-1})<1/2$, then
+choose $m$ as above. In $QB^m R_N(P)(1/B)$ the terms of degree
+at most $m$ give an integer congruent modulo $B^G$ to the nonzero
+coefficient at $m$. That integer has absolute value at least one.
+The remaining tail has absolute value below $1/2$. Since $m$ is
+fixed as $N\to\infty$, the polynomial values cannot tend to zero.
 \end{proof}
 
 \section{The finite exponent spectrum}\label{digitspectrum}
@@ -913,8 +1049,12 @@ at $2^u$ for any infinite set of integers $u\ge0$.
 
 The orbit condition is related to the description of bifurcation
 parameters for interval maps with a hole at zero
-\cite[Proposition~2.3]{KKLL}. Here the shift acts on the closed Cantor
-set with the endpoint convention of Section~1. The reversed words above
+\cite[Proposition~2.3]{KKLL}. For expanding circle maps,
+Carminati and Tiozzo \cite[Proposition~4 of the preprint]{CT}
+index the complementary intervals of the bifurcation set by Lyndon
+rationals. The midpoint test of Section~\ref{gaptest} works directly
+with the closed ternary Cantor set and the endpoint convention of
+Section~1. The reversed words above
 realize the orbit condition by supports of reciprocal floor series.
 
 \subsection*{Dimension and measure}
@@ -955,6 +1095,108 @@ leave a middle-third gap. The H\"older bound follows from
 $3^{\gamma(1+1/b)}=2$. Hence $1\le\dim_H E/\gamma$. Letting
 $b\to\infty$ gives $\dim_H E=s$.
 
+\section{Gaps and individual bands}\label{gaptest}
+
+\subsection{A finite test for a gap}
+Use $E$ from Section~\ref{digitspectrum}. Extend the digit shift by
+$D(x)=3x$ for $x\le1/3$ and $D(x)=3x-2$ otherwise. For $0<x\le1$,
+membership in $E$ is equivalent to $D^j(x)\ge x$ for all $j$.
+Indeed, a visit to the open middle third makes the next iterate negative.
+Avoiding that third forever is the closed Cantor condition.
+
+For each pair of positive integers $n,m$ with $2m<3^n$ put
+\[
+ a=\frac{2m-1}{3^n},\qquad b=\frac{2m}{3^n-1},\qquad z=\frac{a+b}{2}.
+\]
+Output $(2/b,2/a)$ exactly when
+\begin{equation}\label{drop}
+ D^j(z)\ge z\quad(0\le j<n),\qquad
+ D^n(z)<z,\qquad 3^nz-D^n(z)=2m .
+\end{equation}
+For example $n=3,m=4$ gives the gap in Theorem~\ref{bandspec}.
+
+\begin{proof}[Proof of the gap assertion]
+For $x\in(0,1]\setminus E$ put $u_j=D^j(x)$ and let $n$ be the first
+index with $u_n<x$. The integer $3^nx-u_n$ is positive and even,
+say $2m$. Since $u_n>-1$, we have $2m<3^n$. The corresponding
+endpoints satisfy $a<x<b\le1$.
+
+Continue the first $n$ affine branches along the orbit of $x$, writing
+$f_j(y)=u_j+3^j(y-x)$. Thus $f_n(a)=-1$ and $f_n(b)=b$.
+We check that no earlier branch changes for $a<y\le b$.
+For $1\le j<n$,
+\[
+ 3^{n-j}(u_j-x)=u_n-u_{n-j}+2h,\qquad h\in\Z .
+\]
+The left side is nonnegative and $u_n<u_{n-j}$, hence $h\ge1$.
+As $u_{n-j}\le1$, the left side is at least $u_n+1$, giving
+$f_j(a)\ge x$. Also $3^n(b-x)=b-u_n\le1-u_n$. Iterating
+$1-u_{i+1}\le3(1-u_i)$ gives $1-u_n\le3^{n-j}(1-u_j)$, hence
+$f_j(b)\le1$. By linearity $y\le f_j(y)\le1$ for $a\le y\le b$,
+using the slope $3^j$ on $[x,b]$.
+
+At every step the two candidate images differ by two. The chosen
+image is the unique one in $(-1,1]$. Thus the iterates agree with
+$f_j$ up to step $n$ throughout $(a,b]$. At $a$ the last image
+is $1$ instead of $-1$. Consequently $a,b\in E$, since $1$ is fixed
+and $b$ returns to itself. The interior points all drop for the first
+time at $n$, with $3^ny-D^n(y)=2m$. This includes the midpoint.
+Conversely, starting at any midpoint passing \eqref{drop} gives just
+this interval. Applying $t\mapsto2/t$ proves the assertion.
+\end{proof}
+
+\subsection{Dimension within a band}
+\begin{proof}[Proof of the remaining assertions of Theorem~\ref{bandspec}]
+Fix $k\ge1$. The equation for $\lambda_k$ has a unique solution
+by strict decrease from $k+1$ to zero on $[1,\infty)$.
+Write $\lambda=\lambda_k$, $s=s_k$ and $\rho=1/\lambda$.
+In the $t$ coordinate the band is
+\[
+ E_k=E\cap[\beta,3^{-k}],\qquad \beta=\frac2{3^{k+1}-1}.
+\]
+Reciprocation is bi-Lipschitz here. Every shift of $t\in E_k$ is
+at least $\beta>3^{-(k+1)}$, so at most $k$ zeros can occur in
+succession. Code the word $0^i2$ by the symbol $i$, $0\le i\le k$.
+Prepending this symbol applies $\psi_i(t)=(2+t)/3^{i+1}$.
+The compact set $F$ of all such sequences has minimum $\beta$,
+the fixed point of $\psi_k$. The covers by cylinders of symbol
+length $n$ have maximal diameter at most $3^{-n}$ and total
+$s$-cost at most $(\sum_{i=0}^k3^{-(i+1)s})^n=1$.
+
+To see why the critical measure vanishes, take $\epsilon>\beta$ and
+let $K$ be the compact subset of $F$ whose every symbol shift is at
+least $\epsilon$, including the original number. For
+$\Phi(B)=\bigcup_{i=0}^k\psi_i(B)$ we have $K\subseteq\Phi(K)$ and
+$\mathcal H^s(\Phi(K))\le\mathcal H^s(K)$. For large $n$ the copy
+$\psi_k^n(K)$ is disjoint from $K$, since it approaches $\beta$.
+Both lie in $\Phi^n(K)$, so
+\[
+ (1+3^{-n(k+1)s})\mathcal H^s(K)\le\mathcal H^s(K)<\infty .
+\]
+Taking $\epsilon=\beta+1/j$ for all positive $j$ covers
+$E_k\setminus\{\beta\}$ by countably many such null sets.
+
+For the lower bound we must enforce minimality among shifts.
+Fix an integer $b\ge1$. Begin with $b+1$ copies of the symbol $k$,
+then a $0$. Append an arbitrary symbol sequence, inserting a $0$
+after every group of $b$ free symbols. Larger symbols correspond
+to smaller ternary numbers. Only the initial run has $b+1$ copies
+of $k$, so every proper symbol shift is larger. A shift inside a
+symbol starts with fewer than $k$ zero digits and is also larger.
+Thus the encoded point is in $E_k$.
+
+Decode the free symbols by repeatedly subdividing $[0,1]$ into
+intervals of relative lengths $\rho^{i+1}$, $0\le i\le k$. This
+defines a surjection onto $[0,1]$. If two free sequences first
+differ after $j$ common symbols using $L$ ternary digits, their
+decoded points are at distance at most $\rho^L$. Their encoded
+points are at distance at least
+$c_{k,b}3^{-L-\fl{j/b}}$, since the next different digit occurs
+within $k+1$ places after the common part. Since $j\le L$, the
+decoder is H\"older of order $sb/(b+1)$. Letting $b\to\infty$
+gives the lower bound. For $k=1$ the equation is $\lambda^2=\lambda+1$.
+\end{proof}
+
 \section{Formal verification}
 The Lean library \cite{Lean} proves irrationality for every real $A>1$
 in \code{ReciprocalFloorSeries.}\allowbreak\code{irrational\_series}.
@@ -965,7 +1207,7 @@ namespace \code{FloorAdelic}.
 \hline
 Result & Declaration \\ \hline
 Theorem~\ref{main} & \code{exponent\_eq}\\
-Theorem~\ref{family}, nonintegral rational case & \code{algebraic\_independence\_iff}\\
+Theorem~\ref{family}, all rational bases & \code{rational\_independence\_iff}\\
 Theorem~\ref{family}, sparse real-base case & \code{sparse\_independence\_iff}\\
 Lower endpoint for sparse omissions & \code{thin\_exponent}\\
 Theorem~\ref{spectrum}, characterization & \code{spectrum\_iff}, \code{template\_exponent}\\
@@ -973,38 +1215,45 @@ Dimension and measure & \code{finiteSpectrum\_dim}, \code{finiteSpectrum\_null}\
 Bands and endpoints & \code{exponent\_band}, \code{residue\_exponent}, \code{deletion\_exponent}\\
 Proposition~\ref{separation}, all large $m$ & \code{power\_separation\_rat}\\
 Theorem~\ref{prefix} & \code{prefix\_estimate\_rat}\\
-Restoring omitted terms & \code{Follows.growth\_eq}\\ \hline
+Restoring omitted terms & \code{Follows.growth\_eq}\\
+Theorem~\ref{bandspec}, gaps & \code{spectrumGap\_iff}, \code{finiteSpectrum\_gaps}\\
+Individual bands & \code{spectrumBand\_dim}, \code{spectrumBand\_null}\\ \hline
 \end{tabular}
 \end{center}
-For integer bases, \code{integer\_base\_exact} gives an elementary proof
-of the specialization of Zhang's formula in Section~1. In particular,
-\code{integer\_base\_ones\_tsum} proves the opening example.
+The file \code{adelic/SeriesReview/Challenge.lean} gives mathlib statements
+of the exponent formula, the rational and integer independence criteria
+and the shift characterization. For integers $B,d\ge2$ see
+\code{ReciprocalFloorSeries.Family.integer\_independence\_iff}.
+The elementary proof of Zhang's formula in our setting is
+\code{integer\_base\_exact}, with the opening example in
+\code{integer\_base\_ones\_tsum}.
 
-In place of the countable diagonal choice, the formal proof treats
-recurring relations on infinite sets, restricts to further infinite sets
-to select generators, and uses ultrafilters for the comparison of local
-bounds. It invokes the affine Subspace Theorem from \cite{ST} and the
-weighted polynomial spaces of \cite{Rigidity}. In particular, the proof
-for a pair of integers uses \code{Mixed.log\_growth} from that library
-for \eqref{growth}. For the exponent
-it constructs the two rows of Lemma~\ref{frame} over an integral
-polynomial ring. For the prefix test it takes the minimum in
-Proposition~\ref{cut} simultaneously over cuts and infinite restrictions.
-The code allows one extra unit in the final exponent estimate to absorb
-fixed constants.
+The formal proof selects generators on successive infinite subsets
+and compares local bounds using ultrafilters. It uses the affine
+Subspace Theorem from \cite{ST} and the weighted polynomial spaces
+from \cite{Rigidity}, including \code{Mixed.log\_growth} for
+\eqref{growth}. It constructs the rows of Lemma~\ref{frame} over an
+integral polynomial ring. In Proposition~\ref{cut} it minimizes over
+both cuts and infinite restrictions, allowing one extra unit in the
+final exponent estimate to absorb fixed constants.
 
 \subsection*{Disclosure}
-OpenAI Codex assisted with the mathematical arguments, developed the
-Lean formalization for this article and drafted the English text.
-Comments from GPT~6.3 Astra suggested the exponent bands,
-the dimension formula and the vanishing of the critical measure. Gemini Carbon suggested deleting blocks
-of consecutive terms.
+OpenAI Codex assisted with proofs, formalized them in Lean and drafted the text.
+GPT~6.3 Astra suggested the integer-base criterion, the spectrum and its
+critical measure, the gap around seven and the band dimensions.
+Gemini Carbon suggested deleting blocks of consecutive terms.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{Bugeaud}
 Y.~Bugeaud, \href{https://irma.math.unistra.fr/~bugeaud/travaux/IrratK1.pdf}
 {Diophantine approximation and Cantor sets},
 \emph{Math. Ann.} \textbf{341} (2008), 677--684.
+
+\bibitem{CT}
+C.~Carminati and G.~Tiozzo,
+\href{https://doi.org/10.1017/etds.2015.135}{The local H\"older exponent for the dimension of invariant subsets of the circle},
+\emph{Ergodic Theory Dynam. Systems} \textbf{37} (2017), 1825--1840.
+Preprint \href{https://arxiv.org/abs/1410.5761}{arXiv:1410.5761}.
 
 \bibitem{Evertse}
 J.-H.~Evertse, \href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}
@@ -1022,9 +1271,19 @@ C.~Kalle, D.~Kong, N.~Langeveld and W.~Li,
 \href{https://arxiv.org/abs/1803.07338}{The $\beta$-transformation with a hole at $0$},
 arXiv:1803.07338.
 
+\bibitem{Kaneko}
+H.~Kaneko, \href{https://doi.org/10.4064/aa154-4-1}
+{Algebraic independence of real numbers with low density of nonzero digits},
+\emph{Acta Arith.} \textbf{154} (2012), 325--351.
+
+\bibitem{Knight}
+M.~J.~Knight, \href{https://doi.org/10.1080/00029890.1991.12000817}
+{An \textquotedblleft oceans of zeros\textquotedblright{} proof that a certain non-Liouville number is transcendental},
+\emph{Amer. Math. Monthly} \textbf{98} (1991), 947--949.
+
 \bibitem{Companion}
-Y.~Odagiri, \href{https://github.com/ixixi/rational-power-floor-rigidity/blob/dd29a68c05ac3970e0db099f0a6599ec919c7f8f/paper/main.pdf}{Multiscale rigidity and congruence transfer for
-integer parts of rational powers}, preprint (2026).
+Y.~Odagiri, \href{https://github.com/ixixi/rational-power-floor-rigidity/blob/5094f5cf82f4e9bf5b71f3067a2413ec69470205/paper/main.pdf}{Multiscale rigidity and congruence transfer for
+integer parts of rational powers}, preprint (2026), revision \code{5094f5c}.
 
 \bibitem{ST}
 R.~Stephan and contributors,
@@ -1033,16 +1292,17 @@ R.~Stephan and contributors,
 
 \bibitem{Rigidity}
 Y.~Odagiri,
-\href{https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a}
+\href{https://github.com/ixixi/rational-power-floor-rigidity/tree/5094f5cf82f4e9bf5b71f3067a2413ec69470205}
 {Rational power floor rigidity}, Lean 4 library accompanying
-\cite{Companion}, revision \code{dc455ed}.
+\cite{Companion}, revision \code{5094f5c}.
 
 \bibitem{Lean}
-Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/e5e77ff9559da02bb8f557f92ad63b25a0129ec6}
-{Reciprocal floor series}, Lean 4 library, combined build in \code{adelic/}.
+Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284}
+{Reciprocal floor series}, Lean 4 library, \code{adelic/} at revision \code{e92639a}.
 
 \bibitem{Zhang}
 R.~Zhang, \href{https://ryzfsu.github.io/html/small-height-lacunary-irrationality-exponent/}
 {The irrationality exponent of small-height lacunary series}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24056144}{doi:10.5281/zenodo.24056144}.
 \end{thebibliography}
 \end{document}
