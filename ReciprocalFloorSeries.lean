@@ -3,6 +3,7 @@ module
 public import ReciprocalFloorSeries.Lower
 public import ReciprocalFloorSeries.Subsequence
 public import ReciprocalFloorSeries.IntegerBase
+public import ReciprocalFloorSeries.IntegerExact
 public import ReciprocalFloorSeries.Upper
 public import ReciprocalFloorSeries.Family
 public import ReciprocalFloorSeries.Sparse

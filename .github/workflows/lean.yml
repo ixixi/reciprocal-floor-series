@@ -20,5 +20,6 @@ jobs:
       - name: Check examples, signatures and axiom dependencies
         run: |
           lake env lean checks/Cases.lean
+          lake env lean checks/IntegerExact.lean
           lake env lean checks/Verify.lean | tee "$RUNNER_TEMP/audit.txt"
           test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/audit.txt")" -eq "$(grep -c '^#print axioms ' checks/Verify.lean)"

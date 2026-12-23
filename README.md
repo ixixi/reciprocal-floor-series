@@ -15,7 +15,7 @@ The theorem [FloorAdelic.exponent_eq](adelic/FloorAdelic/Separation.lean) assume
 
 The lower bound and irrationality hold for every real $A>1$. In particular, an infinite limsup gives a Liouville number. The proof uses the product of the denominators as a common denominator after clearing the coefficients. Reduction of the fraction can only help. Eventually the first omitted nonzero term dominates the remaining tail, even with signed coefficients.
 
-For **integer** $A>1$, the last denominator clears the entire partial sum. We prove $\mu(x)\ge3$ in this case. With every coefficient equal to one the displayed limsup is two, so equality fails.
+For **integer** $A>1$, the last denominator clears the entire partial sum. We give an elementary proof that the exponent is $\limsup_k 3^{j_{k+1}-j_k}$, including the value $+\infty$. With every coefficient equal to one this gives three, while the nonintegral formula gives two.
 
 ## Which finite exponents occur?
 
@@ -79,6 +79,7 @@ The series definitions are in `ReciprocalFloorSeries`. The main proofs are in `F
 | [Lower](ReciprocalFloorSeries/Lower.lean) | `growth_le_exponent`, `irrational_series`, `exponent_top`, `two_le_growth` |
 | [Subsequence](ReciprocalFloorSeries/Subsequence.lean) | `growth_eq_subsequence`, `subsequence_lower` |
 | [IntegerBase](ReciprocalFloorSeries/IntegerBase.lean) | `integer_base_lower`, `growth_ones`, `integer_base_strict` |
+| [IntegerExact](ReciprocalFloorSeries/IntegerExact.lean) | `integer_base_exact`, `integer_base_ones_tsum`, `integer_base_gap`, `integer_base_unbounded_gaps` |
 | [Window](ReciprocalFloorSeries/Window.lean) | `Window.next_digit`, `Window.eventual_mass` |
 | [Upper](ReciprocalFloorSeries/Upper.lean) | `Window.Separation`, `exponent_eq_of_separation` |
 | [Family](ReciprocalFloorSeries/Family.lean) | `Family.PrefixEstimate`, `Family.independent_of_translates` |
@@ -108,6 +109,8 @@ lake env lean checks/Verify.lean
 ```
 
 The [audit](checks/Verify.lean) checks 36 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. A local con-ron replay accepted 28,930 declarations including dependencies.
+
+[Integer-base checks](checks/IntegerExact.lean) cover ten more declarations and four examples. Run `lake env lean -DwarningAsError=true checks/IntegerExact.lean`. The same three axioms suffice and con-ron accepted 18,263 declarations including dependencies.
 
 ### Combined build for all results
 
