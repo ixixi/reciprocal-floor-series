@@ -80,7 +80,7 @@ theorem read_small (hd : Integral S d) (hw : Reads d h w P) (hm : LetterBound A 
     rw [← exp_log (pow_pos hx (cost D L+M*D)), ← exp_log (pow_pos hx (3^L:ℕ)),
       ← exp_sub,log_pow,log_pow]
     change _ = exp (_ * log (height (base A) n) - _ * log (height (base A) n))
-    rw [H_log,H]
+    rw [show height (base A) n = base A ^ stages n by rfl,H_log,H]
     push_cast
     ring_nf
   rw [ht]

@@ -87,3 +87,49 @@ open FloorAdelic
 
 #check algebraic_independence
 #print axioms algebraic_independence
+
+#print PowerSeparation
+#print Approx.powerBlock
+#check power_separation_rat
+#print axioms power_separation_rat
+#check rational_combination
+#print axioms rational_combination
+#check detects_of_independent
+#print axioms detects_of_independent
+#check algebraic_independence_iff
+#print axioms algebraic_independence_iff
+
+#print Covered
+#print ThinZeros
+#print deletions
+#print residueRows
+#check growth_finite_iff
+#print axioms growth_finite_iff
+#check exponent_band
+#print axioms exponent_band
+#check growth_residue
+#print axioms growth_residue
+#check growth_sparse_blocks
+#print axioms growth_sparse_blocks
+#check deletion_exponent
+#print axioms deletion_exponent
+#check residue_independent
+#print axioms residue_independent
+#check residue_exponent
+#print axioms residue_exponent
+#check residue_sum_exponent
+#print axioms residue_sum_exponent
+
+#print shift3
+#print omitAt
+#print template
+#check shift3_eq_cantorStep
+#print axioms shift3_eq_cantorStep
+#check orbit_necessary
+#print axioms orbit_necessary
+#check Follows.growth_eq
+#print axioms Follows.growth_eq
+#check template_exponent
+#print axioms template_exponent
+#check spectrum_iff
+#print axioms spectrum_iff

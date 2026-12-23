@@ -4,6 +4,11 @@ public import DiophantineApproximation.SubspaceAffine
 public import FloorAdelic.Ternary
 public import FloorAdelic.Separation
 public import FloorAdelic.Prefix
+public import FloorAdelic.Criterion
+public import FloorAdelic.Spectrum
+public import FloorAdelic.Classes
+public import FloorAdelic.Deletions
+public import FloorAdelic.Realization
 
 /-! The S-integral subspace estimate used when comparing two bases of a
 space of rational sequences. This target uses the dependency's toolchain. -/

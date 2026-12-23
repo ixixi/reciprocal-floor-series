@@ -17,25 +17,25 @@ attribute [local instance] cubicWeights
 variable {J h N i : ℕ} {A : Base}
 
 def stages (n : ℕ) : ℕ := 3^(n+1)
-def H (A : Base) (n : ℕ) := rate A * stages n
+def H (A : Base) (n : ℕ) := rate A * n
 
 theorem stages_top : Tendsto stages atTop atTop :=
   (tendsto_pow_atTop_atTop_of_one_lt (by decide : (1:ℕ) < 3)).comp (tendsto_add_atTop_nat 1)
 
 theorem H_top (A : Base) : Tendsto (H A) atTop atTop :=
-  (tendsto_natCast_atTop_atTop.comp stages_top).const_mul_atTop A.rate_pos
+  tendsto_natCast_atTop_atTop.const_mul_atTop A.rate_pos
 
 theorem H_nonneg (A : Base) (n : ℕ) : 0 ≤ H A n :=
   mul_nonneg A.rate_pos.le (Nat.cast_nonneg _)
 
-theorem H_log (A : Base) (n : ℕ) : log (Bounds.height (base A) n) = H A n := by
-  simp [Bounds.height,base,H,stages,rate,log_pow,mul_comm]
+theorem H_log (A : Base) (n : ℕ) : log (base A ^ n) = H A n := by
+  simp [base,H,rate,log_pow,mul_comm]
 
 def realAt (A : Base) (L n : ℕ) : (Coeff L)[X] →+* ℝ :=
-  (Rat.castHom ℝ).comp (spec L (A.X (stages n)))
+  (Rat.castHom ℝ).comp (spec L (A.X n))
 
 theorem realAt_eq (A : Base) (n : ℕ) (p : (Coeff (J+1))[X]) :
-    realAt A (J+1) n p = (atPower A (form J p) (stages n) : ℝ) := by
+    realAt A (J+1) n p = (atPower A (form J p) n : ℝ) := by
   rw [atPower,form_spec]
   rfl
 
@@ -46,11 +46,11 @@ theorem upper (A : Base) {p : (Coeff (J+1))[X]} (hp : Low p i N) :
     exact Eventually.of_forall fun n ↦ by rw [map_zero,abs_zero]; exact (exp_pos _).le
   have hn := (map_ne_zero_iff _ (form_inj J)).mpr h0
   have he : 0 < rate A/8 := div_pos A.rate_pos (by norm_num)
-  filter_upwards [stages_top.eventually (atPower_ne A hn),
-    stages_top.eventually (atPower_bounds A hn he)] with n hx hb
+  filter_upwards [(atPower_ne A hn),
+    (atPower_bounds A hn he)] with n hx hb
   rw [realAt_eq]
   apply (log_le_iff_le_exp (abs_pos.mpr (by exact_mod_cast hx :
-    (atPower A (form J p) (stages n) : ℝ) ≠ 0))).mp
+    (atPower A (form J p) n : ℝ) ≠ 0))).mp
   apply hb.2.trans
   rw [form_degree]
   have hd : (p.natDegree : ℝ)+i ≤ N := by exact_mod_cast hp h0
@@ -63,17 +63,17 @@ theorem lower_den (A : Base) (J : ℕ) :
     ∀ᶠ n in atTop, exp (((size (J+1):ℝ)-1/8) * H A n) ≤ |realAt A (J+1) n (den (J+1))| := by
   have hn := (map_ne_zero_iff _ (form_inj J)).mpr (den_info (J+1)).1
   have he : 0 < rate A/8 := div_pos A.rate_pos (by norm_num)
-  filter_upwards [stages_top.eventually (atPower_ne A hn),
-    stages_top.eventually (atPower_bounds A hn he)] with n hx hb
+  filter_upwards [(atPower_ne A hn),
+    (atPower_bounds A hn he)] with n hx hb
   rw [realAt_eq]
   apply (le_log_iff_exp_le (abs_pos.mpr (by exact_mod_cast hx :
-    (atPower A (form J (den (J+1))) (stages n) : ℝ) ≠ 0))).mp
+    (atPower A (form J (den (J+1))) n : ℝ) ≠ 0))).mp
   refine le_trans (le_of_eq ?_) hb.1
   rw [form_degree,(den_info _).2,H]
   ring
 
 def integral (A : Base) (L : ℕ) (a : ℕ → ℤ) (n : ℕ) :=
-  block (base A) n L (fun j ↦ (a j : ℚ))
+  powerBlock (base A ^ n) L (fun j ↦ (a j : ℚ))
 
 theorem eval_num (A : Base) (L : ℕ) (a : ℕ → ℤ) (n : ℕ) :
     realAt A L n (num L a) = realAt A L n (den L) * integral A L a n :=
@@ -145,8 +145,8 @@ theorem row_bound (A : Base) {a : ℕ → ℤ} {v w : (Coeff (J+1))[X]}
     ∀ᶠ n in atTop, ∀ p q : ℤ, 2 ≤ exp (H A n/8) →
       |(q:ℝ)| ≤ exp (((h:ℝ)-7/8)*H A n) →
       |q*integral A (J+1) a n - p| ≤ exp ((-(h:ℝ)-7/8)*H A n) →
-      |((weighted (rowAt v w) ![p,q] (original J (A.X (stages n))) : ℚ) : ℝ)| ≤
-        exp ((-rate A/2) * stages n) := by
+      |((weighted (rowAt v w) ![p,q] (original J (A.X n)) : ℚ) : ℝ)| ≤
+        exp ((-rate A/2) * n) := by
   filter_upwards [upper A hv, loss A he] with n hb hl p q h2 hq hp
   rw [Nat.cast_zero,sub_zero] at hb
   have hs := small_form (H_nonneg A n) h2 hq hp hb hl
@@ -176,7 +176,7 @@ theorem integral_exclusion (A : Base) {a : ℕ → ℤ}
   have hr : 0 < rate A := A.rate_pos
   have hp := pair_exclusion A (cert_det f) (by linarith : 0 ≤ (h:ℝ)-1/2)
     (by linarith : -rate A/2 < 0) hd
-  filter_upwards [stages_top.eventually hp,integral_le A J a,
+  filter_upwards [hp,integral_le A J a,
     row_bound A f.first (f.err₀.weaken (j := h) (by omega)),
     row_bound A (f.second.weaken (by omega)) f.err₁,
     (H_top A).eventually (eventually_ge_atTop (8*log 2))] with n hn hy h₁ h₂ hz p q hne hq he

@@ -17,6 +17,18 @@ The lower bound and irrationality hold for every real $A>1$. In particular, an i
 
 For **integer** $A>1$, the last denominator clears the entire partial sum. We prove $\mu(x)\ge3$ in this case. With every coefficient equal to one the displayed limsup is two, so equality fails.
 
+## Which finite exponents occur?
+
+Let $C$ be the middle-thirds Cantor set and $T$ the shift on its ternary digits $0,2$, with $T(1)=1$. For $t>0$, [spectrum_iff](adelic/FloorAdelic/Realization.lean) gives
+
+$$
+2/t\text{ occurs}\quad\Longleftrightarrow\quad t\in C\quad\text{and}\quad t\le T^k(t)\quad(k\ge 0).
+$$
+
+Coefficients in $\{0,1\}$ suffice. The construction alternates runs of ones with reversed prefixes of the digit sequence of $t$. Filling any selection of the zeros preserves the exponent if infinitely many blocks remain intact.
+
+If $k$ is the largest number of consecutive omissions recurring arbitrarily late, the exponent lies between $2\cdot 3^k$ and $3^{k+1}-1$. The first bands are $\{2\},[6,8],[18,26]$. Both endpoints occur. For example, splitting the all-ones series into even and odd indices gives two algebraically independent numbers of exponent eight whose sum has exponent two.
+
 ## Algebraic independence
 
 Let $A>1$ be a nonintegral rational and let $c_n$ be a sequence in a finite subset of $\mathbb Q^r$. Suppose every nonzero rational linear form is nonzero on infinitely many $c_n$. Then
@@ -25,7 +37,7 @@ $$
 \left(\sum_{n\ge 0}\frac{c_{n,i}}{\lfloor A^{3^{n+1}}\rfloor}\right)_{i=1}^r
 $$
 
-is algebraically independent over $\overline{\mathbb Q}$. [FloorAdelic.algebraic_independence](adelic/FloorAdelic/Prefix.lean) allows consecutive nonzero rows and zero rows in any positions. In particular, the series with every coefficient equal to one is transcendental and has irrationality exponent two.
+is algebraically independent over $\overline{\mathbb Q}$. The [converse](adelic/FloorAdelic/Criterion.lean) follows from an eventual linear relation. The criterion allows consecutive nonzero rows and zero rows in any positions. In particular, the series with every coefficient equal to one is transcendental and has irrationality exponent two.
 
 ### The uniform prefix test
 
@@ -43,7 +55,7 @@ For arbitrary **real** bases $A>1$, the separate theorem `Family.independent_spa
 
 ## Proof of the upper bound
 
-For each fixed width and finite alphabet, [separation_rat](adelic/FloorAdelic/Separation.lean) gives one threshold for all blocks and all positive signed sums $B$ of powers of three at the nonzero positions. With $X=A^{3^{n+1}}$ and $R=\sum_{j<L} c_j/\lfloor X^{3^j}\rfloor$, it proves
+For each fixed width and finite alphabet, [power_separation_rat](adelic/FloorAdelic/Separation.lean) gives one threshold for all blocks and all positive signed sums $B$ of powers of three at the nonzero positions. For every sufficiently large integer $m$, with $X=A^m$ and $R=\sum_{j<L} c_j/\lfloor X^{3^j}\rfloor$, it proves
 
 $$
 1\le q\le X^{B-1}\quad\Longrightarrow\quad |qR-p|\ge X^{-B-1}.
@@ -58,7 +70,7 @@ The moving coordinates themselves are also algebraically independent as sequence
 
 ## Lean statements
 
-The series definitions are in `ReciprocalFloorSeries`. The two main proofs are in `FloorAdelic`. The index `n` represents $j=n+1$. The exponent is the supremum of the nonnegative real exponents permitted by mathlib's `LiouvilleWith`, with values in the extended nonnegative reals. Allowing a constant in the error bound preserves the supremum.
+The series definitions are in `ReciprocalFloorSeries`. The main proofs are in `FloorAdelic`. The index `n` represents $j=n+1$. The exponent is the supremum of the nonnegative real exponents permitted by mathlib's `LiouvilleWith`, with values in the extended nonnegative reals. Allowing a constant in the error bound preserves the supremum.
 
 | File | Main declarations |
 |---|---|
@@ -72,6 +84,10 @@ The series definitions are in `ReciprocalFloorSeries`. The two main proofs are i
 | [Sparse](ReciprocalFloorSeries/Sparse.lean) | `Family.stable_of_sparse`, `Family.independent_sparse` |
 | [Separation](adelic/FloorAdelic/Separation.lean) | `FloorAdelic.separation_rat`, `FloorAdelic.exponent_eq` |
 | [Prefix](adelic/FloorAdelic/Prefix.lean) | `FloorAdelic.prefix_estimate_rat`, `FloorAdelic.algebraic_independence` |
+| [Criterion](adelic/FloorAdelic/Criterion.lean) | `algebraic_independence_iff` |
+| [Spectrum](adelic/FloorAdelic/Spectrum.lean) | `growth_finite_iff`, `exponent_band`, `growth_sparse_blocks` |
+| [Classes](adelic/FloorAdelic/Classes.lean) and [Deletions](adelic/FloorAdelic/Deletions.lean) | `residue_independent`, `residue_exponent`, `residue_sum_exponent`, `deletion_exponent` |
+| [Orbit](adelic/FloorAdelic/Orbit.lean) and [Realization](adelic/FloorAdelic/Realization.lean) | `orbit_necessary`, `Follows.growth_eq`, `template_exponent`, `spectrum_iff` |
 
 ## Reproduction
 
@@ -91,7 +107,7 @@ lake env lean checks/Verify.lean
 
 The [audit](checks/Verify.lean) checks 36 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. A local con-ron replay accepted 28,930 declarations including dependencies.
 
-### Combined build for both theorems
+### Combined build for all results
 
 Run these commands from the repository root. This Lake package compiles the same series sources from the parent directory and the adelic modules together. It uses Lean 4.35.0-rc3, [mathlib 5e0c4e5](https://github.com/leanprover-community/mathlib4/tree/5e0c4e5239cb0a2d86d68a884bf52cfd963fce22) and Ralf Stephan's [Subspace-Theorems e345643](https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc). The degree and growth arguments use the weighted polynomial spaces, rational change of basis and nonvanishing results from [rational-power-floor-rigidity dc455ed](https://github.com/ixixi/rational-power-floor-rigidity/tree/dc455edfdf027db83e2fe60c5f2a61020a32ee6a). No compiled modules cross the toolchain boundary.
 
@@ -105,7 +121,7 @@ lake env lean Cases.lean
 lake env lean Verify.lean
 ```
 
-The 28 declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 84,945 declarations including dependencies.
+The 45 declarations in [this audit](adelic/Verify.lean) use the same three axioms. A local con-ron replay accepted 85,169 declarations including dependencies.
 
 With `leanexport` and `con-ron` on the executable path, replay the combined check in Bash from `adelic/`.
 

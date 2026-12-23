@@ -33,6 +33,19 @@ theorem power_floor (A : Base) (n : ℕ) :
     exact ⟨by exact_mod_cast Int.floor_le x, by exact_mod_cast Int.lt_floor_add_one x⟩
   rw [← power_real, he, ← Int.cast_natCast, Int.toNat_of_nonneg hx]
 
+theorem power_real_at (A : Base) (n : ℕ) :
+    (A.X n : ℝ) = base A ^ n := by simp [Base.X,base]
+
+theorem power_floor_at (A : Base) (n : ℕ) :
+    ((⌊A.X n⌋ : ℤ) : ℝ) = (⌊base A ^ n⌋₊ : ℝ) := by
+  let x := A.X n
+  have hx : (0 : ℤ) ≤ ⌊x⌋ := Int.floor_nonneg.mpr (A.X_pos _).le
+  have he : ⌊(x:ℝ)⌋₊ = ⌊x⌋.toNat := by
+    rw [Nat.floor_eq_iff (by exact_mod_cast (A.X_pos n).le : (0:ℝ) ≤ x)]
+    rw [← Int.cast_natCast, Int.toNat_of_nonneg hx]
+    exact ⟨by exact_mod_cast Int.floor_le x, by exact_mod_cast Int.lt_floor_add_one x⟩
+  rw [← power_real_at, he, ← Int.cast_natCast, Int.toNat_of_nonneg hx]
+
 namespace Approx
 
 variable {J L : ℕ}
@@ -106,28 +119,43 @@ theorem form_spec (x : ℚ) (p : (Coeff (J+1))[X]) :
     · simp [form,point,original]
   exact DFunLike.congr_fun h p
 
+/-- Evaluate an arbitrary block at x, including x = A^m for every m. -/
+def powerBlock (x : ℝ) (L : ℕ) (a : ℕ → ℚ) :=
+  ∑ j ∈ Finset.range L, (a j : ℝ) * (⌊x ^ (3^j : ℕ)⌋₊ : ℝ)⁻¹
+
+theorem powerBlock_height (x : ℝ) (n L : ℕ) (a : ℕ → ℚ) :
+    powerBlock (height x n) L a = block x n L a := by
+  unfold powerBlock block
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [← height_add]
+  rfl
+
 theorem num_spec (A : Base) (a : ℕ → ℤ) (L n : ℕ) :
-    (spec L (A.X (3^(n+1))) (num L a) : ℝ) =
-      (spec L (A.X (3^(n+1))) (den L) : ℝ) *
-      block (base A) n L (fun j ↦ (a j : ℚ)) := by
+    (spec L (A.X n) (num L a) : ℝ) =
+      (spec L (A.X n) (den L) : ℝ) *
+      powerBlock (base A ^ n) L (fun j ↦ (a j : ℚ)) := by
   induction L generalizing a n with
-  | zero => simp [num,block]
+  | zero => simp [num,powerBlock]
   | succ L ih =>
-    have hc : A.X (3^(n+1)) ^ 3 = A.X (3^(n+1+1)) := by
-      rw [Base.X,← pow_mul,← pow_succ]; rfl
+    have hc : A.X n ^ 3 = A.X (n*3) := by
+      rw [Base.X,← pow_mul]; rfl
     rw [num,den,top,bot,map_add,map_mul,map_mul,map_mul,spec_pole,
       spec_cube,spec_cube,hc,spec_C,map_intCast]
     push_cast
     rw [ih]
-    have hblock : block (base A) n (L+1) (fun j ↦ (a j : ℚ)) =
-        block (base A) (n+1) L (fun j ↦ (a (j+1) : ℚ)) +
-        a 0 * (⌊height (base A) n⌋₊ : ℝ)⁻¹ := by
-      rw [block,Finset.sum_range_succ',block]
-      simp only [Nat.add_zero, Rat.cast_intCast, weight, height, Nat.add_right_comm n 1]
-      simp [add_assoc,add_comm,add_left_comm]
-    rw [hblock,power_floor]
-    have hne : (⌊height (base A) n⌋₊ : ℝ) ≠ 0 := by
-      exact_mod_cast (Nat.floor_pos.mpr (height_one (base_gt A) n)).ne'
+    have hblock : powerBlock (base A ^ n) (L+1) (fun j ↦ (a j : ℚ)) =
+        powerBlock (base A ^ (n*3)) L (fun j ↦ (a (j+1) : ℚ)) +
+        a 0 * (⌊base A ^ n⌋₊ : ℝ)⁻¹ := by
+      rw [powerBlock,Finset.sum_range_succ',powerBlock, pow_mul]
+      simp only [Rat.cast_intCast, pow_zero, pow_one]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [pow_succ' (3 : ℕ) j, pow_mul]
+    rw [hblock,power_floor_at]
+    have hne : (⌊base A ^ n⌋₊ : ℝ) ≠ 0 := by
+      exact_mod_cast (Nat.floor_pos.mpr (one_le_pow₀ (base_gt A).le (n := n))).ne'
     field_simp
 
 end Approx

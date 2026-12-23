@@ -53,3 +53,30 @@ example {r : ℕ} (a : ℕ → Fin r → ℚ) (hf : (Set.range a).Finite) (hd : 
     AlgebraicIndependent (algebraicClosure ℚ ℂ)
       (fun i => (Family.sums (7/4) a i : ℂ)) := by
   simpa using algebraic_independence (x := 7/4) (by norm_num) (by norm_num) hf hd
+
+example : PowerSeparation ((3:ℝ)/2) := by
+  simpa using power_separation_rat (x := 3/2) (by norm_num) (by norm_num)
+
+example : exponent (series (3/2) (deletions Set.univ 2)) = 18 := by
+  convert deletion_exponent (x := 3/2) (by norm_num) (by norm_num) Set.infinite_univ 2 using 1 <;>
+    norm_num
+
+example (i : Fin 2) : exponent (Family.sums (3/2) (residueRows 2) i) = 8 := by
+  convert residue_exponent (x := 3/2) (by norm_num) (by norm_num) i using 1 <;> norm_num
+
+example : exponent (∑ i, Family.sums (3/2) (residueRows 2) i) = 2 := by
+  simpa using residue_sum_exponent (x := 3/2) (by norm_num) (by norm_num) (by decide : 0 < 2)
+
+example : exponent (series (3/2) (template (1/4))) = 8 := by
+  have hi (n : ℕ) : shift3^[n] (1/4) = 1/4 ∨ shift3^[n] (1/4) = 3/4 := by
+    induction n with
+    | zero => exact Or.inl rfl
+    | succ n ih =>
+      rw [Function.iterate_succ_apply']
+      rcases ih with h|h <;> rw [h] <;> norm_num [shift3,max_def,min_def]
+  have hm (n : ℕ) : 1/4 ≤ shift3^[n] (1/4) := by
+    rcases hi n with h|h
+    · rw [h]
+    · rw [h]; norm_num
+  convert template_exponent (x := 3/2) (by norm_num) (by norm_num)
+    (by norm_num : (0:ℝ) < 1/4) quarter_mem_cantorSet hm using 1 <;> norm_num
