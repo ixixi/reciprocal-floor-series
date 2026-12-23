@@ -919,8 +919,9 @@ Theorem~\ref{prefix} & \code{prefix\_estimate\_rat}\\
 Restoring omitted terms & \code{Follows.growth\_eq}\\ \hline
 \end{tabular}
 \end{center}
-For integer bases the library proves the lower bound $3$. The exact
-value in the opening example comes from \cite{Bugeaud}.
+For integer bases, \code{integer\_base\_exact} gives an elementary proof
+of the specialization of Zhang's formula in Section~1. In particular,
+\code{integer\_base\_ones\_tsum} proves the opening example.
 
 In place of the countable diagonal choice, the formal proof treats
 recurring relations on infinite sets, restricts to further infinite sets
@@ -980,7 +981,7 @@ Y.~Odagiri,
 \cite{Companion}, revision \code{dc455ed}.
 
 \bibitem{Lean}
-Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/7789a484f064a9415d6ebe426676c81d51dda488}
+Y.~Odagiri, \href{https://github.com/ixixi/reciprocal-floor-series/tree/52fd647657180ef05902fa70e1bc2192affe692e}
 {Reciprocal floor series}, Lean 4 library, combined build in \code{adelic/}.
 
 \bibitem{Zhang}
