@@ -1,0 +1,14 @@
+name = "reciprocal-floor-adelic"
+version = "0.1.0"
+defaultTargets = ["FloorAdelic"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "SubspaceTheorems"
+git = "https://github.com/rwst/Subspace-Theorems"
+rev = "e345643c2531c6902c38d316c3490f5b55b182cc"
+
+[[lean_lib]]
+name = "FloorAdelic"
