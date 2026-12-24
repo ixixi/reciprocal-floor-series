@@ -1,14 +1,29 @@
-name = "reciprocal-floor-series"
+name = "reciprocal-floor-adelic"
 version = "0.1.0"
-defaultTargets = ["ReciprocalFloorSeries"]
+defaultTargets = ["FloorAdelic"]
 
 [leanOptions]
 autoImplicit = false
 
 [[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+name = "SubspaceTheorems"
+git = "https://github.com/rwst/Subspace-Theorems"
+rev = "e345643c2531c6902c38d316c3490f5b55b182cc"
+
+[[require]]
+name = "rational-power-floor-rigidity"
+git = "https://github.com/ixixi/rational-power-floor-rigidity"
+rev = "a147eebc0af28253edcc41e120dff2aa98cf0581"
+
+[[lean_lib]]
+name = "FloorAdelic"
+srcDir = "adelic"
 
 [[lean_lib]]
 name = "ReciprocalFloorSeries"
+srcDir = "."
+
+[[lean_lib]]
+name = "SeriesReview"
+srcDir = "adelic"
+roots = ["SeriesReview.Challenge", "SeriesReview.Solution"]
