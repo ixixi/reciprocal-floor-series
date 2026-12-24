@@ -165,3 +165,7 @@ rm "$out"
 ```
 
 OpenAI Codex developed the Lean proofs.
+
+## Publication and license
+
+The [paper](https://doi.org/10.5281/zenodo.25584550) and its TeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original code in this repository is licensed under [Apache-2.0](LICENSE). Dependencies retain their own licenses.

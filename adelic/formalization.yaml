@@ -1,0 +1,109 @@
+version: v0.4
+project:
+  name: Irrationality exponents and algebraic independence of reciprocal floor series
+  description: The exponent of a reciprocal floor series over a nonintegral rational base is determined
+    by its nonzero positions. The comparison also gives criteria for algebraic independence over rational
+    and integer bases, a shift criterion for the finite spectrum and the optimal polynomial lookahead
+    in every positive dimension.
+  authors:
+  - Yuri Odagiri
+  responsible_maintainers:
+  - Yuri Odagiri
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J82
+  - 11J85
+  - 11J87
+  - 28A80
+sources:
+- title: Irrationality exponents and algebraic independence of reciprocal floor series
+  authors:
+  - YURI ODAGIRI
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25584550
+  relationship: formalizes
+  location: Theorem 1.1, Theorem 1.2, rational bases, Theorem 1.2, integers and arbitrary integer
+    ratio, Theorem 1.3, shift criterion, Theorem 6.1, necessary and sufficient lookahead
+  note: Preprint developed alongside the Lean proof. The paper describes the respective contributions
+    of the author and AI systems.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Lean 4.35.0-rc3 with mathlib and Lake.
+  notes: Yuri Odagiri directed the research. OpenAI Codex developed the Lean proofs and assisted with
+    the mathematics and the English manuscript. The author checked and understood part of the work.
+    See the paper for details of the research process and additional AI contributions.
+review:
+  status: agent-reviewed
+  notes: AI-assisted review of the manuscript and its correspondence with Lean. No independent human
+    review is asserted.
+alignment:
+  statements:
+  - source: Theorem 1.1
+    lean: SeriesCertificate.exponent
+    module: SeriesReview.Solution
+    status: proved
+  - source: Theorem 1.2, rational bases
+    lean: SeriesCertificate.rational
+    module: SeriesReview.Solution
+    status: proved
+  - source: Theorem 1.2, integers and arbitrary integer ratio
+    lean: SeriesCertificate.integral
+    module: SeriesReview.Solution
+    status: proved
+  - source: Theorem 1.3, shift criterion
+    lean: SeriesCertificate.spectrum
+    module: SeriesReview.Solution
+    status: proved
+  - source: Theorem 6.1, necessary and sufficient lookahead
+    lean: SeriesCertificate.delay
+    module: SeriesReview.Solution
+    status: proved
+status:
+  scope: The selected comparison covers the statements listed below. Deliberate placeholders are confined
+    to separate Challenge specifications.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: SeriesCertificate.exponent
+    file: SeriesReview/Solution.lean
+    comparator_config: adelic/comparator.json
+    sorry_count: 0
+    axioms: *id001
+  - declaration: SeriesCertificate.rational
+    file: SeriesReview/Solution.lean
+    comparator_config: adelic/comparator.json
+    sorry_count: 0
+    axioms: *id001
+  - declaration: SeriesCertificate.integral
+    file: SeriesReview/Solution.lean
+    comparator_config: adelic/comparator.json
+    sorry_count: 0
+    axioms: *id001
+  - declaration: SeriesCertificate.spectrum
+    file: SeriesReview/Solution.lean
+    comparator_config: adelic/comparator.json
+    sorry_count: 0
+    axioms: *id001
+  - declaration: SeriesCertificate.delay
+    file: SeriesReview/Solution.lean
+    comparator_config: adelic/comparator.json
+    sorry_count: 0
+    axioms: *id001
+related_formalizations:
+- id: https://github.com/ixixi/rational-power-floor-rigidity/tree/a147eebc0af28253edcc41e120dff2aa98cf0581
+  relationship: builds-on
+  note: Uses the pinned Lean library for rational power floor rigidity.
+- id: https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc
+  relationship: builds-on
+  note: Uses the formalized Subspace Theorem.
