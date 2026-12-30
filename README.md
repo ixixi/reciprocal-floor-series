@@ -52,9 +52,9 @@ $$
 
 The spectrum has Hausdorff dimension $\log 2/\log 3$ and its Hausdorff measure in this dimension is zero. [NullSpectrum](adelic/FloorAdelic/NullSpectrum.lean) proves `finiteSpectrum_null` by separating a Cantor subset from a small scaled copy. [Coding](adelic/FloorAdelic/Coding.lean) proves `finiteSpectrum_dim` using a Hölder map that reads free ternary digits as binary digits.
 
-Coefficients in $\{0,1\}$ suffice. The construction alternates runs of ones with reversed prefixes of the digit sequence of $t$. Filling any selection of the zeros preserves the exponent if infinitely many blocks remain intact.
+Coefficients in $\lbrace 0,1\rbrace$ suffice. The construction alternates runs of ones with reversed prefixes of the digit sequence of $t$. Filling any selection of the zeros preserves the exponent if infinitely many blocks remain intact.
 
-If $k$ is the largest number of consecutive omissions recurring arbitrarily late, the exponent lies between $2\cdot 3^k$ and $3^{k+1}-1$. The first bands are $\{2\},[6,8],[18,26]$. Both endpoints occur.
+If $k$ is the largest number of consecutive omissions recurring arbitrarily late, the exponent lies between $2\cdot 3^k$ and $3^{k+1}-1$. The first bands are $\lbrace 2\rbrace,[6,8],[18,26]$. Both endpoints occur.
 
 The lower endpoint $2\cdot 3^k$ holds whenever runs of $k$ omissions recur arbitrarily late and every window of fixed length sufficiently far along the sequence has at most $k$ omissions. See `FloorAdelic.thin_exponent`.
 
