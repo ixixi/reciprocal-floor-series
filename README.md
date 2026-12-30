@@ -2,7 +2,30 @@
 
 [Preprint (PDF)](paper/preprint.pdf) · [LaTeX source](paper/reciprocal-floor-series.tex)
 
-For every **nonintegral rational** $A>1$, this Lean 4 library proves the exact irrationality exponent of a signed series and algebraic independence of families of such series. For a sequence of rational numbers $(a_j)_{j\ge 1}$ taking only finitely many values, write $j_1<j_2<\cdots$ for the indices of its nonzero terms. Assume there are infinitely many such indices. Then
+## Two numbers of irrationality exponent eight whose sum has exponent two
+
+Take $A=3/2$ and split the following series into its terms with even and odd indices.
+
+$$
+S=\sum_{j\ge 1}\frac{1}{\lfloor A^{3^j}\rfloor}
+=S_{\mathrm{even}}+S_{\mathrm{odd}}.
+$$
+
+The two subsums are **algebraically independent** over $\overline{\mathbb{Q}}$. Their sum is much harder to approximate by rationals than either subsum. Its irrationality exponent drops to the smallest possible value for an irrational number.
+
+$$
+\mu(S_{\mathrm{even}})=\mu(S_{\mathrm{odd}})=8,\qquad \mu(S)=2.
+$$
+
+Here $\mu(x)$ is the supremum of the exponents $\nu$ for which $0<|x-p/q|<q^{-\nu}$ holds for infinitely many rationals $p/q$ with $q>0$.
+
+The same phenomenon occurs for every nonintegral rational $A>1$. Splitting the indices into residue classes modulo $k\ge 2$ gives $k$ algebraically independent subsums, each of exponent $3^k-1$. See the [application of Theorems 1.1 and 1.2 on p. 2](paper/preprint.pdf#page=2).
+
+## Only the positions of the nonzero terms matter
+
+Why does putting the terms back change the exponent? For sufficiently long partial sums, the next nonzero term controls the tail. Clearing the partial sum with the product of the floor denominators gives a lower bound on the irrationality exponent. [Theorem 1.1, p. 1](paper/preprint.pdf#page=1) shows that this bound is exact, even with changes of sign.
+
+Let $A>1$ be rational and nonintegral. Let $(a_j)_{j\ge 1}$ take values in a finite subset of $\mathbb{Q}$ and have infinitely many nonzero terms, at indices $j_1<j_2<\cdots$. Then
 
 $$
 x=\sum_{j\ge 1}\frac{a_j}{\lfloor A^{3^j}\rfloor}
@@ -11,13 +34,15 @@ x=\sum_{j\ge 1}\frac{a_j}{\lfloor A^{3^j}\rfloor}
 \frac{3^{j_{\ell+1}}}{\sum_{k=1}^{\ell}3^{j_k}}\ \ge\ 2.
 $$
 
-The theorem [FloorAdelic.exponent_eq](adelic/FloorAdelic/Separation.lean) assumes $1<A$ and $A.\mathrm{den}\ne 1$ for a reduced rational $A$. It applies to every infinite support, including consecutive indices and arbitrarily long gaps. With all coefficients equal to one, the exponent is exactly two.
+The Lean 4 theorem [FloorAdelic.exponent_eq](adelic/FloorAdelic/Separation.lean) assumes $1<A$ and $A.\mathrm{den}\ne 1$ for a reduced rational $A$. It applies to every infinite support, including consecutive indices and arbitrarily long gaps.
 
-The lower bound and irrationality hold for every real $A>1$. In particular, an infinite limsup gives a Liouville number. The proof uses the product of the denominators as a common denominator after clearing the coefficients. Reduction of the fraction can only help. Eventually the first omitted nonzero term dominates the remaining tail, even with signed coefficients.
+The lower bound and irrationality hold for every real $A>1$. In particular, an infinite limsup gives a Liouville number. A fixed common denominator clears the finite coefficient alphabet, and reducing the partial sums to lowest terms can only improve the lower bound.
 
-For **integer** $A>1$, the last denominator clears the entire partial sum. We give an elementary proof that the exponent is $\limsup_k 3^{j_{k+1}-j_k}$, including the value $+\infty$. With every coefficient equal to one this gives three, while the nonintegral formula gives two.
+For **integer** $A>1$, once the coefficients are cleared, the last denominator clears the entire partial sum. We give an elementary proof that the exponent is $\limsup_k 3^{j_{k+1}-j_k}$, including the value $+\infty$. With every coefficient equal to one this gives three, while the nonintegral formula gives two.
 
 ## Which finite exponents occur?
+
+For the nonintegral rational bases above, $6$ and $8$ occur but $7$ is impossible. [Theorems 1.3 and 1.4, pp. 2–3](paper/preprint.pdf#page=2) explain the gaps in the spectrum.
 
 Let $C$ be the middle-thirds Cantor set and $T$ the shift on its ternary digits $0,2$, with $T(1)=1$. For $t>0$, [spectrum_iff](adelic/FloorAdelic/Realization.lean) gives
 
@@ -29,11 +54,11 @@ The spectrum has Hausdorff dimension $\log 2/\log 3$ and its Hausdorff measure i
 
 Coefficients in $\{0,1\}$ suffice. The construction alternates runs of ones with reversed prefixes of the digit sequence of $t$. Filling any selection of the zeros preserves the exponent if infinitely many blocks remain intact.
 
-If $k$ is the largest number of consecutive omissions recurring arbitrarily late, the exponent lies between $2\cdot 3^k$ and $3^{k+1}-1$. The first bands are $\{2\},[6,8],[18,26]$. Both endpoints occur. For example, splitting the all-ones series into even and odd indices gives two algebraically independent numbers of exponent eight whose sum has exponent two.
+If $k$ is the largest number of consecutive omissions recurring arbitrarily late, the exponent lies between $2\cdot 3^k$ and $3^{k+1}-1$. The first bands are $\{2\},[6,8],[18,26]$. Both endpoints occur.
 
 The lower endpoint $2\cdot 3^k$ holds whenever runs of $k$ omissions recur arbitrarily late and every window of fixed length sufficiently far along the sequence has at most $k$ omissions. See `FloorAdelic.thin_exponent`.
 
-The [gap test](adelic/FloorAdelic/Gaps.lean) enumerates every complementary interval in $[2,\infty)$ by checking a rational midpoint. Both $13/2$ and $54/7$ occur but nothing strictly between them does. In particular, $7$ is impossible.
+The [gap test](adelic/FloorAdelic/Gaps.lean) enumerates every complementary interval in $[2,\infty)$ by checking a rational midpoint. Both $13/2$ and $54/7$ occur but nothing strictly between them does.
 
 For $k\ge1$ the part of the spectrum in $[2\cdot3^k,3^{k+1}-1]$ has [dimension](adelic/FloorAdelic/BandDimension.lean) $\log\lambda_k/\log 3$, where $\sum_{j=1}^{k+1}\lambda_k^{-j}=1$. Its [Hausdorff measure](adelic/FloorAdelic/BandNull.lean) in that dimension is zero. For $k=1$ the root is the golden ratio.
 
