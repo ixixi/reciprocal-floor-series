@@ -21,6 +21,8 @@ Here $\mu(x)$ is the supremum of the exponents $\nu$ for which $0<|x-p/q|<q^{-\n
 
 The same phenomenon occurs for every nonintegral rational $A>1$. Splitting the indices into residue classes modulo $k\ge 2$ gives $k$ algebraically independent subsums, each of exponent $3^k-1$. See the [application of Theorems 1.1 and 1.2 on p. 2](paper/preprint.pdf#page=2).
 
+The Lean 4 proofs of the exponent formula, the independence criteria, the spectrum and the optimal delay assume no unproved external theorem. The [elementary](checks/Verify.lean), [integer-base](checks/IntegerExact.lean) and [combined](adelic/Verify.lean) checks report no axioms beyond the standard three, `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Only the positions of the nonzero terms matter
 
 Why does putting the terms back change the exponent? For sufficiently long partial sums, the next nonzero term controls the tail. Clearing the partial sum with the product of the floor denominators gives a lower bound on the irrationality exponent. [Theorem 1.1, p. 1](paper/preprint.pdf#page=1) shows that this bound is exact, even with changes of sign.
@@ -159,9 +161,9 @@ lake env lean checks/Cases.lean
 lake env lean checks/Verify.lean
 ```
 
-The [audit](checks/Verify.lean) checks 38 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The [audit](checks/Verify.lean) checks 38 declarations.
 
-[Integer-base checks](checks/IntegerExact.lean) cover ten more declarations and four examples. Run `lake env lean -DwarningAsError=true checks/IntegerExact.lean`. The same three axioms suffice and con-ron accepted 18,263 declarations including dependencies.
+[Integer-base checks](checks/IntegerExact.lean) cover ten more declarations and four examples. Run `lake env lean -DwarningAsError=true checks/IntegerExact.lean`. The replay with con-ron accepted 18,263 declarations including dependencies.
 
 ### Combined build for all results
 
@@ -177,7 +179,7 @@ lake env lean Cases.lean
 lake env lean Verify.lean
 ```
 
-The 67 declarations in [this audit](adelic/Verify.lean) use the same three axioms.
+The [combined audit](adelic/Verify.lean) checks 67 declarations.
 
 With `leanexport` and `con-ron` on the executable path, replay the combined check in Bash from `adelic/`.
 
