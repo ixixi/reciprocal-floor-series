@@ -4,6 +4,13 @@ public import DiophantineApproximation.SubspaceAffine
 public import FloorAdelic.Ternary
 public import FloorAdelic.Separation
 public import FloorAdelic.Prefix
+public import FloorAdelic.GeneralFloors
+public import FloorAdelic.RationalFrame
+public import FloorAdelic.RationalProjection
+public import FloorAdelic.CutSize
+public import FloorAdelic.CutSelection
+public import FloorAdelic.PowerEstimates
+public import FloorAdelic.PowerGrowth
 public import FloorAdelic.OptimalDelay
 public import FloorAdelic.Periodic
 public import FloorAdelic.Criterion

@@ -1,0 +1,176 @@
+module
+
+public import FloorAdelic.Subtuple
+public import FloorAdelic.Ternary
+
+/-! Proposition 5.3 on the prescribed diagonal subsequence.
+Only decisions for constant integral rows are needed. -/
+
+@[expose] public section
+noncomputable section
+
+namespace FloorAdelic.Homogeneous
+open FloorRigidity Approx MvPolynomial Finset Filter
+open scoped Classical
+attribute [local instance] cubicWeights Base.germAlgebra
+
+section Clear
+variable {R E : Type} [CommRing R] [Field E] {σ : Type}
+
+/-- Every element of the generated field is a quotient of two evaluations. -/
+theorem fraction_of_closure (φ : R →+* E) (x : σ → E) (hx : ∀ i, ∃ p, φ p = x i)
+    {y : E} (hy : y ∈ Subfield.closure (Set.range x)) :
+    ∃ p q, φ q ≠ 0 ∧ y * φ q = φ p := by
+  induction hy using Subfield.closure_induction with
+  | mem y h =>
+    obtain ⟨i,rfl⟩ := h
+    obtain ⟨p,hp⟩ := hx i
+    exact ⟨p,1,by simp,by simp [hp]⟩
+  | one => exact ⟨1,1,by simp,by simp⟩
+  | add y z _ _ ihy ihz =>
+    obtain ⟨a,b,hb,ha⟩ := ihy
+    obtain ⟨c,d,hd,hc⟩ := ihz
+    refine ⟨a*d+c*b,b*d,by rw [map_mul]; exact mul_ne_zero hb hd,?_⟩
+    rw [map_mul,map_add,map_mul,map_mul,← ha,← hc]
+    ring
+  | neg y _ ih =>
+    obtain ⟨a,b,hb,ha⟩ := ih
+    exact ⟨-a,b,hb,by rw [neg_mul,ha,map_neg]⟩
+  | inv y _ ih =>
+    obtain ⟨a,b,hb,ha⟩ := ih
+    by_cases h : y = 0
+    · exact ⟨0,1,by simp,by simp [h]⟩
+    exact ⟨b,a,ha ▸ mul_ne_zero h hb,by rw [← ha,inv_mul_cancel_left₀ h]⟩
+  | mul y z _ _ ihy ihz =>
+    obtain ⟨a,b,hb,ha⟩ := ihy
+    obtain ⟨c,d,hd,hc⟩ := ihz
+    refine ⟨a*c,b*d,by rw [map_mul]; exact mul_ne_zero hb hd,?_⟩
+    rw [map_mul,map_mul,← ha,← hc]
+    ring
+
+/-- Clear all coefficients of one dependence with a common denominator. -/
+theorem independent_closure {k : ℕ} (φ : R →+* E) (x : σ → E)
+    (hx : ∀ i, ∃ p, φ p = x i) (z : Fin k → E)
+    (hi : ∀ g : Fin k → R, g ≠ 0 → ∑ i, z i * φ (g i) ≠ 0) :
+    LinearIndependent (Subfield.closure (Set.range x)) z := by
+  by_contra h
+  obtain ⟨c,hc,i,hi'⟩ := Fintype.not_linearIndependent_iff.mp h
+  choose p q hq hp using fun i ↦ fraction_of_closure φ x hx (c i).property
+  let Q := ∏ j, q j
+  let g := fun i ↦ p i * ∏ j ∈ univ.erase i, q j
+  have hQ : φ Q ≠ 0 := by
+    rw [show φ Q = ∏ i, φ (q i) from map_prod φ q _]
+    exact prod_ne_zero_iff.mpr fun i _ ↦ hq i
+  have hg (i) : φ (g i) = (c i : E) * φ Q := by
+    unfold g Q
+    rw [map_mul,← hp,mul_assoc,← map_mul, mul_prod_erase _ _ (mem_univ i)]
+  have hn : g ≠ 0 := by
+    intro he
+    have hne := mul_ne_zero (show (c i : E) ≠ 0 from fun h ↦ hi' (Subtype.ext h)) hQ
+    exact hne (by rw [← hg,he,Pi.zero_apply,map_zero])
+  apply hi g hn
+  rw [← zero_mul (φ Q),← hc,sum_mul]
+  refine sum_congr rfl fun i _ ↦ ?_
+  change z i * φ (g i) = (c i : E) * z i * φ Q
+  rw [hg]
+  ring
+
+end Clear
+
+variable {r D t k L : ℕ} {A : Base} {S : Set (Fin r → ℚ)}
+  {e : Fin t ≃ Word r D} {d : ℚ} {T : Set ℕ}
+  {a : ℕ → ℕ → Fin r → ℚ} {z : ℕ → Fin k → ℤ}
+
+def columns (l : Filter ℕ) (z : ℕ → Fin k → ℤ) (i : Fin k) : Germ l ℚ :=
+  Germ.coeRingHom l (fun n ↦ (z n i : ℚ))
+
+/-- The part of diagonal selection needed in Proposition 5.3. Each
+constant row on the prescribed subtuple vanishes either finitely often
+or eventually on T. -/
+def Decided (T : Set ℕ) (z : ℕ → Fin k → ℤ) :=
+  ∀ q : Fin k → ℤ, {n ∈ T | dot (z n) q = 0}.Infinite →
+    ∀ᶠ n in atTop, n ∈ T → dot (z n) q = 0
+
+theorem finite_row (hd : Decided T z)
+    (hi : LinearIndependent ℚ (columns (atTop ⊓ 𝓟 T) z))
+    (q : Fin k → ℤ) (hq : q ≠ 0) : {n ∈ T | dot (z n) q = 0}.Finite := by
+  by_contra h
+  let l := (atTop ⊓ 𝓟 T : Filter ℕ)
+  let v (i : Fin k) (n : ℕ) : ℚ := q i * (z n i : ℚ)
+  have hh : ∀ᶠ n in l, (∑ i, v i) n = 0 := by
+    rw [eventually_inf_principal]
+    filter_upwards [hd q h] with n hn hmem
+    rw [Finset.sum_apply]
+    simp only [v,mul_comm (q _ : ℚ)]
+    exact_mod_cast (show ∑ i, z n i * q i = 0 from hn hmem)
+  have hc : ∑ i, (q i : ℚ) • columns l z i = 0 := by
+    change ∑ i, Germ.coeRingHom l (v i) = 0
+    rw [← map_sum]
+    exact Germ.coe_eq.mpr hh
+  exact hq (funext fun i ↦ by exact_mod_cast Fintype.linearIndependent_iff.mp hi _ hc i)
+
+/-- An infinite restriction may be used in the proof, but the finiteness
+conclusion is about the original, prescribed diagonal set T. -/
+theorem subtuple_on_selected (hS : S.Finite) (ha : ∀ n ∈ T, ∀ i < n, a n i ∈ S)
+    (f : Fin k → Fin t) (hd : Decided T (fun n ↦ coordinates A e d a n ∘ f))
+    (hi : LinearIndependent ℚ (columns (atTop ⊓ 𝓟 T) (fun n ↦ coordinates A e d a n ∘ f)))
+    (g : Fin k → Form L) (hg : g ≠ 0) :
+    {n ∈ T | weighted g (coordinates A e d a n ∘ f)
+      (original L (A.X (stages n))) = 0}.Finite := by
+  by_contra h
+  obtain ⟨V,hV,hVi,hh⟩ := select_subtuples (fun n hn ↦ ha n hn.1) A e d L h hS
+  obtain ⟨q,hq,he⟩ := hh k f g hg (hVi.mono fun n hn ↦ ⟨hn,(hV hn).2⟩)
+  exact hVi ((finite_row hd hi q hq).subset fun n hn ↦ ⟨(hV hn).1,he n hn⟩)
+
+/-- K₀ is generated by exactly the power and L floors, including L = 0.
+The prime subfield of the rational germ field is the copy of ℚ. -/
+def cutField (A : Base) (L : ℕ) (F : Ultrafilter ℕ) : Subfield (Germ F.toFilter ℚ) :=
+  Subfield.closure (Set.range fun i ↦ Germ.coeRingHom F.toFilter (fun n ↦ window A L n i))
+
+/-- An integral polynomial in the window, evaluated as a sequence germ. -/
+def cutEval (A : Base) (L : ℕ) (F : Ultrafilter ℕ) : Form L →+* Germ F.toFilter ℚ :=
+  (Germ.coeRingHom F.toFilter).comp
+    (RingHom.pi fun n ↦ evalZ (original L (A.X (stages n))))
+
+theorem cut_generator (A : Base) (L : ℕ) (F : Ultrafilter ℕ) (i : Option (Fin L)) :
+    ∃ p, cutEval A L F p = Germ.coeRingHom F.toFilter (fun n ↦ window A L n i) := by
+  refine ⟨X (i.map Fin.castSucc),?_⟩
+  unfold cutEval
+  rw [RingHom.comp_apply]
+  apply congrArg (Germ.coeRingHom _)
+  funext n
+  change evalZ (original L (A.X (stages n))) (X (i.map Fin.castSucc)) = _
+  rw [evalZ_X]
+  cases i with
+  | none => rfl
+  | some i =>
+    change (⌊A.X (3^(n+1)) ^ (3^i.val : ℕ)⌋ : ℚ) =
+      (⌊A.X (3^(n+1+i.val))⌋ : ℚ)
+    rw [pow_add 3 (n+1) i.val, Base.X, Base.X, pow_mul]
+
+/-- Proposition 5.3. Independence over ℚ is taken modulo eventual equality
+on the given subsequence. The conclusion holds in every field of germs
+obtained by an ultrafilter refining that subsequence. -/
+theorem subtuple_independent (L : ℕ) (hS : S.Finite)
+    (ha : ∀ n ∈ T, ∀ i < n, a n i ∈ S) (f : Fin k → Fin t)
+    (hd : Decided T (fun n ↦ coordinates A e d a n ∘ f))
+    (hi : LinearIndependent ℚ (columns (atTop ⊓ 𝓟 T) (fun n ↦ coordinates A e d a n ∘ f)))
+    (F : Ultrafilter ℕ) (hF : F.toFilter ≤ atTop) (hT : ∀ᶠ n in F.toFilter, n ∈ T) :
+    LinearIndependent (cutField A L F)
+      (columns F.toFilter (fun n ↦ coordinates A e d a n ∘ f)) := by
+  apply independent_closure (cutEval A L F) _ (cut_generator A L F)
+  intro g hg he
+  let v (i : Fin k) (n : ℕ) : ℚ := (coordinates A e d a n (f i) : ℚ) *
+    evalZ (original L (A.X (stages n))) (g i)
+  change ∑ i, Germ.coeRingHom F.toFilter (v i) = 0 at he
+  rw [← map_sum] at he
+  have hz : ∀ᶠ n in F.toFilter, (∑ i, v i) n = 0 := Germ.coe_eq.mp he
+  have hh : ∀ᶠ n in F.toFilter, weighted g (coordinates A e d a n ∘ f)
+      (original L (A.X (stages n))) = 0 := by
+    filter_upwards [hz] with n hn
+    rw [Finset.sum_apply] at hn
+    exact hn
+  exact (Nat.frequently_atTop_iff_infinite.mp ((hT.and hh).frequently.filter_mono hF))
+    (subtuple_on_selected hS ha f hd hi g hg)
+
+end FloorAdelic.Homogeneous
